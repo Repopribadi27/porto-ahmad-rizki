@@ -28,6 +28,10 @@ const ToolsK3Showcase = lazy(() =>
 );
 import { EndorsementCarousel } from "@/components/bento/EndorsementCarousel";
 import { CaseStudiesSection } from "@/components/bento/CaseStudiesSection";
+
+const FieldGallery = lazy(() =>
+  import("@/components/bento/FieldGallery").then((m) => ({ default: m.FieldGallery }))
+);
 import { ProcessTimelineVisuals } from "@/components/bento/ProcessTimelineVisuals";
 const CaseStudyModal = lazy(() =>
   import("@/components/Modals").then((m) => ({ default: m.CaseStudyModal }))
@@ -194,6 +198,7 @@ export default function App() {
 
   const navLinks: NavItem[] = [
     { id: "kredensial", label: { id: "Kredensial", en: "Credentials" } },
+    { id: "lapangan", label: { id: "Lapangan", en: "Field" } },
     { id: "tools-k3", label: { id: "Tools K3", en: "Tools K3" } },
     { id: "karya", label: { id: "Studi Kasus", en: "Case Studies" } },
     { id: "profil", label: { id: "Rekam K3", en: "Track Record" } },
@@ -538,18 +543,23 @@ export default function App() {
             onInspectCases={() => scrollToSection("karya")}
           />
 
-          {/* SECTION 4: DUAL-THEME 4K TOOLS K3 GALERI + LIVE SIMULATOR */}
+          {/* SECTION 4: DOKUMENTASI LAPANGAN ASLI (FOTO AKTUAL) */}
+          <Suspense fallback={<div aria-hidden="true" className="mt-14 min-h-[460px] sm:mt-24" />}>
+            <FieldGallery lang={lang} />
+          </Suspense>
+
+          {/* SECTION 5: DUAL-THEME 4K TOOLS K3 GALERI + LIVE SIMULATOR */}
           <Suspense fallback={<div aria-hidden="true" className="mt-14 min-h-[560px] sm:mt-24" />}>
             <ToolsK3Showcase lang={lang} />
           </Suspense>
 
-          {/* SECTION 5: SELECTED UNIVERSAL HSE CASE STUDIES */}
+          {/* SECTION 6: SELECTED UNIVERSAL HSE CASE STUDIES */}
           <CaseStudiesSection lang={lang} finePointer={finePointer} onOpenStudy={setActiveStudy} />
 
-          {/* SECTION 6: HORIZONTAL VERIFICATION CAROUSEL (Embla) */}
+          {/* SECTION 7: HORIZONTAL VERIFICATION CAROUSEL (Embla) */}
           <EndorsementCarousel lang={lang} wibTime={wibTime} />
 
-          {/* SECTION 7: 4-STAGE ZIG-ZAG RISK DELIVERY PROCESS TIMELINE */}
+          {/* SECTION 8: 4-STAGE ZIG-ZAG RISK DELIVERY PROCESS TIMELINE */}
           <ProcessTimelineVisuals
             lang={lang}
             scenarioIdx={scenarioIdx}

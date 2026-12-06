@@ -4,6 +4,7 @@ import {
   CASE_STUDIES,
   COMPLIANCE_MATRIX,
   FAQ_ITEMS,
+  FIELD_GALLERY,
   MARQUEE_SAFETY_STANDARDS,
   PROCESS_STAGES,
   SHOWCASE_SCENARIOS,
@@ -67,6 +68,21 @@ describe("portfolioData — integritas konten bilingual", () => {
       expect(scenario.checks.id.length, `checks id ${scenario.id}`).toBeGreaterThan(0);
       expect(scenario.checks.en.length, `checks en ${scenario.id}`).toBeGreaterThan(0);
     }
+  });
+
+  it("galeri dokumentasi lapangan punya aset ganda dan teks bilingual", () => {
+    expect(FIELD_GALLERY.length).toBeGreaterThanOrEqual(3);
+    for (const photo of FIELD_GALLERY) {
+      expect(photo.image, `image ${photo.id}`).toMatch(/^\/images\/field\/.+\.webp$/);
+      expect(photo.imageSmall, `imageSmall ${photo.id}`).toMatch(/^\/images\/field\/.+-sm\.webp$/);
+      expect(photo.image).not.toBe(photo.imageSmall);
+      expect(photo.width, `width ${photo.id}`).toBeGreaterThan(0);
+      expect(photo.height, `height ${photo.id}`).toBeGreaterThan(0);
+      expect(isBilingual(photo.title), `title ${photo.id}`).toBe(true);
+      expect(isBilingual(photo.caption), `caption ${photo.id}`).toBe(true);
+      expect(isBilingual(photo.alt), `alt ${photo.id}`).toBe(true);
+    }
+    expect(new Set(FIELD_GALLERY.map((p) => p.id)).size).toBe(FIELD_GALLERY.length);
   });
 
   it("FAQ, tahapan proses, dan marquee standar K3 terisi", () => {

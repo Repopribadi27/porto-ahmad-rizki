@@ -672,6 +672,8 @@ export function CommandPaletteModal({
 
 export interface LightboxSlide {
   id: string;
+  /** Label kategori di header pemirsa; default "4K UHD" untuk tangkapan Tools K3. */
+  badge?: string;
   title: string;
   subtitle: string;
   imageDesktop: string;
@@ -736,7 +738,7 @@ export function ImageLightbox4KModal({
             <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <span className="rounded-full bg-white px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#09090B]">
-                  4K UHD
+                  {current.badge ?? "4K UHD"}
                 </span>
                 <span className="truncate text-sm font-semibold sm:text-base">{current.title}</span>
               </div>
@@ -778,7 +780,7 @@ export function ImageLightbox4KModal({
                 onClick={() =>
                   setZoomScale((z) => (z === 1 ? 1.5 : z === 1.5 ? 2.1 : 1))
                 }
-                aria-label={lang === "id" ? "Ubah pembesaran 4K" : "Toggle 4K zoom"}
+                aria-label={lang === "id" ? "Ubah pembesaran" : "Toggle zoom"}
                 className="pressable glass-pill-dark inline-flex h-10 items-center gap-1.5 rounded-full px-3.5 font-mono text-xs font-semibold"
               >
                 {zoomScale > 1 ? (
@@ -792,7 +794,7 @@ export function ImageLightbox4KModal({
               <button
                 type="button"
                 onClick={onClose}
-                aria-label={lang === "id" ? "Tutup pratinjau 4K" : "Close 4K viewer"}
+                aria-label={lang === "id" ? "Tutup pratinjau" : "Close viewer"}
                 className="pressable flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#09090B] hover:bg-[#E4E4E7]"
               >
                 <X className="h-4 w-4" strokeWidth={2} />

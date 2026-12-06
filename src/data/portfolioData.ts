@@ -477,6 +477,83 @@ export const MARQUEE_SAFETY_STANDARDS = [
   "Tools K3 (18 Modul)",
 ];
 
+export interface FieldPhoto {
+  id: string;
+  /** Varian utama (1080 px) untuk desktop / retina. */
+  image: string;
+  /** Varian ringan (540 px) untuk layar kecil. */
+  imageSmall: string;
+  width: number;
+  height: number;
+  chip: Record<Lang, string>;
+  title: Record<Lang, string>;
+  caption: Record<Lang, string>;
+  alt: Record<Lang, string>;
+}
+
+export const FIELD_GALLERY: FieldPhoto[] = [
+  {
+    id: "inspection-checklist",
+    image: "/images/field/01-inspection-checklist.webp",
+    imageSmall: "/images/field/01-inspection-checklist-sm.webp",
+    width: 1080,
+    height: 1440,
+    chip: { id: "Inspeksi K3", en: "HSE Inspection" },
+    title: {
+      id: "Verifikasi Checklist & Dokumen Izin Kerja",
+      en: "Checklist & Permit Document Verification",
+    },
+    caption: {
+      id: "Pemeriksaan langsung dokumen izin kerja dan checklist inspeksi sebelum pekerjaan berisiko tinggi dimulai.",
+      en: "Hands-on review of permit documents and inspection checklists before high-risk work begins.",
+    },
+    alt: {
+      id: "Petugas K3 berhelm putih memeriksa checklist izin kerja di area plant",
+      en: "OSH officer in a white helmet reviewing a work permit checklist on site",
+    },
+  },
+  {
+    id: "site-patrol",
+    image: "/images/field/02-site-patrol.webp",
+    imageSmall: "/images/field/02-site-patrol-sm.webp",
+    width: 1080,
+    height: 1440,
+    chip: { id: "Patroli Area", en: "Area Patrol" },
+    title: {
+      id: "Patroli Plant & Observasi Bahaya",
+      en: "Plant Patrol & Hazard Observation",
+    },
+    caption: {
+      id: "Penelusuran area kerja untuk mencatat kondisi tidak aman, akses terbatas, dan kesiapan jalur evakuasi.",
+      en: "Walking the work area to log unsafe conditions, restricted access, and evacuation route readiness.",
+    },
+    alt: {
+      id: "Petugas HSE berjaket merah berpatroli di area plant industri dengan dokumen di tangan",
+      en: "HSE officer in a red jacket patrolling an industrial plant area holding documents",
+    },
+  },
+  {
+    id: "hse-officer",
+    image: "/images/field/03-hse-officer.webp",
+    imageSmall: "/images/field/03-hse-officer-sm.webp",
+    width: 1080,
+    height: 1440,
+    chip: { id: "Identitas HSE", en: "HSE Identity" },
+    title: {
+      id: "Identifikasi Personel K3 di Area Kerja",
+      en: "On-Site HSE Personnel Identification",
+    },
+    caption: {
+      id: "Atribut HSE, helm bersertifikat, dan jalur komunikasi radio aktif sebagai penanda personel K3 yang mudah dikenali.",
+      en: "HSE insignia, certified helmet, and a live radio channel keep safety personnel identifiable on the work front.",
+    },
+    alt: {
+      id: "Tampak belakang petugas HSE berjaket merah dengan tulisan HSE dan helm proyek putih",
+      en: "Rear view of an HSE officer in a red jacket with HSE lettering and a white hard hat",
+    },
+  },
+];
+
 export interface MatrixCapability {
   id: string;
   label: string;

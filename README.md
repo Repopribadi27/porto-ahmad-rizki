@@ -80,3 +80,19 @@ TypeScript akan menandai bila ada terjemahan `id`/`en` yang belum lengkap.
 
 Gambar sumber beresolusi tinggi disimpan di `public/images/` (galeri Tools K3 dalam
 WebP 4K untuk desktop dan HD untuk mobile).
+
+## Dokumentasi lapangan
+
+Tiga foto lapangan asli disimpan sebagai WebP dua ukuran di `public/images/field/`
+(1080 px dan 540 px) dan disajikan lewat `srcset` + `sizes`, lalu ditata sebagai bento
+bertingkat di `src/components/bento/FieldGallery.tsx`:
+
+| Berkas | Ukuran | Isi |
+| --- | --- | --- |
+| `01-inspection-checklist.webp` | 144 KB (1080 px) | Verifikasi checklist & dokumen izin kerja |
+| `02-site-patrol.webp` | 302 KB (1080 px) | Patroli area plant & observasi bahaya |
+| `03-hse-officer.webp` | 189 KB (1080 px) | Identifikasi personel K3 di area kerja |
+
+Total galeri ≈ 928 KB, turun dari 8,2 MB PNG asli (≈ 89%). Setiap kartu membuka pemirsa
+layar penuh yang sama dengan galeri Tools K3 (`ImageLightbox4KModal`), mendukung
+`Escape`, panah kiri/kanan, dan pembesaran 100% → 150% → 210%.
