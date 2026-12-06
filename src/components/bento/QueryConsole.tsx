@@ -84,10 +84,8 @@ export function QueryConsole({ lang, onContact }: QueryConsoleProps) {
           </h2>
         </div>
 
-        <p className="max-w-[17rem] font-mono text-[10.5px] leading-relaxed tracking-wide text-[#71717A] uppercase sm:text-right">
-          {lang === "id"
-            ? "Gunakan ↑ ↓ atau klik untuk berpindah jawaban"
-            : "Use ↑ ↓ or click to switch answers"}
+        <p className="font-mono text-[10.5px] leading-relaxed tracking-wide text-[#71717A] uppercase sm:shrink-0 sm:text-right">
+          {lang === "id" ? "Klik atau ↑ ↓ untuk berpindah" : "Click or ↑ ↓ to switch"}
         </p>
       </div>
 

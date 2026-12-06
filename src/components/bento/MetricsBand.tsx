@@ -59,10 +59,8 @@ export function MetricsBand({ lang }: MetricsBandProps) {
           </h2>
         </div>
 
-        <p className="max-w-[16rem] font-mono text-[10.5px] leading-relaxed tracking-wide text-[#71717A] uppercase sm:text-right">
-          {lang === "id"
-            ? "Diambil langsung dari isi portofolio ini"
-            : "Sourced directly from this portfolio"}
+        <p className="font-mono text-[10.5px] leading-relaxed tracking-wide text-[#71717A] uppercase sm:shrink-0 sm:text-right">
+          {lang === "id" ? "Diambil dari isi portofolio ini" : "Taken from this portfolio"}
         </p>
       </div>
 
