@@ -135,6 +135,8 @@ export function CapabilitiesBentoGrid({ lang, onContact, onInspectCases }: Props
                   <img
                     src="/images/hse-excavation.jpg"
                     alt={lang === "id" ? "Inspeksi pengendalian area berisiko" : "Perimeter hazard inspection"}
+                    width={896}
+                    height={1200}
                     className="h-24 w-20 rounded-xl object-cover grayscale-[15%] sm:h-36 sm:w-28"
                     loading="lazy"
                     decoding="async"
@@ -148,6 +150,8 @@ export function CapabilitiesBentoGrid({ lang, onContact, onInspectCases }: Props
                   <img
                     src="/images/hse-rigging.jpg"
                     alt={lang === "id" ? "Keselamatan angkat alat berat" : "Heavy lifting safety control"}
+                    width={896}
+                    height={1200}
                     className="h-28 w-24 rounded-xl object-cover sm:h-40 sm:w-32"
                     loading="lazy"
                     decoding="async"
@@ -162,6 +166,8 @@ export function CapabilitiesBentoGrid({ lang, onContact, onInspectCases }: Props
                   <img
                     src="/images/hse-hero.jpg"
                     alt={lang === "id" ? "Standar APD dan perlindungan kerja" : "Workplace PPE readiness gear"}
+                    width={1376}
+                    height={768}
                     className="h-24 w-20 rounded-xl object-cover grayscale-[15%] sm:h-36 sm:w-28"
                     loading="lazy"
                     decoding="async"
@@ -310,6 +316,8 @@ export function CapabilitiesBentoGrid({ lang, onContact, onInspectCases }: Props
                 <img
                   src="/images/tools-k3/02-ibpr-dark-4k.webp"
                   alt="Matriks IBPR 5x5 — Tools K3 Dark 4K"
+                  width={3840}
+                  height={2400}
                   className="h-full w-full object-cover object-top"
                   loading="lazy"
                   decoding="async"

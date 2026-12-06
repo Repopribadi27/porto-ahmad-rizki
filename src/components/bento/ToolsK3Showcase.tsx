@@ -964,6 +964,8 @@ export function ToolsK3Showcase({ lang }: Props) {
                       <img
                         src={currentMobileSrc}
                         alt={active.title[lang]}
+                        width={1170}
+                        height={2532}
                         className="h-[440px] w-auto object-cover"
                         loading="lazy"
                         decoding="async"
@@ -978,6 +980,8 @@ export function ToolsK3Showcase({ lang }: Props) {
                         <img
                           src={currentDesktopSrc}
                           alt={active.title[lang]}
+                          width={3840}
+                          height={2400}
                           className="h-full w-full object-cover object-top"
                           loading="lazy"
                           decoding="async"
@@ -994,6 +998,8 @@ export function ToolsK3Showcase({ lang }: Props) {
                       <img
                         src={currentDesktopSrc}
                         alt={active.title[lang]}
+                        width={3840}
+                        height={2400}
                         className="h-full w-full object-cover object-top"
                         loading="lazy"
                         decoding="async"
@@ -1039,6 +1045,8 @@ export function ToolsK3Showcase({ lang }: Props) {
                       <img
                         src={thumbSrc}
                         alt={item.tabLabel[lang]}
+                        width={3840}
+                        height={2400}
                         className="h-full w-full object-cover object-top"
                         loading="lazy"
                         decoding="async"

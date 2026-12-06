@@ -1,0 +1,81 @@
+import { describe, expect, it } from "vitest";
+
+import {
+  CASE_STUDIES,
+  COMPLIANCE_MATRIX,
+  FAQ_ITEMS,
+  MARQUEE_SAFETY_STANDARDS,
+  PROCESS_STAGES,
+  SHOWCASE_SCENARIOS,
+  TOOLS_K3_GROUPS,
+  TOOLS_K3_SPOTLIGHTS,
+  type Lang,
+} from "@/data/portfolioData";
+
+const LANGS: Lang[] = ["id", "en"];
+
+/** Konten wajib tersedia lengkap di kedua bahasa (id & en). */
+const isBilingual = (value: Record<Lang, string>): boolean =>
+  LANGS.every((l) => typeof value?.[l] === "string" && value[l].trim().length > 0);
+
+describe("portfolioData — integritas konten bilingual", () => {
+  it("setiap studi kasus punya teks id/en, metrik, dan gambar lokal", () => {
+    expect(CASE_STUDIES.length).toBeGreaterThan(0);
+    for (const study of CASE_STUDIES) {
+      expect(isBilingual(study.title), `title ${study.id}`).toBe(true);
+      expect(isBilingual(study.overview), `overview ${study.id}`).toBe(true);
+      expect(isBilingual(study.outcome), `outcome ${study.id}`).toBe(true);
+      expect(study.metrics.length, `metrics ${study.id}`).toBeGreaterThan(0);
+      expect(study.image.startsWith("/images/"), `image ${study.id}`).toBe(true);
+      expect(study.hazards.id.length, `hazards id ${study.id}`).toBeGreaterThan(0);
+      expect(study.hazards.en.length, `hazards en ${study.id}`).toBeGreaterThan(0);
+      expect(study.controls.id.length, `controls id ${study.id}`).toBeGreaterThan(0);
+      expect(study.controls.en.length, `controls en ${study.id}`).toBeGreaterThan(0);
+    }
+  });
+
+  it("galeri Tools K3 punya aset desktop gelap & terang untuk setiap modul", () => {
+    expect(TOOLS_K3_SPOTLIGHTS.length).toBeGreaterThan(0);
+    for (const mod of TOOLS_K3_SPOTLIGHTS) {
+      expect(isBilingual(mod.title), `title ${mod.id}`).toBe(true);
+      expect(isBilingual(mod.summary), `summary ${mod.id}`).toBe(true);
+      expect(mod.imageDesktop.startsWith("/images/"), `light ${mod.id}`).toBe(true);
+      expect(mod.imageDesktopDark.startsWith("/images/"), `dark ${mod.id}`).toBe(true);
+    }
+  });
+
+  it("id unik di dalam setiap koleksi agar aman dipakai sebagai key React", () => {
+    const collections: [string, { id: string }[]][] = [
+      ["CASE_STUDIES", CASE_STUDIES],
+      ["TOOLS_K3_SPOTLIGHTS", TOOLS_K3_SPOTLIGHTS],
+      ["TOOLS_K3_GROUPS", TOOLS_K3_GROUPS],
+      ["COMPLIANCE_MATRIX", COMPLIANCE_MATRIX],
+      ["SHOWCASE_SCENARIOS", SHOWCASE_SCENARIOS],
+    ];
+    for (const [name, items] of collections) {
+      const ids = items.map((item) => item.id);
+      expect(new Set(ids).size, `id duplikat di ${name}`).toBe(ids.length);
+    }
+  });
+
+  it("skenario showcase menurunkan risiko dan punya checklist bilingual", () => {
+    expect(SHOWCASE_SCENARIOS.length).toBeGreaterThan(0);
+    for (const scenario of SHOWCASE_SCENARIOS) {
+      expect(scenario.riskBefore, `riskBefore ${scenario.id}`).toBeGreaterThan(
+        scenario.riskAfter
+      );
+      expect(scenario.checks.id.length, `checks id ${scenario.id}`).toBeGreaterThan(0);
+      expect(scenario.checks.en.length, `checks en ${scenario.id}`).toBeGreaterThan(0);
+    }
+  });
+
+  it("FAQ, tahapan proses, dan marquee standar K3 terisi", () => {
+    expect(FAQ_ITEMS.length).toBeGreaterThan(0);
+    expect(PROCESS_STAGES.length).toBeGreaterThan(0);
+    expect(MARQUEE_SAFETY_STANDARDS.length).toBeGreaterThan(0);
+    for (const faq of FAQ_ITEMS) {
+      expect(isBilingual(faq.q)).toBe(true);
+      expect(isBilingual(faq.a)).toBe(true);
+    }
+  });
+});

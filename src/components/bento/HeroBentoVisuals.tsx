@@ -152,6 +152,8 @@ export function HeroBentoVisuals({ lang, onSelectScenario }: Props) {
             <img
               src="/images/tools-k3/01-dashboard-dark-4k.webp"
               alt="Tools K3 — Platform 18 Modul HSE"
+              width={3840}
+              height={2400}
               className="h-full w-full object-cover object-top"
               loading="lazy"
               decoding="async"

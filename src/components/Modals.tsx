@@ -441,6 +441,8 @@ export function ResumeBriefModal({
                   <img
                     src="/images/ahmad-studio.jpg"
                     alt="Ahmad Rizki Syah Putra, S.T."
+                    width={320}
+                    height={400}
                     className="h-14 w-14 rounded-2xl border border-white/20 object-cover object-[50%_20%]"
                   />
                   <div>
