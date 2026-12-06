@@ -28,6 +28,12 @@ const ToolsK3Showcase = lazy(() =>
 );
 import { EndorsementCarousel } from "@/components/bento/EndorsementCarousel";
 import { CaseStudiesSection } from "@/components/bento/CaseStudiesSection";
+import { MetricsBand } from "@/components/bento/MetricsBand";
+import { SectionRail, type RailSection } from "@/components/SectionRail";
+
+const QueryConsole = lazy(() =>
+  import("@/components/bento/QueryConsole").then((m) => ({ default: m.QueryConsole }))
+);
 
 const FieldGallery = lazy(() =>
   import("@/components/bento/FieldGallery").then((m) => ({ default: m.FieldGallery }))
@@ -205,6 +211,21 @@ export default function App() {
     { id: "sistem", label: { id: "Alur K3", en: "Process" } },
   ];
 
+  const railSections: RailSection[] = useMemo(
+    () => [
+      { id: "kredensial", label: lang === "id" ? "Kredensial" : "Credentials" },
+      { id: "angka", label: lang === "id" ? "Rekam Angka" : "Numbers" },
+      { id: "lapangan", label: lang === "id" ? "Lapangan" : "Field" },
+      { id: "tools-k3", label: "Tools K3" },
+      { id: "karya", label: lang === "id" ? "Studi Kasus" : "Case Studies" },
+      { id: "profil", label: lang === "id" ? "Rekam K3" : "Track Record" },
+      { id: "sistem", label: lang === "id" ? "Alur K3" : "Process" },
+      { id: "tanya", label: lang === "id" ? "Tanya-Jawab" : "Q&A" },
+      { id: "faq", label: "FAQ" },
+    ],
+    [lang],
+  );
+
   const handleSelectHeroScenario = (idx: number) => {
     setScenarioIdx(idx);
     scrollToSection("sistem");
@@ -229,6 +250,8 @@ export default function App() {
       { id: "h5", label: lang === "id" ? "Kalkulator Statistik PER.03/MEN/1998" : "PER.03/MEN/1998 FR/SR Engine", target: "tools-k3" },
       { id: "h6", label: lang === "id" ? "Inspeksi Shift 17 Titik & P2H Alat" : "17-Pt Daily Patrol & P2H Fleet", target: "sistem" },
       { id: "h7", label: lang === "id" ? "Ringkas CV 1 Halaman Siap Cetak" : "Printable 1-Page HRD Brief", action: () => setResumeOpen(true) },
+      { id: "h8", label: lang === "id" ? "Rekam Jejak Angka K3" : "Track Record in Numbers", target: "angka" },
+      { id: "h9", label: lang === "id" ? "Tanya-Jawab Rekruter & K3" : "Recruiter & K3 Q&A", target: "tanya" },
     ];
     const toolsList = [
       { id: "t1", label: lang === "id" ? "Galeri Asli 4K (Dark & Light Mode)" : "Authentic 4K Gallery (Dark & Light)", target: "tools-k3" },
@@ -270,6 +293,11 @@ export default function App() {
         >
           {lang === "id" ? "Lewati ke konten utama" : "Skip to main content"}
         </a>
+
+        <SectionRail
+          sections={railSections}
+          ariaLabel={lang === "id" ? "Navigasi bagian halaman" : "Page section navigation"}
+        />
 
         <main
           id="main"
@@ -536,30 +564,33 @@ export default function App() {
             onOpenResume={() => setResumeOpen(true)}
           />
 
-          {/* SECTION 3: MATRIX KEPATUHAN & BENTO 2+3 ASIMETRIS */}
+          {/* SECTION 3: REKAM JEJAK ANGKA (METRIK ANIMASI) */}
+          <MetricsBand lang={lang} />
+
+          {/* SECTION 4: MATRIX KEPATUHAN & BENTO 2+3 ASIMETRIS */}
           <CapabilitiesBentoGrid
             lang={lang}
             onContact={() => setContactOpen(true)}
             onInspectCases={() => scrollToSection("karya")}
           />
 
-          {/* SECTION 4: DOKUMENTASI LAPANGAN ASLI (FOTO AKTUAL) */}
+          {/* SECTION 5: DOKUMENTASI LAPANGAN ASLI (FOTO AKTUAL) */}
           <Suspense fallback={<div aria-hidden="true" className="mt-14 min-h-[460px] sm:mt-24" />}>
             <FieldGallery lang={lang} />
           </Suspense>
 
-          {/* SECTION 5: DUAL-THEME 4K TOOLS K3 GALERI + LIVE SIMULATOR */}
+          {/* SECTION 6: DUAL-THEME 4K TOOLS K3 GALERI + LIVE SIMULATOR */}
           <Suspense fallback={<div aria-hidden="true" className="mt-14 min-h-[560px] sm:mt-24" />}>
             <ToolsK3Showcase lang={lang} />
           </Suspense>
 
-          {/* SECTION 6: SELECTED UNIVERSAL HSE CASE STUDIES */}
+          {/* SECTION 7: SELECTED UNIVERSAL HSE CASE STUDIES */}
           <CaseStudiesSection lang={lang} finePointer={finePointer} onOpenStudy={setActiveStudy} />
 
-          {/* SECTION 7: HORIZONTAL VERIFICATION CAROUSEL (Embla) */}
+          {/* SECTION 8: HORIZONTAL VERIFICATION CAROUSEL (Embla) */}
           <EndorsementCarousel lang={lang} wibTime={wibTime} />
 
-          {/* SECTION 8: 4-STAGE ZIG-ZAG RISK DELIVERY PROCESS TIMELINE */}
+          {/* SECTION 9: 4-STAGE ZIG-ZAG RISK DELIVERY PROCESS TIMELINE */}
           <ProcessTimelineVisuals
             lang={lang}
             scenarioIdx={scenarioIdx}
@@ -568,7 +599,12 @@ export default function App() {
             onToggleGate={toggleGate}
           />
 
-          {/* SECTION 8: HAIRLINE FAQ ACCORDION */}
+          {/* SECTION 10: KONSOL TANYA-JAWAB REKRUTER (HERO_QUERIES) */}
+          <Suspense fallback={<div aria-hidden="true" className="mt-16 min-h-[520px] md:mt-24" />}>
+            <QueryConsole lang={lang} onContact={() => setContactOpen(true)} />
+          </Suspense>
+
+          {/* SECTION 11: HAIRLINE FAQ ACCORDION */}
           <section id="faq" className="mx-auto mt-16 max-w-3xl scroll-mt-24 md:mt-28">
             <div className="text-center">
               <h2 className="text-2xl font-normal tracking-[-0.03em] text-[#A1A1AA] sm:text-3xl">

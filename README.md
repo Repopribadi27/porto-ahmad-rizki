@@ -38,17 +38,20 @@ src/
 ├── lib/                        # Utilitas (cn, dsb.)
 └── components/
     ├── Navbar.tsx              # Kapsul kaca navigasi + drawer mobile
+    ├── SectionRail.tsx         # Rel titik navigasi bagian (desktop lebar)
     ├── Modals.tsx              # Contact, Resume, Command Palette, Case Study, Lightbox 4K
-    ├── ui/                     # Primitif (glass surface, dock, lens, marquee, ticker)
-    ├── bento/                  # Seksi besar: hero, kredensial, kapabilitas,
-    │                           #   ToolsK3Showcase, CaseStudiesSection, endorsement, timeline
+    ├── ui/                     # Primitif (glass surface, dock, lens, marquee, ticker, border beam)
+    ├── bento/                  # Seksi besar: hero, kredensial, MetricsBand, kapabilitas,
+    │                           #   FieldGallery, ToolsK3Showcase, CaseStudiesSection,
+    │                           #   endorsement, timeline, QueryConsole
     └── reactbits/              # Komponen animasi (BlurText, SpotlightCard, Magnet)
 ```
 
 ### Pemuatan bertahap
 
-`ToolsK3Showcase` dan seluruh modal dimuat lewat `React.lazy()` sehingga bundel awal
-tidak ikut membawa simulator IBPR, lightbox 4K, maupun command palette.
+`ToolsK3Showcase`, `FieldGallery`, `QueryConsole`, dan seluruh modal dimuat lewat
+`React.lazy()` sehingga bundel awal tidak ikut membawa simulator IBPR, lightbox 4K,
+galeri lapangan, konsol tanya-jawab, maupun command palette.
 
 ## Aksesibilitas & SEO
 
@@ -80,6 +83,27 @@ TypeScript akan menandai bila ada terjemahan `id`/`en` yang belum lengkap.
 
 Gambar sumber beresolusi tinggi disimpan di `public/images/` (galeri Tools K3 dalam
 WebP 4K untuk desktop dan HD untuk mobile).
+
+## Peta bagian halaman
+
+Setiap bagian punya `id` yang dipakai oleh navbar, rel navigasi, dan command palette.
+
+| `id` | Bagian | Berkas |
+| --- | --- | --- |
+| `kredensial` | Kredensial resmi & kesiapan sektor | `bento/CredentialsSection.tsx` |
+| `angka` | Rekam jejak angka (metrik animasi) | `bento/MetricsBand.tsx` |
+| `lapangan` | Dokumentasi lapangan (foto asli) | `bento/FieldGallery.tsx` |
+| `tools-k3` | Galeri 4K + simulator Tools K3 | `bento/ToolsK3Showcase.tsx` |
+| `karya` | Studi kasus HSE | `bento/CaseStudiesSection.tsx` |
+| `profil` | Rekam K3 & verifikasi | `bento/EndorsementCarousel.tsx` |
+| `sistem` | Alur penanganan risiko 4 tahap | `bento/ProcessTimelineVisuals.tsx` |
+| `tanya` | Tanya-jawab rekruter | `bento/QueryConsole.tsx` |
+| `faq` | FAQ kualifikasi & penempatan | `App.tsx` |
+
+`MetricsBand` menganimasikan angka dengan `NumberTicker` saat masuk viewport, namun
+nilai sebenarnya tetap ada sebagai teks (`sr-only`) agar terbaca pembaca layar dan
+mesin pencari. `QueryConsole` mengikuti pola WAI-ARIA tablist: panah atas/bawah,
+panah kiri/kanan, `Home`, dan `End` berpindah antar jawaban.
 
 ## Dokumentasi lapangan
 

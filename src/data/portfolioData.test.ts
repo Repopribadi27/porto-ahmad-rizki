@@ -5,9 +5,11 @@ import {
   COMPLIANCE_MATRIX,
   FAQ_ITEMS,
   FIELD_GALLERY,
+  HERO_QUERIES,
   MARQUEE_SAFETY_STANDARDS,
   PROCESS_STAGES,
   SHOWCASE_SCENARIOS,
+  SITE_METRICS,
   TOOLS_K3_GROUPS,
   TOOLS_K3_SPOTLIGHTS,
   type Lang,
@@ -83,6 +85,28 @@ describe("portfolioData — integritas konten bilingual", () => {
       expect(isBilingual(photo.alt), `alt ${photo.id}`).toBe(true);
     }
     expect(new Set(FIELD_GALLERY.map((p) => p.id)).size).toBe(FIELD_GALLERY.length);
+  });
+
+  it("metrik angka lengkap, unik, dan tidak negatif", () => {
+    expect(SITE_METRICS.length).toBeGreaterThanOrEqual(6);
+    expect(new Set(SITE_METRICS.map((m) => m.id)).size).toBe(SITE_METRICS.length);
+    for (const metric of SITE_METRICS) {
+      expect(Number.isFinite(metric.value), `value ${metric.id}`).toBe(true);
+      expect(metric.value, `value ${metric.id}`).toBeGreaterThanOrEqual(0);
+      expect(isBilingual(metric.label), `label ${metric.id}`).toBe(true);
+      expect(isBilingual(metric.detail), `detail ${metric.id}`).toBe(true);
+    }
+    expect(SITE_METRICS.some((m) => m.suffix === "%")).toBe(true);
+  });
+
+  it("konsol tanya-jawab punya pill, prompt, dan jawaban bilingual", () => {
+    expect(HERO_QUERIES.length).toBeGreaterThanOrEqual(4);
+    expect(new Set(HERO_QUERIES.map((q) => q.id)).size).toBe(HERO_QUERIES.length);
+    for (const item of HERO_QUERIES) {
+      expect(isBilingual(item.pill), `pill ${item.id}`).toBe(true);
+      expect(isBilingual(item.prompt), `prompt ${item.id}`).toBe(true);
+      expect(isBilingual(item.answer), `answer ${item.id}`).toBe(true);
+    }
   });
 
   it("FAQ, tahapan proses, dan marquee standar K3 terisi", () => {

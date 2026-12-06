@@ -554,6 +554,60 @@ export const FIELD_GALLERY: FieldPhoto[] = [
   },
 ];
 
+export interface SiteMetric {
+  id: string;
+  value: number;
+  /** Satuan yang mengikuti angka, mis. "%". */
+  suffix?: string;
+  label: Record<Lang, string>;
+  detail: Record<Lang, string>;
+}
+
+/**
+ * Angka ringkas yang seluruhnya berasal dari isi portofolio ini
+ * (Tools K3 18 modul, 27 regulasi, patroli 17 titik, streak 14 hari,
+ * kepatuhan APD, dan rekor near-miss), bukan klaim baru.
+ */
+export const SITE_METRICS: SiteMetric[] = [
+  {
+    id: "tools-modules",
+    value: 18,
+    label: { id: "Modul Tools K3", en: "Tools K3 Modules" },
+    detail: { id: "Platform HSE operasional", en: "Operational HSE platform" },
+  },
+  {
+    id: "regulations",
+    value: 27,
+    label: { id: "Regulasi RI Terindeks", en: "Indonesian Laws Indexed" },
+    detail: { id: "Perpustakaan JDIH K3", en: "K3 legal reference library" },
+  },
+  {
+    id: "shift-points",
+    value: 17,
+    label: { id: "Titik Inspeksi Harian", en: "Daily Inspection Points" },
+    detail: { id: "Patroli 1-tangan + QR", en: "One-hand patrol + QR" },
+  },
+  {
+    id: "patrol-streak",
+    value: 14,
+    label: { id: "Hari Streak Patroli", en: "Day Patrol Streak" },
+    detail: { id: "Hold-to-verify harian", en: "Daily hold-to-verify" },
+  },
+  {
+    id: "ppe-compliance",
+    value: 100,
+    suffix: "%",
+    label: { id: "Kepatuhan APD", en: "PPE Compliance" },
+    detail: { id: "Verifikasi pra-masuk area", en: "Verified before entry" },
+  },
+  {
+    id: "near-miss",
+    value: 0,
+    label: { id: "Near-Miss Tercatat", en: "Logged Near-Miss" },
+    detail: { id: "Zona eksklusi kru steril", en: "Sterile crew exclusion zone" },
+  },
+];
+
 export interface MatrixCapability {
   id: string;
   label: string;
