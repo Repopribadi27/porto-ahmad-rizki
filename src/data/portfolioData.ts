@@ -477,6 +477,137 @@ export const MARQUEE_SAFETY_STANDARDS = [
   "Tools K3 (18 Modul)",
 ];
 
+export interface FieldPhoto {
+  id: string;
+  /** Varian utama (1080 px) untuk desktop / retina. */
+  image: string;
+  /** Varian ringan (540 px) untuk layar kecil. */
+  imageSmall: string;
+  width: number;
+  height: number;
+  chip: Record<Lang, string>;
+  title: Record<Lang, string>;
+  caption: Record<Lang, string>;
+  alt: Record<Lang, string>;
+}
+
+export const FIELD_GALLERY: FieldPhoto[] = [
+  {
+    id: "inspection-checklist",
+    image: "/images/field/01-inspection-checklist.webp",
+    imageSmall: "/images/field/01-inspection-checklist-sm.webp",
+    width: 1080,
+    height: 1440,
+    chip: { id: "Inspeksi K3", en: "HSE Inspection" },
+    title: {
+      id: "Verifikasi Checklist & Dokumen Izin Kerja",
+      en: "Checklist & Permit Document Verification",
+    },
+    caption: {
+      id: "Pemeriksaan langsung dokumen izin kerja dan checklist inspeksi sebelum pekerjaan berisiko tinggi dimulai.",
+      en: "Hands-on review of permit documents and inspection checklists before high-risk work begins.",
+    },
+    alt: {
+      id: "Petugas K3 berhelm putih memeriksa checklist izin kerja di area plant",
+      en: "OSH officer in a white helmet reviewing a work permit checklist on site",
+    },
+  },
+  {
+    id: "site-patrol",
+    image: "/images/field/02-site-patrol.webp",
+    imageSmall: "/images/field/02-site-patrol-sm.webp",
+    width: 1080,
+    height: 1440,
+    chip: { id: "Patroli Area", en: "Area Patrol" },
+    title: {
+      id: "Patroli Plant & Observasi Bahaya",
+      en: "Plant Patrol & Hazard Observation",
+    },
+    caption: {
+      id: "Penelusuran area kerja untuk mencatat kondisi tidak aman, akses terbatas, dan kesiapan jalur evakuasi.",
+      en: "Walking the work area to log unsafe conditions, restricted access, and evacuation route readiness.",
+    },
+    alt: {
+      id: "Petugas HSE berjaket merah berpatroli di area plant industri dengan dokumen di tangan",
+      en: "HSE officer in a red jacket patrolling an industrial plant area holding documents",
+    },
+  },
+  {
+    id: "hse-officer",
+    image: "/images/field/03-hse-officer.webp",
+    imageSmall: "/images/field/03-hse-officer-sm.webp",
+    width: 1080,
+    height: 1440,
+    chip: { id: "Identitas HSE", en: "HSE Identity" },
+    title: {
+      id: "Identifikasi Personel K3 di Area Kerja",
+      en: "On-Site HSE Personnel Identification",
+    },
+    caption: {
+      id: "Atribut HSE, helm bersertifikat, dan jalur komunikasi radio aktif sebagai penanda personel K3 yang mudah dikenali.",
+      en: "HSE insignia, certified helmet, and a live radio channel keep safety personnel identifiable on the work front.",
+    },
+    alt: {
+      id: "Tampak belakang petugas HSE berjaket merah dengan tulisan HSE dan helm proyek putih",
+      en: "Rear view of an HSE officer in a red jacket with HSE lettering and a white hard hat",
+    },
+  },
+];
+
+export interface SiteMetric {
+  id: string;
+  value: number;
+  /** Satuan yang mengikuti angka, mis. "%". */
+  suffix?: string;
+  label: Record<Lang, string>;
+  detail: Record<Lang, string>;
+}
+
+/**
+ * Angka ringkas yang seluruhnya berasal dari isi portofolio ini
+ * (Tools K3 18 modul, 27 regulasi, patroli 17 titik, streak 14 hari,
+ * kepatuhan APD, dan rekor near-miss), bukan klaim baru.
+ */
+export const SITE_METRICS: SiteMetric[] = [
+  {
+    id: "tools-modules",
+    value: 18,
+    label: { id: "Modul Tools K3", en: "Tools K3 Modules" },
+    detail: { id: "Platform HSE operasional", en: "Operational HSE platform" },
+  },
+  {
+    id: "regulations",
+    value: 27,
+    label: { id: "Regulasi RI Terindeks", en: "Indonesian Laws Indexed" },
+    detail: { id: "Perpustakaan JDIH K3", en: "K3 legal reference library" },
+  },
+  {
+    id: "shift-points",
+    value: 17,
+    label: { id: "Titik Inspeksi Harian", en: "Daily Inspection Points" },
+    detail: { id: "Patroli 1-tangan + QR", en: "One-hand patrol + QR" },
+  },
+  {
+    id: "patrol-streak",
+    value: 14,
+    label: { id: "Hari Streak Patroli", en: "Day Patrol Streak" },
+    detail: { id: "Hold-to-verify harian", en: "Daily hold-to-verify" },
+  },
+  {
+    id: "ppe-compliance",
+    value: 100,
+    suffix: "%",
+    label: { id: "Kepatuhan APD", en: "PPE Compliance" },
+    detail: { id: "Verifikasi pra-masuk area", en: "Verified before entry" },
+  },
+  {
+    id: "near-miss",
+    value: 0,
+    label: { id: "Near-Miss Tercatat", en: "Logged Near-Miss" },
+    detail: { id: "Zona eksklusi kru steril", en: "Sterile crew exclusion zone" },
+  },
+];
+
 export interface MatrixCapability {
   id: string;
   label: string;
@@ -1043,4 +1174,210 @@ export const TOOLS_K3_GROUPS: ToolsK3ModuleGroup[] = [
       { code: "18", name: { id: "Multi-Sektor & Backup JSON", en: "Multi-Sector & Cloud Sync" }, note: { id: "Profil Konstruksi/Industri, tema terang/gelap & backup", en: "Industry sector presets, themes & JSON backup" } },
     ],
   },
+];
+
+export interface SpotlightHazard {
+  id: string;
+  code: string;
+  level: Record<Lang, string>;
+  zone: Record<Lang, string>;
+  hazard: Record<Lang, string>;
+  control: Record<Lang, string>;
+}
+
+/**
+ * Enam pekerjaan berisiko tinggi yang izin kerjanya sudah dibahas di bagian
+ * lain portofolio ini, kini disajikan sebagai daftar bahaya + kendali wajib.
+ */
+export const SPOTLIGHT_HAZARDS: SpotlightHazard[] = [
+  {
+    id: "height",
+    code: "H-01",
+    level: { id: "Risiko Tinggi", en: "High Risk" },
+    zone: { id: "Bekerja di Ketinggian", en: "Work at Height" },
+    hazard: {
+      id: "Jatuh dari platform, tangga, atau tepi lantai tanpa pengaman tepi.",
+      en: "Fall from platforms, ladders, or unprotected floor edges.",
+    },
+    control: {
+      id: "Full body harness terankur ganda, pengaman tepi, dan verifikasi titik jangkar sebelum naik.",
+      en: "Double-lanyard full body harness, edge protection, and anchor-point verification before ascent.",
+    },
+  },
+  {
+    id: "confined",
+    code: "H-02",
+    level: { id: "Risiko Kritis", en: "Critical Risk" },
+    zone: { id: "Ruang Terbatas", en: "Confined Space" },
+    hazard: {
+      id: "Defisiensi oksigen dan akumulasi gas beracun atau mudah terbakar di dasar ruang.",
+      en: "Oxygen deficiency and toxic or flammable gas build-up at the bottom of the space.",
+    },
+    control: {
+      id: "Uji atmosfer sebelum dan selama masuk, izin masuk tertulis, pengawas standby, dan blower ventilasi.",
+      en: "Atmospheric testing before and during entry, written entry permit, standby attendant, and ventilation blower.",
+    },
+  },
+  {
+    id: "excavation",
+    code: "H-03",
+    level: { id: "Risiko Tinggi", en: "High Risk" },
+    zone: { id: "Penggalian", en: "Excavation" },
+    hazard: {
+      id: "Longsor dinding galian dan kejatuhan material ke dalam parit terbuka.",
+      en: "Excavation wall collapse and material falling into an open trench.",
+    },
+    control: {
+      id: "Shoring atau sloping sesuai jenis tanah, rambu batas aman, dan tangga keluar setiap 7,5 meter.",
+      en: "Shoring or sloping matched to soil type, safe-edge barricades, and an exit ladder every 7.5 metres.",
+    },
+  },
+  {
+    id: "hotwork",
+    code: "H-04",
+    level: { id: "Risiko Tinggi", en: "High Risk" },
+    zone: { id: "Pekerjaan Panas", en: "Hot Work" },
+    hazard: {
+      id: "Percikan las memicu kebakaran pada material sekitar atau gas yang tertinggal.",
+      en: "Welding sparks igniting surrounding material or residual flammable gas.",
+    },
+    control: {
+      id: "Izin kerja panas, fire watcher selama dan 30 menit sesudah kerja, APAR siap, dan uji gas area.",
+      en: "Hot work permit, a fire watcher during work and 30 minutes after, charged extinguishers, and area gas testing.",
+    },
+  },
+  {
+    id: "lifting",
+    code: "H-05",
+    level: { id: "Risiko Tinggi", en: "High Risk" },
+    zone: { id: "Pengangkatan", en: "Lifting Operation" },
+    hazard: {
+      id: "Kegagalan rigging, beban melebihi load chart, atau ayunan beban ke area orang.",
+      en: "Rigging failure, load exceeding the chart, or load swing into a manned area.",
+    },
+    control: {
+      id: "Rencana pengangkatan, verifikasi load chart, tali tag line, dan zona eksklusi kru di bawah beban.",
+      en: "Lift plan, load-chart verification, tag lines, and a crew exclusion zone under the load.",
+    },
+  },
+  {
+    id: "loto",
+    code: "H-06",
+    level: { id: "Risiko Kritis", en: "Critical Risk" },
+    zone: { id: "Listrik & LOTO", en: "Electrical & LOTO" },
+    hazard: {
+      id: "Energi tersisa dan start ulang tak terduga saat mesin sedang diperbaiki.",
+      en: "Residual energy and unexpected restart while machinery is under repair.",
+    },
+    control: {
+      id: "Lockout tagout pada sumber energi, uji tegangan nol, dan pelepasan energi tersimpan sebelum bekerja.",
+      en: "Lockout tagout at the energy source, zero-voltage verification, and stored-energy release before work.",
+    },
+  },
+];
+
+export interface ControlLayer {
+  id: string;
+  index: string;
+  name: Record<Lang, string>;
+  summary: Record<Lang, string>;
+  points: Record<Lang, string[]>;
+}
+
+/** Hirarki pengendalian risiko, disusun sebagai tumpukan dari yang terkuat. */
+export const CONTROL_LAYERS: ControlLayer[] = [
+  {
+    id: "elimination",
+    index: "01",
+    name: { id: "Eliminasi", en: "Elimination" },
+    summary: {
+      id: "Bahaya dihapus dari desain pekerjaan sebelum ada orang yang terpapar.",
+      en: "The hazard is removed from the work design before anyone is exposed.",
+    },
+    points: {
+      id: [
+        "Kerjakan dari permukaan tanah, bukan dari ketinggian.",
+        "Pindahkan jalur orang agar tidak melewati area alat bergerak.",
+      ],
+      en: [
+        "Perform the task from ground level instead of at height.",
+        "Reroute foot traffic away from moving plant.",
+      ],
+    },
+  },
+  {
+    id: "engineering",
+    index: "02",
+    name: { id: "Rekayasa", en: "Engineering" },
+    summary: {
+      id: "Bahaya diisolasi secara fisik saat eliminasi belum bisa dilakukan.",
+      en: "The hazard is physically isolated when elimination is not yet possible.",
+    },
+    points: {
+      id: [
+        "Pengaman tepi, guard mesin, dan interlock pada pintu akses.",
+        "Ventilasi paksa, penahan galian, dan penangkal petir.",
+      ],
+      en: [
+        "Edge protection, machine guards, and interlocks on access doors.",
+        "Forced ventilation, excavation supports, and lightning protection.",
+      ],
+    },
+  },
+  {
+    id: "administrative",
+    index: "03",
+    name: { id: "Administratif", en: "Administrative" },
+    summary: {
+      id: "Perilaku kerja diarahkan lewat aturan, izin, dan pengawasan terukur.",
+      en: "Work behaviour is directed through rules, permits, and measured supervision.",
+    },
+    points: {
+      id: [
+        "Izin kerja, JSA, dan toolbox meeting sebelum tugas dimulai.",
+        "Rotasi shift panas, rambu batas, dan inspeksi 17 titik per shift.",
+      ],
+      en: [
+        "Work permits, JSA, and toolbox meetings before the task begins.",
+        "Heat shift rotation, boundary signage, and 17-point per-shift inspections.",
+      ],
+    },
+  },
+  {
+    id: "ppe",
+    index: "04",
+    name: { id: "Alat Pelindung Diri", en: "Personal Protective Equipment" },
+    summary: {
+      id: "Lapis terakhir yang menahan sisa risiko saat tiga lapis di atas sudah maksimal.",
+      en: "The final layer absorbing residual risk once the three layers above are exhausted.",
+    },
+    points: {
+      id: [
+        "Helm, harness, kulit pelindung, dan respirator sesuai hasil uji gas.",
+        "Kepatuhan APD diverifikasi sebelum masuk area kerja, bukan sesudah insiden.",
+      ],
+      en: [
+        "Helmets, harnesses, protective clothing, and respirators matched to gas test results.",
+        "PPE compliance verified before entering the work area, not after an incident.",
+      ],
+    },
+  },
+];
+
+export interface TechSheetRow {
+  label: Record<Lang, string>;
+  value: string;
+}
+
+/** Ringkasan teknis kualifikasi; seluruh nilainya sudah ada di bagian lain situs. */
+export const TECH_SHEET_ROWS: TechSheetRow[] = [
+  { label: { id: "Sertifikasi", en: "Certification" }, value: "Ahli K3 Umum (AK3U) — Kemenaker RI" },
+  { label: { id: "Lembaga", en: "Issuing Body" }, value: "Mutiara Mutu Sertifikasi" },
+  { label: { id: "Dasar Hukum", en: "Legal Basis" }, value: "UU No. 1/1970 · PP No. 50/2012" },
+  { label: { id: "Statistik K3", en: "K3 Statistics" }, value: "PER.03/MEN/1998 (FR / SR)" },
+  { label: { id: "Matriks Risiko", en: "Risk Matrix" }, value: "IBPR / HIRADC 5×5" },
+  { label: { id: "Platform", en: "Platform" }, value: "Tools K3 — 18 modul" },
+  { label: { id: "Perpustakaan", en: "Library" }, value: "27 regulasi RI terindeks" },
+  { label: { id: "Inspeksi", en: "Inspection" }, value: "17 titik per shift" },
+  { label: { id: "Pelaporan", en: "Reporting" }, value: "P2K3 — ekspor PDF & Excel" },
 ];

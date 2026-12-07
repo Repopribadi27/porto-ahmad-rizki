@@ -251,6 +251,84 @@ a,
     0 1px 0 rgba(255, 255, 255, 0.15) inset;
 }
 
+/* ── Senter Inspeksi: lapisan sorot yang mengikuti kursor ──────────────── */
+.sentor-panel {
+  --torch-r: 270px;
+}
+@media (max-width: 640px) {
+  .sentor-panel {
+    --torch-r: 180px;
+  }
+}
+
+.sentor-layer {
+  mask-image: radial-gradient(
+    circle var(--torch-r) at var(--torch-x, 50%) var(--torch-y, 50%),
+    #000 0%,
+    rgba(0, 0, 0, 0.74) 44%,
+    transparent 78%
+  );
+  -webkit-mask-image: radial-gradient(
+    circle var(--torch-r) at var(--torch-x, 50%) var(--torch-y, 50%),
+    #000 0%,
+    rgba(0, 0, 0, 0.74) 44%,
+    transparent 78%
+  );
+  transition: opacity 340ms var(--ease-out);
+}
+
+.sentor-layer[data-revealed="true"] {
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+
+/* Cincin cahaya tipis di tepi sorot, dibuat murni dari gradien */
+.sentor-rim {
+  background: radial-gradient(
+    circle var(--torch-r) at var(--torch-x, 50%) var(--torch-y, 50%),
+    transparent 68%,
+    rgba(255, 255, 255, 0.13) 84%,
+    transparent 97%
+  );
+}
+
+/* ── Lembar Teknis: grain hidup yang dibatasi pada panel ───────────────── */
+.blueprint-grain::after {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  opacity: 0.14;
+  mix-blend-mode: overlay;
+  animation: blueprint-jitter 1.1s steps(4) infinite;
+  pointer-events: none;
+}
+
+@keyframes blueprint-jitter {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-30px, -26px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blueprint-grain::after {
+    animation: none;
+  }
+}
+
+/* Penggaris tick untuk sudut lembar teknis */
+.ruler-ticks {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.55) 0 1px,
+    transparent 1px 10px
+  );
+}
+
 @media print {
   body {
     background: #ffffff !important;

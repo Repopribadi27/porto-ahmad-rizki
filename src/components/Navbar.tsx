@@ -97,9 +97,13 @@ export function Navbar({
       >
         <div className="flex items-center justify-between gap-2">
           {/* Brand */}
-          <button
-            type="button"
-            onClick={() => handleLinkClick("top")}
+          <a
+            href="#top"
+            onClick={(e) => {
+              e.preventDefault();
+              handleLinkClick("top");
+            }}
+            aria-label={lang === "id" ? "Ke atas halaman" : "Back to top"}
             className="pressable flex min-h-[40px] shrink-0 items-center gap-2.5 rounded-full pr-1.5 text-left whitespace-nowrap"
           >
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white font-mono text-xs font-bold text-[#09090B] shadow-xs">
@@ -115,17 +119,21 @@ export function Navbar({
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-55" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-white" />
             </span>
-          </button>
+          </a>
 
           {/* Desktop Navigation */}
           <nav aria-label="Main navigation" className="hidden items-center gap-0.5 lg:flex">
             {navLinks.map((item) => {
               const isActive = activeId === item.id;
               return (
-                <button
+                <a
                   key={item.id}
-                  type="button"
-                  onClick={() => handleLinkClick(item.id)}
+                  href={`#${item.id}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleLinkClick(item.id);
+                  }}
+                  aria-current={isActive ? "true" : undefined}
                   className={`relative min-h-[36px] rounded-full px-3.5 text-xs font-medium whitespace-nowrap transition-colors ${
                     isActive ? "text-white" : "text-[#A1A1AA] hover:text-white"
                   }`}
@@ -138,7 +146,7 @@ export function Navbar({
                     />
                   )}
                   <span className="relative z-10">{item.label[lang]}</span>
-                </button>
+                </a>
               );
             })}
           </nav>
@@ -250,10 +258,14 @@ export function Navbar({
 
             <div className="flex flex-col gap-1">
               {navLinks.map((item) => (
-                <button
+                <a
                   key={item.id}
-                  type="button"
-                  onClick={() => handleLinkClick(item.id)}
+                  href={`#${item.id}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleLinkClick(item.id);
+                  }}
+                  aria-current={activeId === item.id ? "true" : undefined}
                   className={`pressable flex min-h-[44px] items-center justify-between rounded-xl px-3.5 text-left text-sm font-medium ${
                     activeId === item.id
                       ? "border border-white/15 bg-white/12 text-white"
@@ -262,7 +274,7 @@ export function Navbar({
                 >
                   <span>{item.label[lang]}</span>
                   <ArrowUpRight className="h-4 w-4 text-[#A1A1AA]" strokeWidth={1.75} />
-                </button>
+                </a>
               ))}
 
               <div className="mt-2 grid grid-cols-2 gap-2 border-t border-white/10 pt-3">

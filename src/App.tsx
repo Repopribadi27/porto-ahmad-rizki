@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, lazy, useEffect, useMemo, useState } from "react";
 import Lenis from "lenis";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import {
@@ -16,26 +16,51 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
-import { Lens } from "@/components/ui/lens";
 import { Marquee } from "@/components/ui/marquee";
 import { GlassSurface } from "@/components/ui/GlassSurface";
-import SpotlightCard from "@/components/reactbits/SpotlightCard/SpotlightCard";
 import Magnet from "@/components/reactbits/Magnet/Magnet";
 import { Navbar, type NavItem } from "@/components/Navbar";
 import { HeroBentoVisuals } from "@/components/bento/HeroBentoVisuals";
 import { CredentialsSection } from "@/components/bento/CredentialsSection";
 import { CapabilitiesBentoGrid } from "@/components/bento/CapabilitiesBentoGrid";
-import { ToolsK3Showcase } from "@/components/bento/ToolsK3Showcase";
+const ToolsK3Showcase = lazy(() =>
+  import("@/components/bento/ToolsK3Showcase").then((m) => ({ default: m.ToolsK3Showcase }))
+);
 import { EndorsementCarousel } from "@/components/bento/EndorsementCarousel";
+import { CaseStudiesSection } from "@/components/bento/CaseStudiesSection";
+import { MetricsBand } from "@/components/bento/MetricsBand";
+import { SectionRail, type RailSection } from "@/components/SectionRail";
+
+const QueryConsole = lazy(() =>
+  import("@/components/bento/QueryConsole").then((m) => ({ default: m.QueryConsole }))
+);
+const SpotlightInspection = lazy(() =>
+  import("@/components/bento/SpotlightInspection").then((m) => ({ default: m.SpotlightInspection }))
+);
+const ControlStack = lazy(() =>
+  import("@/components/bento/ControlStack").then((m) => ({ default: m.ControlStack }))
+);
+const TechSheet = lazy(() =>
+  import("@/components/bento/TechSheet").then((m) => ({ default: m.TechSheet }))
+);
+
+const FieldGallery = lazy(() =>
+  import("@/components/bento/FieldGallery").then((m) => ({ default: m.FieldGallery }))
+);
 import { ProcessTimelineVisuals } from "@/components/bento/ProcessTimelineVisuals";
+const CaseStudyModal = lazy(() =>
+  import("@/components/Modals").then((m) => ({ default: m.CaseStudyModal }))
+);
+const ContactModal = lazy(() =>
+  import("@/components/Modals").then((m) => ({ default: m.ContactModal }))
+);
+const ResumeBriefModal = lazy(() =>
+  import("@/components/Modals").then((m) => ({ default: m.ResumeBriefModal }))
+);
+const CommandPaletteModal = lazy(() =>
+  import("@/components/Modals").then((m) => ({ default: m.CommandPaletteModal }))
+);
 import {
-  CaseStudyModal,
-  CommandPaletteModal,
-  ContactModal,
-  ResumeBriefModal,
-} from "@/components/Modals";
-import {
-  CASE_STUDIES,
   FAQ_ITEMS,
   MARQUEE_SAFETY_STANDARDS,
   SHOWCASE_SCENARIOS,
@@ -52,7 +77,6 @@ export default function App() {
   const [lang, setLang] = useState<Lang>("id");
   const [heroFilter, setHeroFilter] = useState("");
   const [heroMode, setHeroMode] = useState<"hse" | "tools">("hse");
-  const [filterCat, setFilterCat] = useState<"all" | "field" | "tech">("all");
   const [scenarioIdx, setScenarioIdx] = useState(0);
   const [checkedGates, setCheckedGates] = useState<Record<string, boolean>>({});
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -187,18 +211,32 @@ export default function App() {
     }
   };
 
-  const filteredStudies = useMemo(() => {
-    if (filterCat === "all") return CASE_STUDIES;
-    return CASE_STUDIES.filter((s) => s.category === filterCat);
-  }, [filterCat]);
-
   const navLinks: NavItem[] = [
     { id: "kredensial", label: { id: "Kredensial", en: "Credentials" } },
+    { id: "lapangan", label: { id: "Lapangan", en: "Field" } },
     { id: "tools-k3", label: { id: "Tools K3", en: "Tools K3" } },
     { id: "karya", label: { id: "Studi Kasus", en: "Case Studies" } },
     { id: "profil", label: { id: "Rekam K3", en: "Track Record" } },
     { id: "sistem", label: { id: "Alur K3", en: "Process" } },
   ];
+
+  const railSections: RailSection[] = useMemo(
+    () => [
+      { id: "kredensial", label: lang === "id" ? "Kredensial" : "Credentials" },
+      { id: "angka", label: lang === "id" ? "Rekam Angka" : "Numbers" },
+      { id: "lapangan", label: lang === "id" ? "Lapangan" : "Field" },
+      { id: "senter", label: lang === "id" ? "Senter Inspeksi" : "Inspection Torch" },
+      { id: "lapis", label: lang === "id" ? "Lapis Kendali" : "Control Layers" },
+      { id: "tools-k3", label: "Tools K3" },
+      { id: "karya", label: lang === "id" ? "Studi Kasus" : "Case Studies" },
+      { id: "profil", label: lang === "id" ? "Rekam K3" : "Track Record" },
+      { id: "sistem", label: lang === "id" ? "Alur K3" : "Process" },
+      { id: "lembar", label: lang === "id" ? "Lembar Teknis" : "Tech Sheet" },
+      { id: "tanya", label: lang === "id" ? "Tanya-Jawab" : "Q&A" },
+      { id: "faq", label: "FAQ" },
+    ],
+    [lang],
+  );
 
   const handleSelectHeroScenario = (idx: number) => {
     setScenarioIdx(idx);
@@ -223,7 +261,12 @@ export default function App() {
       { id: "h4", label: lang === "id" ? "Matriks Risiko IBPR / HIRADC 5×5" : "5×5 IBPR / HIRADC Risk Matrix", target: "tools-k3" },
       { id: "h5", label: lang === "id" ? "Kalkulator Statistik PER.03/MEN/1998" : "PER.03/MEN/1998 FR/SR Engine", target: "tools-k3" },
       { id: "h6", label: lang === "id" ? "Inspeksi Shift 17 Titik & P2H Alat" : "17-Pt Daily Patrol & P2H Fleet", target: "sistem" },
-      { id: "h7", label: lang === "id" ? "Ringkas CV 1 Halaman Siap Cetak" : "Printable 1-Page HRD Brief", action: () => setResumeOpen(true) },
+      { id: "h7", label: lang === "id" ? "Senter Inspeksi Bahaya" : "Hazard Inspection Torch", target: "senter" },
+      { id: "h8", label: lang === "id" ? "Hirarki Lapis Kendali Risiko" : "Risk Control Hierarchy Stack", target: "lapis" },
+      { id: "h9", label: lang === "id" ? "Lembar Teknis K3 Monokrom" : "Monochrome K3 Technical Sheet", target: "lembar" },
+      { id: "h10", label: lang === "id" ? "Ringkas CV 1 Halaman Siap Cetak" : "Printable 1-Page HRD Brief", action: () => setResumeOpen(true) },
+      { id: "h8", label: lang === "id" ? "Rekam Jejak Angka K3" : "Track Record in Numbers", target: "angka" },
+      { id: "h9", label: lang === "id" ? "Tanya-Jawab Rekruter & K3" : "Recruiter & K3 Q&A", target: "tanya" },
     ];
     const toolsList = [
       { id: "t1", label: lang === "id" ? "Galeri Asli 4K (Dark & Light Mode)" : "Authentic 4K Gallery (Dark & Light)", target: "tools-k3" },
@@ -259,7 +302,22 @@ export default function App() {
           onOpenCommand={() => setCommandOpen(true)}
         />
 
-        <main className="relative z-10 mx-auto w-full max-w-[1160px] overflow-x-clip px-4 pt-4 sm:px-6 sm:pt-8 lg:px-8 lg:pt-12">
+        <a
+          href="#main"
+          className="pressable sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:inline-flex focus:min-h-[40px] focus:items-center focus:rounded-full focus:bg-white focus:px-4 focus:text-sm focus:font-semibold focus:text-[#09090B]"
+        >
+          {lang === "id" ? "Lewati ke konten utama" : "Skip to main content"}
+        </a>
+
+        <SectionRail
+          sections={railSections}
+          ariaLabel={lang === "id" ? "Navigasi bagian halaman" : "Page section navigation"}
+        />
+
+        <main
+          id="main"
+          className="relative z-10 mx-auto w-full max-w-[1160px] overflow-x-clip px-4 pt-4 sm:px-6 sm:pt-8 lg:px-8 lg:pt-12"
+        >
           {/* SECTION 1: EDITORIAL HERO + SIGNATURE SMOKED LIQUID GLASS WIDGET */}
           <section aria-labelledby="hero-heading">
             <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-12">
@@ -323,14 +381,17 @@ export default function App() {
                   </Magnet>
 
                   <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center sm:gap-3">
-                    <button
-                      type="button"
-                      onClick={() => scrollToSection("tools-k3")}
+                    <a
+                      href="#tools-k3"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        scrollToSection("tools-k3");
+                      }}
                       className="pressable glass-pill-dark inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full px-3 text-xs font-medium sm:min-h-[46px] sm:px-5 sm:text-sm"
                     >
                       <Layers className="h-4 w-4 shrink-0 text-white" strokeWidth={1.85} />
                       <span className="truncate">{lang === "id" ? "Galeri 4K" : "4K Screens"}</span>
-                    </button>
+                    </a>
 
                     <button
                       type="button"
@@ -388,6 +449,8 @@ export default function App() {
                     <img
                       src="/images/ahmad-studio.jpg"
                       alt="Ahmad Rizki Syah Putra, S.T."
+                      width={320}
+                      height={400}
                       className="h-12 w-12 shrink-0 rounded-2xl border border-white/25 object-cover object-[50%_18%] shadow-sm"
                       loading="eager"
                     />
@@ -445,25 +508,45 @@ export default function App() {
 
                     {/* Interactive Checklist Rows with White Play Circles & Soft Alpha Bottom Fade */}
                     <div className="mask-fade-bottom mt-3 max-h-[248px] space-y-1.5 overflow-hidden">
-                      {glassWidgetItems.map((item) => (
-                        <button
-                          key={item.id}
-                          type="button"
-                          onClick={() =>
-                            "action" in item && item.action
-                              ? item.action()
-                              : scrollToSection(item.target ?? "kredensial")
-                          }
-                          className="pressable group flex min-h-[34px] w-full items-center justify-between gap-2 rounded-xl px-2 py-1 text-left transition-colors hover:bg-white/[0.06]"
-                        >
-                          <span className="truncate text-xs font-normal text-[#E4E4E7] group-hover:text-white">
-                            {item.label}
-                          </span>
-                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-[#09090B] transition-transform group-hover:scale-105">
-                            <Play className="ml-0.5 h-2.5 w-2.5 fill-current" />
-                          </span>
-                        </button>
-                      ))}
+                      {glassWidgetItems.map((item) => {
+                        const rowClass =
+                          "pressable group flex min-h-[34px] w-full items-center justify-between gap-2 rounded-xl px-2 py-1 text-left transition-colors hover:bg-white/[0.06]";
+                        const target = "target" in item ? item.target : null;
+                        const rowInner = (
+                          <>
+                            <span className="truncate text-xs font-normal text-[#E4E4E7] group-hover:text-white">
+                              {item.label}
+                            </span>
+                            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-[#09090B] transition-transform group-hover:scale-105">
+                              <Play className="ml-0.5 h-2.5 w-2.5 fill-current" />
+                            </span>
+                          </>
+                        );
+                        return target ? (
+                          <a
+                            key={item.id}
+                            href={`#${target}`}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              scrollToSection(target);
+                            }}
+                            className={rowClass}
+                          >
+                            {rowInner}
+                          </a>
+                        ) : (
+                          <button
+                            key={item.id}
+                            type="button"
+                            onClick={() => {
+                              if ("action" in item && item.action) item.action();
+                            }}
+                            className={rowClass}
+                          >
+                            {rowInner}
+                          </button>
+                        );
+                      })}
                     </div>
                   </GlassSurface>
                 </GlassSurface>
@@ -496,167 +579,43 @@ export default function App() {
             onOpenResume={() => setResumeOpen(true)}
           />
 
-          {/* SECTION 3: MATRIX KEPATUHAN & BENTO 2+3 ASIMETRIS */}
+          {/* SECTION 3: REKAM JEJAK ANGKA (METRIK ANIMASI) */}
+          <MetricsBand lang={lang} />
+
+          {/* SECTION 4: MATRIX KEPATUHAN & BENTO 2+3 ASIMETRIS */}
           <CapabilitiesBentoGrid
             lang={lang}
             onContact={() => setContactOpen(true)}
             onInspectCases={() => scrollToSection("karya")}
           />
 
-          {/* SECTION 4: DUAL-THEME 4K TOOLS K3 GALERI + LIVE SIMULATOR */}
-          <ToolsK3Showcase lang={lang} />
+          {/* SECTION 5: DOKUMENTASI LAPANGAN ASLI (FOTO AKTUAL) */}
+          <Suspense fallback={<div aria-hidden="true" className="mt-14 min-h-[460px] sm:mt-24" />}>
+            <FieldGallery lang={lang} />
+          </Suspense>
 
-          {/* SECTION 5: SELECTED UNIVERSAL HSE CASE STUDIES */}
-          <section id="karya" className="mt-16 scroll-mt-24 md:mt-24">
-            <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-              <div>
-                <h2 className="text-2xl font-normal tracking-[-0.03em] text-[#A1A1AA] sm:text-3xl">
-                  {lang === "id" ? (
-                    <>
-                      Studi Kasus <strong className="font-semibold text-white">Keselamatan &amp; Inovasi</strong> HSE
-                    </>
-                  ) : (
-                    <>
-                      Selected <strong className="font-semibold text-white">Safety Case Studies</strong>
-                    </>
-                  )}
-                </h2>
-                <p className="mt-2 max-w-xl text-sm text-[#A1A1AA]">
-                  {lang === "id"
-                    ? "Klik kartu untuk memeriksa analisis bahaya, hierarki pengendalian PP 50/2012, dan output keselamatan tiap inisiatif."
-                    : "Click any card to review hazard registers, Hierarchy of Controls, and measurable compliance outcomes."}
-                </p>
-              </div>
+          {/* SECTION 6: SENTER INSPEKSI — LEMBAR BAHYA YANG DISOROT KURSOR */}
+          <Suspense fallback={<div aria-hidden="true" className="mt-16 min-h-[620px] md:mt-24" />}>
+            <SpotlightInspection lang={lang} finePointer={finePointer} />
+          </Suspense>
 
-              <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter case studies">
-                {(
-                  [
-                    { key: "all", label: { id: "Semua", en: "All" } },
-                    { key: "field", label: { id: "Operasional K3", en: "Field HSE" } },
-                    { key: "tech", label: { id: "Tools K3 & AI", en: "Tools & AI" } },
-                  ] as const
-                ).map((tab) => {
-                  const active = filterCat === tab.key;
-                  return (
-                    <button
-                      key={tab.key}
-                      type="button"
-                      onClick={() => setFilterCat(tab.key)}
-                      aria-pressed={active}
-                      className={`relative pressable min-h-[38px] rounded-full px-4 text-xs font-semibold ${
-                        active ? "text-[#09090B]" : "glass-pill-dark"
-                      }`}
-                    >
-                      {active && (
-                        <motion.span
-                          layoutId="caseFilterPill"
-                          transition={{ type: "spring", stiffness: 360, damping: 32 }}
-                          className="absolute inset-0 rounded-full bg-white"
-                        />
-                      )}
-                      <span className="relative z-10">{tab.label[lang]}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+          {/* SECTION 7: TUMPUKAN LAPIS KENDALI RISIKO (STICKY STACKING) */}
+          <Suspense fallback={<div aria-hidden="true" className="mt-16 min-h-[520px] md:mt-24" />}>
+            <ControlStack lang={lang} />
+          </Suspense>
 
-            <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-              {filteredStudies.map((study) => (
-                <SpotlightCard
-                  key={study.id}
-                  theme="dark"
-                  spotlightColor="#FFFFFF"
-                  intensity={0.14}
-                  borderGlow={0.4}
-                  spotlightSize={320}
-                  className="glass-obsidian !p-4 flex h-full flex-col justify-between rounded-[28px]"
-                  style={
-                    {
-                      "--spotlight-card-surface": "rgba(18, 18, 22, 0.58)",
-                      "--spotlight-card-border": "rgba(255, 255, 255, 0.14)",
-                    } as React.CSSProperties
-                  }
-                >
-                  <div>
-                    <div className="bg-silk-sheen-panel overflow-hidden rounded-[20px] border border-white/10 p-2.5">
-                      {finePointer ? (
-                        <Lens zoomFactor={1.45} lensSize={145} ariaLabel={study.title[lang]}>
-                          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[14px] bg-[#09090B] shadow-beautiful-sm">
-                            <img
-                              src={study.image}
-                              alt={study.title[lang]}
-                              style={{ objectPosition: study.imagePosition ?? "50% 50%" }}
-                              className="h-full w-full object-cover"
-                              loading="lazy"
-                            />
-                          </div>
-                        </Lens>
-                      ) : (
-                        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[14px] bg-[#09090B] shadow-beautiful-sm">
-                          <img
-                            src={study.image}
-                            alt={study.title[lang]}
-                            style={{ objectPosition: study.imagePosition ?? "50% 50%" }}
-                            className="h-full w-full object-cover"
-                            loading="lazy"
-                          />
-                        </div>
-                      )}
-                    </div>
+          {/* SECTION 8: DUAL-THEME 4K TOOLS K3 GALERI + LIVE SIMULATOR */}
+          <Suspense fallback={<div aria-hidden="true" className="mt-14 min-h-[560px] sm:mt-24" />}>
+            <ToolsK3Showcase lang={lang} />
+          </Suspense>
 
-                    <div className="px-2 pt-5 pb-3">
-                      <div className="flex items-center justify-between gap-2 text-xs font-medium">
-                        <span className="text-[#D4D4D8]">{study.tag[lang]}</span>
-                        <span className="font-mono text-[11px] tabular-nums text-[#71717A]">
-                          {study.year}
-                        </span>
-                      </div>
+          {/* SECTION 9: SELECTED UNIVERSAL HSE CASE STUDIES */}
+          <CaseStudiesSection lang={lang} finePointer={finePointer} onOpenStudy={setActiveStudy} />
 
-                      <h3 className="mt-2 text-xl font-semibold leading-snug tracking-tight text-white">
-                        {study.title[lang]}
-                      </h3>
-
-                      <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[#A1A1AA]">
-                        {study.overview[lang]}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="px-2 pb-1">
-                    <div className="grid grid-cols-3 gap-2 border-t border-white/10 pt-3.5">
-                      {study.metrics.map((m) => (
-                        <div key={m.value}>
-                          <div className="text-[11px] text-[#71717A]">{m.label[lang]}</div>
-                          <div className="mt-0.5 font-mono text-xs font-semibold text-white">
-                            {m.value}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => setActiveStudy(study)}
-                      className="pressable glass-pill-dark mt-4 flex min-h-[44px] w-full items-center justify-between rounded-xl px-4 text-xs font-semibold"
-                    >
-                      <span>
-                        {lang === "id" ? "Buka Detail Pengendalian" : "Open Controls Dossier"}
-                      </span>
-                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#09090B]">
-                        <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
-                      </span>
-                    </button>
-                  </div>
-                </SpotlightCard>
-              ))}
-            </div>
-          </section>
-
-          {/* SECTION 6: HORIZONTAL VERIFICATION CAROUSEL (Embla) */}
+          {/* SECTION 10: HORIZONTAL VERIFICATION CAROUSEL (Embla) */}
           <EndorsementCarousel lang={lang} wibTime={wibTime} />
 
-          {/* SECTION 7: 4-STAGE ZIG-ZAG RISK DELIVERY PROCESS TIMELINE */}
+          {/* SECTION 11: 4-STAGE ZIG-ZAG RISK DELIVERY PROCESS TIMELINE */}
           <ProcessTimelineVisuals
             lang={lang}
             scenarioIdx={scenarioIdx}
@@ -665,7 +624,17 @@ export default function App() {
             onToggleGate={toggleGate}
           />
 
-          {/* SECTION 8: HAIRLINE FAQ ACCORDION */}
+          {/* SECTION 12: LEMBAR TEKNIS MONOKROM (BLUEPRINT SHEET) */}
+          <Suspense fallback={<div aria-hidden="true" className="mt-16 min-h-[380px] md:mt-24" />}>
+            <TechSheet lang={lang} />
+          </Suspense>
+
+          {/* SECTION 13: KONSOL TANYA-JAWAB REKRUTER (HERO_QUERIES) */}
+          <Suspense fallback={<div aria-hidden="true" className="mt-16 min-h-[520px] md:mt-24" />}>
+            <QueryConsole lang={lang} onContact={() => setContactOpen(true)} />
+          </Suspense>
+
+          {/* SECTION 14: HAIRLINE FAQ ACCORDION */}
           <section id="faq" className="mx-auto mt-16 max-w-3xl scroll-mt-24 md:mt-28">
             <div className="text-center">
               <h2 className="text-2xl font-normal tracking-[-0.03em] text-[#A1A1AA] sm:text-3xl">
@@ -727,7 +696,7 @@ export default function App() {
           </section>
         </main>
 
-        {/* SECTION 9: CLOSING SILK STUDIO CTA + 4-COL FOOTER + TRANSPARENT WATERMARK */}
+        {/* SECTION 15: CLOSING SILK STUDIO CTA + 4-COL FOOTER + TRANSPARENT WATERMARK */}
         <footer className="bg-silk-sheen-panel relative mt-20 overflow-hidden border-t border-white/10 pt-20 pb-[env(safe-area-inset-bottom,0px)] md:mt-24">
           <div className="mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-xl text-center">
@@ -864,19 +833,22 @@ export default function App() {
         {/* Subtle Top Return Pill (Accessible on both Mobile & Desktop after deep scroll) */}
         <AnimatePresence>
           {showScrollTop && (
-            <motion.button
-              type="button"
+            <motion.a
+              href="#top"
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 8 }}
               transition={{ duration: 0.2, ease: EASE_EXPO }}
-              onClick={() => scrollToSection("top")}
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection("top");
+              }}
               title={lang === "id" ? "Kembali ke Atas" : "Back to Top"}
               aria-label={lang === "id" ? "Kembali ke Atas" : "Back to Top"}
               className="pressable glass-pill-dark fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-30 flex h-11 w-11 items-center justify-center rounded-full shadow-beautiful-md backdrop-blur-xl sm:right-5 sm:bottom-5"
             >
               <ArrowUp className="h-4 w-4 text-white" strokeWidth={2} />
-            </motion.button>
+            </motion.a>
           )}
         </AnimatePresence>
 
@@ -897,8 +869,9 @@ export default function App() {
           )}
         </AnimatePresence>
 
-        {/* Modals */}
-        <CaseStudyModal
+        {/* Modals — dimuat terpisah agar bundel awal tetap ringan */}
+        <Suspense fallback={null}>
+          <CaseStudyModal
           study={activeStudy}
           lang={lang}
           onClose={() => setActiveStudy(null)}
@@ -923,7 +896,8 @@ export default function App() {
           onOpenResume={() => setResumeOpen(true)}
           onOpenContact={() => setContactOpen(true)}
           onCopyEmail={handleCopyEmail}
-        />
+          />
+        </Suspense>
       </div>
     </MotionConfig>
   );

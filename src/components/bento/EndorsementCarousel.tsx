@@ -44,6 +44,8 @@ export function EndorsementCarousel({ lang, wibTime }: Props) {
             <img
               src="/images/ahmad-studio.jpg"
               alt="Ahmad Rizki Syah Putra, S.T."
+              width={320}
+              height={400}
               className="h-8 w-8 rounded-full object-cover object-[50%_20%]"
               loading="lazy"
             />

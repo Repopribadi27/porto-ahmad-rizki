@@ -17,6 +17,8 @@ export default defineConfig({
           "vendor-react": ["react", "react-dom"],
           "vendor-motion": ["motion"],
           "vendor-gsap": ["gsap", "@gsap/react", "lenis"],
+          // Ikon dipisah agar cache-nya stabil walau kode aplikasi berubah.
+          "vendor-icons": ["lucide-react"],
         },
       },
     },
