@@ -87,6 +87,10 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
+  useEffect(() => {
     const onScroll = () => setShowScrollTop(window.scrollY > 750);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -144,6 +148,21 @@ export default function App() {
     const id = window.setInterval(() => setWibTime(formatWib()), 30000);
     return () => window.clearInterval(id);
   }, []);
+
+  const anyModalOpen = Boolean(activeStudy) || contactOpen || resumeOpen || commandOpen;
+
+  useEffect(() => {
+    if (!anyModalOpen) return;
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      document.documentElement.style.overflow = previousOverflow;
+      if (previouslyFocused && typeof previouslyFocused.focus === "function") {
+        previouslyFocused.focus({ preventScroll: true });
+      }
+    };
+  }, [anyModalOpen]);
 
   useEffect(() => {
     if (!toastMsg) return;
@@ -245,6 +264,11 @@ export default function App() {
         id="top"
         className="bg-obsidian-silk relative min-h-screen text-white selection:bg-white/25 selection:text-white"
       >
+        {/* Keyboard-only shortcut past the floating navbar */}
+        <a href="#main" className="skip-link">
+          {lang === "id" ? "Lewati ke konten utama" : "Skip to main content"}
+        </a>
+
         {/* Subtle Film Grain Dithering Preventing Silk Gradient Banding */}
         <div aria-hidden="true" className="silk-noise-overlay pointer-events-none fixed inset-0 z-0" />
 
@@ -259,7 +283,11 @@ export default function App() {
           onOpenCommand={() => setCommandOpen(true)}
         />
 
-        <main className="relative z-10 mx-auto w-full max-w-[1160px] overflow-x-clip px-4 pt-4 sm:px-6 sm:pt-8 lg:px-8 lg:pt-12">
+        <main
+          id="main"
+          tabIndex={-1}
+          className="relative z-10 mx-auto w-full max-w-[1160px] overflow-x-clip px-4 pt-4 focus:outline-none sm:px-6 sm:pt-8 lg:px-8 lg:pt-12"
+        >
           {/* SECTION 1: EDITORIAL HERO + SIGNATURE SMOKED LIQUID GLASS WIDGET */}
           <section aria-labelledby="hero-heading">
             <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-12">
