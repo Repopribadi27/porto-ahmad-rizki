@@ -42,8 +42,9 @@ src/
     ├── Modals.tsx              # Contact, Resume, Command Palette, Case Study, Lightbox 4K
     ├── ui/                     # Primitif (glass surface, dock, lens, marquee, ticker, border beam)
     ├── bento/                  # Seksi besar: hero, kredensial, MetricsBand, kapabilitas,
-    │                           #   FieldGallery, ToolsK3Showcase, CaseStudiesSection,
-    │                           #   endorsement, timeline, QueryConsole
+    │                           #   FieldGallery, SpotlightInspection, ControlStack,
+    │                           #   ToolsK3Showcase, CaseStudiesSection, endorsement,
+    │                           #   timeline, TechSheet, QueryConsole
     └── reactbits/              # Komponen animasi (BlurText, SpotlightCard, Magnet)
 ```
 
@@ -93,10 +94,13 @@ Setiap bagian punya `id` yang dipakai oleh navbar, rel navigasi, dan command pal
 | `kredensial` | Kredensial resmi & kesiapan sektor | `bento/CredentialsSection.tsx` |
 | `angka` | Rekam jejak angka (metrik animasi) | `bento/MetricsBand.tsx` |
 | `lapangan` | Dokumentasi lapangan (foto asli) | `bento/FieldGallery.tsx` |
+| `senter` | Senter inspeksi bahaya (mask kursor) | `bento/SpotlightInspection.tsx` |
+| `lapis` | Tumpukan lapis kendali risiko | `bento/ControlStack.tsx` |
 | `tools-k3` | Galeri 4K + simulator Tools K3 | `bento/ToolsK3Showcase.tsx` |
 | `karya` | Studi kasus HSE | `bento/CaseStudiesSection.tsx` |
 | `profil` | Rekam K3 & verifikasi | `bento/EndorsementCarousel.tsx` |
 | `sistem` | Alur penanganan risiko 4 tahap | `bento/ProcessTimelineVisuals.tsx` |
+| `lembar` | Lembar teknis monokrom (blueprint) | `bento/TechSheet.tsx` |
 | `tanya` | Tanya-jawab rekruter | `bento/QueryConsole.tsx` |
 | `faq` | FAQ kualifikasi & penempatan | `App.tsx` |
 
@@ -104,6 +108,19 @@ Setiap bagian punya `id` yang dipakai oleh navbar, rel navigasi, dan command pal
 nilai sebenarnya tetap ada sebagai teks (`sr-only`) agar terbaca pembaca layar dan
 mesin pencari. `QueryConsole` mengikuti pola WAI-ARIA tablist: panah atas/bawah,
 panah kiri/kanan, `Home`, dan `End` berpindah antar jawaban.
+
+`SpotlightInspection` menyimpan dua salinan lembar bahaya: lapisan dasar yang tetap
+memenuhi kontras baca, dan lapisan terang yang dibuka lewat `mask-image` radial
+mengikuti kursor. Salinan terang ditandai `aria-hidden` supaya pembaca layar hanya
+mendengar satu versi, dan tombol "Sorot seluruh lembar" (`aria-pressed`) menjadi
+jalan masuk tanpa kursor. Pada perangkat sentuh atau `prefers-reduced-motion`,
+mask langsung dimatikan sehingga seluruh isi terbaca tanpa interaksi.
+
+`ControlStack` memakai `position: sticky` bertingkat tanpa animasi apa pun, jadi
+tetap utuh saat Lenis dimatikan maupun saat pengguna meminta gerak minimal.
+`TechSheet` menghidupkan grain `feTurbulence` hanya di dalam panelnya sendiri; pola
+ini mengikuti anjuran sumber bahwa biaya repaint sebaiknya dibatasi pada satu bidang
+kecil, bukan seluruh halaman.
 
 ## Dokumentasi lapangan
 

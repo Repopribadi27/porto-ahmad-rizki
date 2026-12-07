@@ -1175,3 +1175,209 @@ export const TOOLS_K3_GROUPS: ToolsK3ModuleGroup[] = [
     ],
   },
 ];
+
+export interface SpotlightHazard {
+  id: string;
+  code: string;
+  level: Record<Lang, string>;
+  zone: Record<Lang, string>;
+  hazard: Record<Lang, string>;
+  control: Record<Lang, string>;
+}
+
+/**
+ * Enam pekerjaan berisiko tinggi yang izin kerjanya sudah dibahas di bagian
+ * lain portofolio ini, kini disajikan sebagai daftar bahaya + kendali wajib.
+ */
+export const SPOTLIGHT_HAZARDS: SpotlightHazard[] = [
+  {
+    id: "height",
+    code: "H-01",
+    level: { id: "Risiko Tinggi", en: "High Risk" },
+    zone: { id: "Bekerja di Ketinggian", en: "Work at Height" },
+    hazard: {
+      id: "Jatuh dari platform, tangga, atau tepi lantai tanpa pengaman tepi.",
+      en: "Fall from platforms, ladders, or unprotected floor edges.",
+    },
+    control: {
+      id: "Full body harness terankur ganda, pengaman tepi, dan verifikasi titik jangkar sebelum naik.",
+      en: "Double-lanyard full body harness, edge protection, and anchor-point verification before ascent.",
+    },
+  },
+  {
+    id: "confined",
+    code: "H-02",
+    level: { id: "Risiko Kritis", en: "Critical Risk" },
+    zone: { id: "Ruang Terbatas", en: "Confined Space" },
+    hazard: {
+      id: "Defisiensi oksigen dan akumulasi gas beracun atau mudah terbakar di dasar ruang.",
+      en: "Oxygen deficiency and toxic or flammable gas build-up at the bottom of the space.",
+    },
+    control: {
+      id: "Uji atmosfer sebelum dan selama masuk, izin masuk tertulis, pengawas standby, dan blower ventilasi.",
+      en: "Atmospheric testing before and during entry, written entry permit, standby attendant, and ventilation blower.",
+    },
+  },
+  {
+    id: "excavation",
+    code: "H-03",
+    level: { id: "Risiko Tinggi", en: "High Risk" },
+    zone: { id: "Penggalian", en: "Excavation" },
+    hazard: {
+      id: "Longsor dinding galian dan kejatuhan material ke dalam parit terbuka.",
+      en: "Excavation wall collapse and material falling into an open trench.",
+    },
+    control: {
+      id: "Shoring atau sloping sesuai jenis tanah, rambu batas aman, dan tangga keluar setiap 7,5 meter.",
+      en: "Shoring or sloping matched to soil type, safe-edge barricades, and an exit ladder every 7.5 metres.",
+    },
+  },
+  {
+    id: "hotwork",
+    code: "H-04",
+    level: { id: "Risiko Tinggi", en: "High Risk" },
+    zone: { id: "Pekerjaan Panas", en: "Hot Work" },
+    hazard: {
+      id: "Percikan las memicu kebakaran pada material sekitar atau gas yang tertinggal.",
+      en: "Welding sparks igniting surrounding material or residual flammable gas.",
+    },
+    control: {
+      id: "Izin kerja panas, fire watcher selama dan 30 menit sesudah kerja, APAR siap, dan uji gas area.",
+      en: "Hot work permit, a fire watcher during work and 30 minutes after, charged extinguishers, and area gas testing.",
+    },
+  },
+  {
+    id: "lifting",
+    code: "H-05",
+    level: { id: "Risiko Tinggi", en: "High Risk" },
+    zone: { id: "Pengangkatan", en: "Lifting Operation" },
+    hazard: {
+      id: "Kegagalan rigging, beban melebihi load chart, atau ayunan beban ke area orang.",
+      en: "Rigging failure, load exceeding the chart, or load swing into a manned area.",
+    },
+    control: {
+      id: "Rencana pengangkatan, verifikasi load chart, tali tag line, dan zona eksklusi kru di bawah beban.",
+      en: "Lift plan, load-chart verification, tag lines, and a crew exclusion zone under the load.",
+    },
+  },
+  {
+    id: "loto",
+    code: "H-06",
+    level: { id: "Risiko Kritis", en: "Critical Risk" },
+    zone: { id: "Listrik & LOTO", en: "Electrical & LOTO" },
+    hazard: {
+      id: "Energi tersisa dan start ulang tak terduga saat mesin sedang diperbaiki.",
+      en: "Residual energy and unexpected restart while machinery is under repair.",
+    },
+    control: {
+      id: "Lockout tagout pada sumber energi, uji tegangan nol, dan pelepasan energi tersimpan sebelum bekerja.",
+      en: "Lockout tagout at the energy source, zero-voltage verification, and stored-energy release before work.",
+    },
+  },
+];
+
+export interface ControlLayer {
+  id: string;
+  index: string;
+  name: Record<Lang, string>;
+  summary: Record<Lang, string>;
+  points: Record<Lang, string[]>;
+}
+
+/** Hirarki pengendalian risiko, disusun sebagai tumpukan dari yang terkuat. */
+export const CONTROL_LAYERS: ControlLayer[] = [
+  {
+    id: "elimination",
+    index: "01",
+    name: { id: "Eliminasi", en: "Elimination" },
+    summary: {
+      id: "Bahaya dihapus dari desain pekerjaan sebelum ada orang yang terpapar.",
+      en: "The hazard is removed from the work design before anyone is exposed.",
+    },
+    points: {
+      id: [
+        "Kerjakan dari permukaan tanah, bukan dari ketinggian.",
+        "Pindahkan jalur orang agar tidak melewati area alat bergerak.",
+      ],
+      en: [
+        "Perform the task from ground level instead of at height.",
+        "Reroute foot traffic away from moving plant.",
+      ],
+    },
+  },
+  {
+    id: "engineering",
+    index: "02",
+    name: { id: "Rekayasa", en: "Engineering" },
+    summary: {
+      id: "Bahaya diisolasi secara fisik saat eliminasi belum bisa dilakukan.",
+      en: "The hazard is physically isolated when elimination is not yet possible.",
+    },
+    points: {
+      id: [
+        "Pengaman tepi, guard mesin, dan interlock pada pintu akses.",
+        "Ventilasi paksa, penahan galian, dan penangkal petir.",
+      ],
+      en: [
+        "Edge protection, machine guards, and interlocks on access doors.",
+        "Forced ventilation, excavation supports, and lightning protection.",
+      ],
+    },
+  },
+  {
+    id: "administrative",
+    index: "03",
+    name: { id: "Administratif", en: "Administrative" },
+    summary: {
+      id: "Perilaku kerja diarahkan lewat aturan, izin, dan pengawasan terukur.",
+      en: "Work behaviour is directed through rules, permits, and measured supervision.",
+    },
+    points: {
+      id: [
+        "Izin kerja, JSA, dan toolbox meeting sebelum tugas dimulai.",
+        "Rotasi shift panas, rambu batas, dan inspeksi 17 titik per shift.",
+      ],
+      en: [
+        "Work permits, JSA, and toolbox meetings before the task begins.",
+        "Heat shift rotation, boundary signage, and 17-point per-shift inspections.",
+      ],
+    },
+  },
+  {
+    id: "ppe",
+    index: "04",
+    name: { id: "Alat Pelindung Diri", en: "Personal Protective Equipment" },
+    summary: {
+      id: "Lapis terakhir yang menahan sisa risiko saat tiga lapis di atas sudah maksimal.",
+      en: "The final layer absorbing residual risk once the three layers above are exhausted.",
+    },
+    points: {
+      id: [
+        "Helm, harness, kulit pelindung, dan respirator sesuai hasil uji gas.",
+        "Kepatuhan APD diverifikasi sebelum masuk area kerja, bukan sesudah insiden.",
+      ],
+      en: [
+        "Helmets, harnesses, protective clothing, and respirators matched to gas test results.",
+        "PPE compliance verified before entering the work area, not after an incident.",
+      ],
+    },
+  },
+];
+
+export interface TechSheetRow {
+  label: Record<Lang, string>;
+  value: string;
+}
+
+/** Ringkasan teknis kualifikasi; seluruh nilainya sudah ada di bagian lain situs. */
+export const TECH_SHEET_ROWS: TechSheetRow[] = [
+  { label: { id: "Sertifikasi", en: "Certification" }, value: "Ahli K3 Umum (AK3U) — Kemenaker RI" },
+  { label: { id: "Lembaga", en: "Issuing Body" }, value: "Mutiara Mutu Sertifikasi" },
+  { label: { id: "Dasar Hukum", en: "Legal Basis" }, value: "UU No. 1/1970 · PP No. 50/2012" },
+  { label: { id: "Statistik K3", en: "K3 Statistics" }, value: "PER.03/MEN/1998 (FR / SR)" },
+  { label: { id: "Matriks Risiko", en: "Risk Matrix" }, value: "IBPR / HIRADC 5×5" },
+  { label: { id: "Platform", en: "Platform" }, value: "Tools K3 — 18 modul" },
+  { label: { id: "Perpustakaan", en: "Library" }, value: "27 regulasi RI terindeks" },
+  { label: { id: "Inspeksi", en: "Inspection" }, value: "17 titik per shift" },
+  { label: { id: "Pelaporan", en: "Reporting" }, value: "P2K3 — ekspor PDF & Excel" },
+];

@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   CASE_STUDIES,
   COMPLIANCE_MATRIX,
+  CONTROL_LAYERS,
   FAQ_ITEMS,
   FIELD_GALLERY,
   HERO_QUERIES,
@@ -10,6 +11,8 @@ import {
   PROCESS_STAGES,
   SHOWCASE_SCENARIOS,
   SITE_METRICS,
+  SPOTLIGHT_HAZARDS,
+  TECH_SHEET_ROWS,
   TOOLS_K3_GROUPS,
   TOOLS_K3_SPOTLIGHTS,
   type Lang,
@@ -106,6 +109,42 @@ describe("portfolioData — integritas konten bilingual", () => {
       expect(isBilingual(item.pill), `pill ${item.id}`).toBe(true);
       expect(isBilingual(item.prompt), `prompt ${item.id}`).toBe(true);
       expect(isBilingual(item.answer), `answer ${item.id}`).toBe(true);
+    }
+  });
+
+  it("daftar bahaya senter inspeksi lengkap dan bilingual", () => {
+    expect(SPOTLIGHT_HAZARDS.length).toBeGreaterThanOrEqual(5);
+    expect(new Set(SPOTLIGHT_HAZARDS.map((h) => h.id)).size).toBe(SPOTLIGHT_HAZARDS.length);
+    expect(new Set(SPOTLIGHT_HAZARDS.map((h) => h.code)).size).toBe(SPOTLIGHT_HAZARDS.length);
+    for (const hazard of SPOTLIGHT_HAZARDS) {
+      expect(isBilingual(hazard.level), `level ${hazard.id}`).toBe(true);
+      expect(isBilingual(hazard.zone), `zone ${hazard.id}`).toBe(true);
+      expect(isBilingual(hazard.hazard), `hazard ${hazard.id}`).toBe(true);
+      expect(isBilingual(hazard.control), `control ${hazard.id}`).toBe(true);
+    }
+  });
+
+  it("hirarki lapis kendali urut 01-04 dengan poin di kedua bahasa", () => {
+    expect(CONTROL_LAYERS.length).toBe(4);
+    CONTROL_LAYERS.forEach((layer, index) => {
+      expect(layer.index, layer.id).toBe(String(index + 1).padStart(2, "0"));
+      expect(isBilingual(layer.name), `name ${layer.id}`).toBe(true);
+      expect(isBilingual(layer.summary), `summary ${layer.id}`).toBe(true);
+      for (const l of LANGS) {
+        expect(layer.points[l].length, `points ${layer.id}/${l}`).toBeGreaterThan(0);
+        for (const point of layer.points[l]) {
+          expect(point.trim().length, `point ${layer.id}/${l}`).toBeGreaterThan(0);
+        }
+      }
+    });
+  });
+
+  it("lembar teknis punya label bilingual dan nilai terisi", () => {
+    expect(TECH_SHEET_ROWS.length).toBeGreaterThanOrEqual(8);
+    expect(new Set(TECH_SHEET_ROWS.map((r) => r.label.en)).size).toBe(TECH_SHEET_ROWS.length);
+    for (const row of TECH_SHEET_ROWS) {
+      expect(isBilingual(row.label), `label ${row.label.en}`).toBe(true);
+      expect(row.value.trim().length, `value ${row.label.en}`).toBeGreaterThan(0);
     }
   });
 

@@ -34,6 +34,15 @@ import { SectionRail, type RailSection } from "@/components/SectionRail";
 const QueryConsole = lazy(() =>
   import("@/components/bento/QueryConsole").then((m) => ({ default: m.QueryConsole }))
 );
+const SpotlightInspection = lazy(() =>
+  import("@/components/bento/SpotlightInspection").then((m) => ({ default: m.SpotlightInspection }))
+);
+const ControlStack = lazy(() =>
+  import("@/components/bento/ControlStack").then((m) => ({ default: m.ControlStack }))
+);
+const TechSheet = lazy(() =>
+  import("@/components/bento/TechSheet").then((m) => ({ default: m.TechSheet }))
+);
 
 const FieldGallery = lazy(() =>
   import("@/components/bento/FieldGallery").then((m) => ({ default: m.FieldGallery }))
@@ -216,10 +225,13 @@ export default function App() {
       { id: "kredensial", label: lang === "id" ? "Kredensial" : "Credentials" },
       { id: "angka", label: lang === "id" ? "Rekam Angka" : "Numbers" },
       { id: "lapangan", label: lang === "id" ? "Lapangan" : "Field" },
+      { id: "senter", label: lang === "id" ? "Senter Inspeksi" : "Inspection Torch" },
+      { id: "lapis", label: lang === "id" ? "Lapis Kendali" : "Control Layers" },
       { id: "tools-k3", label: "Tools K3" },
       { id: "karya", label: lang === "id" ? "Studi Kasus" : "Case Studies" },
       { id: "profil", label: lang === "id" ? "Rekam K3" : "Track Record" },
       { id: "sistem", label: lang === "id" ? "Alur K3" : "Process" },
+      { id: "lembar", label: lang === "id" ? "Lembar Teknis" : "Tech Sheet" },
       { id: "tanya", label: lang === "id" ? "Tanya-Jawab" : "Q&A" },
       { id: "faq", label: "FAQ" },
     ],
@@ -249,7 +261,10 @@ export default function App() {
       { id: "h4", label: lang === "id" ? "Matriks Risiko IBPR / HIRADC 5×5" : "5×5 IBPR / HIRADC Risk Matrix", target: "tools-k3" },
       { id: "h5", label: lang === "id" ? "Kalkulator Statistik PER.03/MEN/1998" : "PER.03/MEN/1998 FR/SR Engine", target: "tools-k3" },
       { id: "h6", label: lang === "id" ? "Inspeksi Shift 17 Titik & P2H Alat" : "17-Pt Daily Patrol & P2H Fleet", target: "sistem" },
-      { id: "h7", label: lang === "id" ? "Ringkas CV 1 Halaman Siap Cetak" : "Printable 1-Page HRD Brief", action: () => setResumeOpen(true) },
+      { id: "h7", label: lang === "id" ? "Senter Inspeksi Bahaya" : "Hazard Inspection Torch", target: "senter" },
+      { id: "h8", label: lang === "id" ? "Hirarki Lapis Kendali Risiko" : "Risk Control Hierarchy Stack", target: "lapis" },
+      { id: "h9", label: lang === "id" ? "Lembar Teknis K3 Monokrom" : "Monochrome K3 Technical Sheet", target: "lembar" },
+      { id: "h10", label: lang === "id" ? "Ringkas CV 1 Halaman Siap Cetak" : "Printable 1-Page HRD Brief", action: () => setResumeOpen(true) },
       { id: "h8", label: lang === "id" ? "Rekam Jejak Angka K3" : "Track Record in Numbers", target: "angka" },
       { id: "h9", label: lang === "id" ? "Tanya-Jawab Rekruter & K3" : "Recruiter & K3 Q&A", target: "tanya" },
     ];
@@ -579,18 +594,28 @@ export default function App() {
             <FieldGallery lang={lang} />
           </Suspense>
 
-          {/* SECTION 6: DUAL-THEME 4K TOOLS K3 GALERI + LIVE SIMULATOR */}
+          {/* SECTION 6: SENTER INSPEKSI — LEMBAR BAHYA YANG DISOROT KURSOR */}
+          <Suspense fallback={<div aria-hidden="true" className="mt-16 min-h-[620px] md:mt-24" />}>
+            <SpotlightInspection lang={lang} finePointer={finePointer} />
+          </Suspense>
+
+          {/* SECTION 7: TUMPUKAN LAPIS KENDALI RISIKO (STICKY STACKING) */}
+          <Suspense fallback={<div aria-hidden="true" className="mt-16 min-h-[520px] md:mt-24" />}>
+            <ControlStack lang={lang} />
+          </Suspense>
+
+          {/* SECTION 8: DUAL-THEME 4K TOOLS K3 GALERI + LIVE SIMULATOR */}
           <Suspense fallback={<div aria-hidden="true" className="mt-14 min-h-[560px] sm:mt-24" />}>
             <ToolsK3Showcase lang={lang} />
           </Suspense>
 
-          {/* SECTION 7: SELECTED UNIVERSAL HSE CASE STUDIES */}
+          {/* SECTION 9: SELECTED UNIVERSAL HSE CASE STUDIES */}
           <CaseStudiesSection lang={lang} finePointer={finePointer} onOpenStudy={setActiveStudy} />
 
-          {/* SECTION 8: HORIZONTAL VERIFICATION CAROUSEL (Embla) */}
+          {/* SECTION 10: HORIZONTAL VERIFICATION CAROUSEL (Embla) */}
           <EndorsementCarousel lang={lang} wibTime={wibTime} />
 
-          {/* SECTION 9: 4-STAGE ZIG-ZAG RISK DELIVERY PROCESS TIMELINE */}
+          {/* SECTION 11: 4-STAGE ZIG-ZAG RISK DELIVERY PROCESS TIMELINE */}
           <ProcessTimelineVisuals
             lang={lang}
             scenarioIdx={scenarioIdx}
@@ -599,12 +624,17 @@ export default function App() {
             onToggleGate={toggleGate}
           />
 
-          {/* SECTION 10: KONSOL TANYA-JAWAB REKRUTER (HERO_QUERIES) */}
+          {/* SECTION 12: LEMBAR TEKNIS MONOKROM (BLUEPRINT SHEET) */}
+          <Suspense fallback={<div aria-hidden="true" className="mt-16 min-h-[380px] md:mt-24" />}>
+            <TechSheet lang={lang} />
+          </Suspense>
+
+          {/* SECTION 13: KONSOL TANYA-JAWAB REKRUTER (HERO_QUERIES) */}
           <Suspense fallback={<div aria-hidden="true" className="mt-16 min-h-[520px] md:mt-24" />}>
             <QueryConsole lang={lang} onContact={() => setContactOpen(true)} />
           </Suspense>
 
-          {/* SECTION 11: HAIRLINE FAQ ACCORDION */}
+          {/* SECTION 14: HAIRLINE FAQ ACCORDION */}
           <section id="faq" className="mx-auto mt-16 max-w-3xl scroll-mt-24 md:mt-28">
             <div className="text-center">
               <h2 className="text-2xl font-normal tracking-[-0.03em] text-[#A1A1AA] sm:text-3xl">
@@ -666,7 +696,7 @@ export default function App() {
           </section>
         </main>
 
-        {/* SECTION 9: CLOSING SILK STUDIO CTA + 4-COL FOOTER + TRANSPARENT WATERMARK */}
+        {/* SECTION 15: CLOSING SILK STUDIO CTA + 4-COL FOOTER + TRANSPARENT WATERMARK */}
         <footer className="bg-silk-sheen-panel relative mt-20 overflow-hidden border-t border-white/10 pt-20 pb-[env(safe-area-inset-bottom,0px)] md:mt-24">
           <div className="mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-xl text-center">
