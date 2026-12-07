@@ -149,6 +149,21 @@ export default function App() {
     return () => window.clearInterval(id);
   }, []);
 
+  const anyModalOpen = Boolean(activeStudy) || contactOpen || resumeOpen || commandOpen;
+
+  useEffect(() => {
+    if (!anyModalOpen) return;
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      document.documentElement.style.overflow = previousOverflow;
+      if (previouslyFocused && typeof previouslyFocused.focus === "function") {
+        previouslyFocused.focus({ preventScroll: true });
+      }
+    };
+  }, [anyModalOpen]);
+
   useEffect(() => {
     if (!toastMsg) return;
     const t = window.setTimeout(() => setToastMsg(null), 2800);
