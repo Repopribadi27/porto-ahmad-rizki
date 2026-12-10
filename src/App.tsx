@@ -413,12 +413,14 @@ export default function App() {
                 >
                   {/* Profile Header Strip seamlessly anchored at top */}
                   <div className="mb-3 flex items-center gap-3 px-2 pt-0.5">
-                    <img
-                      src="/images/ahmad-studio.jpg"
-                      alt="Ahmad Rizki Syah Putra, S.T."
-                      className="h-12 w-12 shrink-0 rounded-2xl border border-[#E8939C]/35 object-cover object-[50%_18%] shadow-sm"
-                      loading="eager"
-                    />
+                    <div className="h-12 w-12 shrink-0 overflow-hidden rounded-2xl border border-[#E8939C]/35 bg-[#2B040E] shadow-sm">
+                      <img
+                        src="/images/ahmad-hse-front.webp"
+                        alt="Ahmad Rizki Syah Putra, S.T."
+                        className="h-full w-full scale-125 object-cover object-[50%_18%]"
+                        loading="eager"
+                      />
+                    </div>
                     <div className="min-w-0 flex-1">
                       <div className="truncate text-sm font-semibold text-[#FFF8F9]">
                         Ahmad Rizki Syah Putra, S.T.

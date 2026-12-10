@@ -3,6 +3,7 @@ import { motion, useScroll, useSpring } from "motion/react";
 import { Check, CheckCircle2, FileCheck2, ShieldCheck, Terminal } from "lucide-react";
 import { NumberTicker } from "@/components/ui/number-ticker";
 import {
+  HIERARCHY_OF_CONTROLS_5,
   PROCESS_STAGES,
   SHOWCASE_SCENARIOS,
   type Lang,
@@ -63,18 +64,18 @@ export function ProcessTimelineVisuals({
         >
           {lang === "id" ? (
             <>
-              Alur <strong className="font-semibold text-[#FFF8F9]">Pengendalian Risiko K3</strong> 4 Tahap
+              Alur Risiko &amp; <strong className="font-semibold text-[#FFF8F9]">5 Hierarki Pengendalian K3</strong>
             </>
           ) : (
             <>
-              A Complete <strong className="font-semibold text-[#FFF8F9]">4-Stage Safety</strong> Delivery Process
+              Safety Workflow &amp; <strong className="font-semibold text-[#FFF8F9]">5-Tier Hierarchy of Controls</strong>
             </>
           )}
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-[#D9A3AB] sm:text-base">
           {lang === "id"
-            ? "Dari penyaringan pasal RKS tebal, simulasi aktif matriks HIRADC, skrip validasi Python, hingga catatan kepatuhan nol insiden."
-            : "From dense RKS spec parsing and live HIRADC hazard gating to Python P2H validation and zero-incident site reporting."}
+            ? "Menerapkan berurutan 5 tingkat pengendalian (Eliminasi, Substitusi, Rekayasa Teknik, Administratif & APD) dari audit RKS hingga nol insiden."
+            : "Enforcing all 5 control tiers (Elimination, Substitution, Engineering, Administrative & PPE) from RKS audit to zero-incident reporting."}
         </p>
       </div>
 
@@ -227,6 +228,25 @@ export function ProcessTimelineVisuals({
                         </div>
                       </div>
                     </div>
+
+                      <div className="mt-3 flex flex-wrap gap-1.5">
+                        {HIERARCHY_OF_CONTROLS_5.map((hc, hcIdx) => (
+                          <div
+                            key={hc.tier}
+                            title={`${hc.tier}. ${hc.name[lang]} — ${hc.desc[lang]}`}
+                            className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[10px] font-semibold transition-colors ${
+                              hcIdx === 0
+                                ? "border-[#FBE6E8]/45 bg-[#FBE6E8] text-[#330511]"
+                                : hcIdx <= 2
+                                  ? "border-[#E8939C]/30 bg-[#B8283F]/40 text-[#FFF8F9]"
+                                  : "border-[#E8939C]/18 bg-[#7A1027]/35 text-[#FBE6E8]"
+                            }`}
+                          >
+                            <span className="font-mono text-[9px] font-bold opacity-80">{hc.tier}</span>
+                            <span className="whitespace-nowrap">{hc.name[lang]}</span>
+                          </div>
+                        ))}
+                      </div>
 
                     <div className="mt-3 space-y-2">
                       {activeScenario.checks[lang].map((checkText, cIdx) => {

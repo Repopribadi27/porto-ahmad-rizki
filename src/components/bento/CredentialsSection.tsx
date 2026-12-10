@@ -54,27 +54,46 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
 
       {/* ASYMMETRIC GARNET GLASS CREDENTIALS */}
       <div className="mt-8 space-y-5 md:mt-10">
-        {/* FLAGSHIP PANEL: AK3U Kemenaker RI · Mutiara Mutu Sertifikasi */}
-        <article className="glass-obsidian bg-silk-sheen-panel hover-lift grid items-center gap-6 overflow-hidden rounded-[30px] p-5 sm:p-8 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#E8939C]/28 bg-[#7A1027]/42 px-3 py-1 text-xs font-medium text-[#FBE6E8] backdrop-blur-md">
-              <Award className="h-3.5 w-3.5 text-[#E8939C]" strokeWidth={2} />
-              <span>AK3U Kemenaker RI · PJK3 Mutiara Mutu Sertifikasi</span>
+        {/* FLAGSHIP PANEL: AK3U Kemenaker RI · Mutiara Mutu Sertifikasi + Executive HSE Portrait */}
+        <article className="glass-obsidian bg-silk-sheen-panel hover-lift grid items-stretch gap-6 overflow-hidden rounded-[30px] p-5 sm:p-8 lg:grid-cols-12 lg:gap-8">
+          <div className="flex flex-col justify-between lg:col-span-7">
+            <div>
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#E8939C]/28 bg-[#7A1027]/42 px-3 py-1 text-xs font-medium text-[#FBE6E8] backdrop-blur-md">
+                <Award className="h-3.5 w-3.5 text-[#E8939C]" strokeWidth={2} />
+                <span>AK3U Kemenaker RI · PJK3 Mutiara Mutu Sertifikasi</span>
+              </div>
+
+              <h3 className="mt-4 text-xl font-semibold tracking-[-0.02em] text-[#FFF8F9] sm:text-2xl lg:text-[1.75rem]">
+                {lang === "id"
+                  ? "Kompetensi Ahli K3 Umum Resmi Lintas Industri"
+                  : "Certified General OHS Expert Governance"}
+              </h3>
+
+              <p className="mt-2.5 max-w-[60ch] text-sm leading-relaxed text-[#F3D5D9]">
+                {lang === "id"
+                  ? "Lulusan pembinaan dan sertifikasi resmi Ahli K3 Umum Kementerian Ketenagakerjaan RI bersama PJK3 Mutiara Mutu Sertifikasi. Mengawal penerapan UU No. 1/1970, audit SMK3 PP No. 50/2012, kelembagaan P2K3, hingga pengawasan K3 mekanik, listrik, kebakaran, dan konstruksi."
+                  : "Graduate of the Ministry of Manpower (Kemenaker RI) AK3U certification at accredited PJK3 Mutiara Mutu Sertifikasi—enforcing Law No. 1/1970, SMK3 PP 50/2012 audits, P2K3 governance, and multi-sector workplace controls."}
+              </p>
+
+              <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                {[
+                  { code: "UU 1 / 1970", desc: "Keselamatan" },
+                  { code: "PP 50 / 2012", desc: "Audit SMK3" },
+                  { code: "PER.03 / 1998", desc: "Statistik K3" },
+                  { code: "PER.04 / 1980", desc: "Sistem APAR" },
+                ].map((law) => (
+                  <div
+                    key={law.code}
+                    className="rounded-xl border border-[#E8939C]/18 bg-[#180309]/60 px-3 py-2"
+                  >
+                    <div className="font-mono text-[10px] font-semibold text-[#FBE6E8]">{law.code}</div>
+                    <div className="mt-0.5 text-[11px] text-[#D9A3AB]">{law.desc}</div>
+                  </div>
+                ))}
+              </div>
             </div>
 
-            <h3 className="mt-4 text-xl font-semibold tracking-[-0.02em] text-[#FFF8F9] sm:text-2xl">
-              {lang === "id"
-                ? "Kompetensi Ahli K3 Umum Resmi Lintas Industri"
-                : "Certified General OHS Expert Governance"}
-            </h3>
-
-            <p className="mt-2.5 max-w-[60ch] text-sm leading-relaxed text-[#F3D5D9]">
-              {lang === "id"
-                ? "Lulusan pembinaan dan sertifikasi resmi Ahli K3 Umum Kementerian Ketenagakerjaan RI bersama PJK3 Mutiara Mutu Sertifikasi. Mengawal penerapan UU No. 1/1970, audit SMK3 PP No. 50/2012, kelembagaan P2K3, hingga pengawasan K3 mekanik, listrik, kebakaran, dan konstruksi."
-                : "Graduate of the Ministry of Manpower (Kemenaker RI) AK3U certification at accredited PJK3 Mutiara Mutu Sertifikasi—enforcing Law No. 1/1970, SMK3 PP 50/2012 audits, P2K3 governance, and multi-sector workplace controls."}
-            </p>
-
-            <div className="mt-5 flex flex-wrap items-center gap-3">
+            <div className="mt-6 flex flex-wrap items-center gap-3">
               <a
                 href="https://mutiaramutusertifikasi.com/"
                 target="_blank"
@@ -97,34 +116,60 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
           </div>
 
           <div className="lg:col-span-5">
-            <div className="glass-inner rounded-[22px] p-5">
-              <div className="flex items-center justify-between border-b border-[#E8939C]/16 pb-3.5">
-                <div className="flex items-center gap-2.5">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#FBE6E8] to-[#E8939C] text-[#330511] shadow-xs">
-                    <ShieldCheck className="h-4 w-4" strokeWidth={2} />
-                  </span>
-                  <div>
-                    <div className="text-xs font-semibold text-[#FFF8F9]">Mandat Pengawasan K3</div>
-                    <div className="text-[11px] text-[#E8939C]">Standar Kemenaker RI</div>
-                  </div>
-                </div>
-                <span className="rounded-full border border-[#E8939C]/35 bg-[#B8283F]/30 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#FBE6E8]">
-                  VERIFIED
-                </span>
+            <div className="glass-inner relative flex h-[350px] flex-col justify-end overflow-hidden rounded-[24px] bg-[#2B040E] sm:h-[385px] lg:min-h-[370px]">
+              {/* Soft Garnet Studio Silk Vignette Mask so photo merges smoothly */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    "radial-gradient(ellipse 80% 72% at 50% 38%, rgba(184, 40, 63, 0.25) 0%, rgba(51, 5, 17, 0.72) 64%, #160208 100%)",
+                }}
+              />
+
+              {/* Garnet Studio Portrait with Radial Feather Mask & Natural Bottom Fade */}
+              <div
+                className="pointer-events-none absolute inset-0 z-10 overflow-hidden"
+                style={{
+                  WebkitMaskImage:
+                    "radial-gradient(ellipse 92% 90% at 50% 42%, #000 58%, rgba(0, 0, 0, 0.6) 84%, transparent 100%)",
+                  maskImage:
+                    "radial-gradient(ellipse 92% 90% at 50% 42%, #000 58%, rgba(0, 0, 0, 0.6) 84%, transparent 100%)",
+                }}
+              >
+                <img
+                  src="/images/ahmad-hse-front.webp"
+                  alt="Ahmad Rizki Syah Putra, S.T. — Ahli K3 Umum Kemenaker RI"
+                  className="h-full w-full object-cover object-[50%_12%]"
+                  loading="eager"
+                  decoding="async"
+                />
               </div>
 
-              <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 text-xs">
-                {[
-                  { code: "UU 1 / 1970", desc: "Keselamatan & APD" },
-                  { code: "PP 50 / 2012", desc: "Audit SMK3 Nasional" },
-                  { code: "PER.03 / 1998", desc: "Statistik FR & SR" },
-                  { code: "PER.04 / 1980", desc: "Sistem APAR & Api" },
-                ].map((law) => (
-                  <div key={law.code} className="border-l border-[#E8939C]/40 pl-2.5">
-                    <div className="font-mono text-[11px] font-semibold text-[#FBE6E8]">{law.code}</div>
-                    <div className="mt-0.5 text-[11px] text-[#D9A3AB]">{law.desc}</div>
+              {/* Smooth Velvet Scrim Anchoring the Verified Card */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-32 bg-gradient-to-t from-[#160208] via-[#160208]/75 to-transparent"
+              />
+
+              {/* Floating Verified Credential Strip */}
+              <div className="relative z-30 m-3 mt-auto flex items-center justify-between gap-2 rounded-2xl border border-[#E8939C]/25 bg-[#22040C]/85 px-3.5 py-2.5 backdrop-blur-md">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#FBE6E8] to-[#E8939C] text-[#330511] shadow-xs">
+                    <ShieldCheck className="h-4 w-4" strokeWidth={2.1} />
+                  </span>
+                  <div className="min-w-0">
+                    <div className="truncate text-xs font-semibold text-[#FFF8F9]">
+                      Ahmad Rizki Syah Putra, S.T.
+                    </div>
+                    <div className="truncate text-[10px] text-[#E8939C]">
+                      AK3U Kemenaker RI · HSE Officer
+                    </div>
                   </div>
-                ))}
+                </div>
+                <span className="shrink-0 rounded-full bg-[#FBE6E8] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#330511]">
+                  VERIFIED
+                </span>
               </div>
             </div>
           </div>

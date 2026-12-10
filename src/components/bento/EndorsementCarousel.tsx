@@ -39,42 +39,99 @@ export function EndorsementCarousel({ lang, wibTime }: Props) {
       className="glass-obsidian bg-silk-sheen-panel relative mt-16 scroll-mt-24 overflow-hidden rounded-[32px] py-12 sm:py-16 md:mt-24"
     >
       <div className="mx-auto max-w-[1140px] px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-center text-center">
-          <div className="inline-flex items-center gap-3 rounded-full border border-[#E8939C]/25 bg-[#1B030A]/75 py-1.5 pr-4 pl-2 backdrop-blur-md">
-            <img
-              src="/images/ahmad-studio.jpg"
-              alt="Ahmad Rizki Syah Putra, S.T."
-              className="h-8 w-8 rounded-full border border-[#E8939C]/35 object-cover object-[50%_20%]"
-              loading="lazy"
-            />
-            <span className="text-xs font-semibold text-[#FFF8F9]">
-              Ahmad Rizki Syah Putra, S.T.
-            </span>
-            <span className="hidden text-[#E8939C]/35 sm:inline">|</span>
-            <span className="hidden font-mono text-[11px] font-medium text-[#E8939C] sm:inline tabular-nums">
-              {wibTime || "08:00"} WIB · Tuban &amp; Surabaya
-            </span>
+        <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-10">
+          {/* Left Editorial Portrait Stage (Photo 2 Smooth Garnet Studio) */}
+          <div className="lg:col-span-4">
+            <div className="glass-inner relative mx-auto flex h-[310px] max-w-[300px] flex-col justify-end overflow-hidden rounded-[24px] bg-[#2B040E] sm:h-[330px] lg:max-w-none">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    "radial-gradient(ellipse 78% 70% at 50% 40%, rgba(184, 40, 63, 0.24) 0%, rgba(51, 5, 17, 0.72) 64%, #160208 100%)",
+                }}
+              />
+              <div
+                className="pointer-events-none absolute inset-0 z-10 overflow-hidden"
+                style={{
+                  WebkitMaskImage:
+                    "radial-gradient(ellipse 92% 90% at 50% 42%, #000 58%, rgba(0, 0, 0, 0.6) 84%, transparent 100%)",
+                  maskImage:
+                    "radial-gradient(ellipse 92% 90% at 50% 42%, #000 58%, rgba(0, 0, 0, 0.6) 84%, transparent 100%)",
+                }}
+              >
+                <img
+                  src="/images/ahmad-hse-side.webp"
+                  alt="Ahmad Rizki Syah Putra, S.T. — Wearpack HSE"
+                  className="h-full w-full object-cover object-[50%_12%]"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-24 bg-gradient-to-t from-[#160208] via-[#160208]/75 to-transparent"
+              />
+              <div className="relative z-30 m-2.5 mt-auto flex items-center justify-between rounded-xl border border-[#E8939C]/25 bg-[#22040C]/85 px-3 py-1.5 backdrop-blur-md">
+                <span className="font-mono text-[10px] font-medium text-[#FBE6E8]">
+                  Tuban &amp; Surabaya
+                </span>
+                <span className="font-mono text-[10px] font-semibold tabular-nums text-[#E8939C]">
+                  {wibTime || "08:00"} WIB
+                </span>
+              </div>
+            </div>
           </div>
 
-          <h2
-            id="verification-heading"
-            className="mt-5 text-2xl font-normal tracking-[-0.03em] text-[#E6B8BF] sm:text-3xl"
-          >
-            {lang === "id" ? (
-              <>
-                Rekam <strong className="font-semibold text-[#FFF8F9]">Verifikasi &amp; Standar</strong> Kerja
-              </>
-            ) : (
-              <>
-                Verified <strong className="font-semibold text-[#FFF8F9]">Track Record &amp; HSE</strong> Principles
-              </>
-            )}
-          </h2>
-          <p className="mt-2 max-w-lg text-sm text-[#D9A3AB]">
-            {lang === "id"
-              ? "Ringkasan kualifikasi AK3U Kemenaker RI, pengawasan K3 berisiko tinggi, pengembangan Tools K3 (18 modul), serta otomatisasi Python/AI."
-              : "Accredited AK3U Kemenaker RI standards, high-risk field supervision, 18-module Tools K3 engineering, and AI/Python safety automation."}
-          </p>
+          {/* Right Editorial Verification Intro */}
+          <div className="text-center lg:col-span-8 lg:text-left">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#E8939C]/25 bg-[#1B030A]/75 px-3.5 py-1.5 backdrop-blur-md">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#E8939C]" strokeWidth={2} />
+              <span className="text-xs font-semibold text-[#FFF8F9]">
+                Ahmad Rizki Syah Putra, S.T. · HSE &amp; Safety Engineering
+              </span>
+            </div>
+
+            <h2
+              id="verification-heading"
+              className="mt-4 text-2xl font-normal tracking-[-0.03em] text-[#E6B8BF] sm:text-3xl lg:text-4xl"
+            >
+              {lang === "id" ? (
+                <>
+                  Rekam <strong className="font-semibold text-[#FFF8F9]">Verifikasi &amp; Standar</strong> Kerja Lapangan
+                </>
+              ) : (
+                <>
+                  Verified <strong className="font-semibold text-[#FFF8F9]">Track Record &amp; HSE</strong> Principles
+                </>
+              )}
+            </h2>
+            <p className="mx-auto mt-2.5 max-w-xl text-sm leading-relaxed text-[#D9A3AB] lg:mx-0 sm:text-base">
+              {lang === "id"
+                ? "Ringkasan kualifikasi AK3U Kemenaker RI, pengawasan K3 berisiko tinggi, pengembangan Tools K3 (18 modul), serta otomatisasi Python/AI."
+                : "Accredited AK3U Kemenaker RI standards, high-risk field supervision, 18-module Tools K3 engineering, and AI/Python safety automation."}
+            </p>
+
+            <div className="mt-5 grid grid-cols-3 gap-2.5 sm:max-w-md lg:max-w-lg">
+              {[
+                { val: "0 LTI", lbl: lang === "id" ? "Target Nol Insiden" : "Zero Harm Goal" },
+                { val: "18 Modul", lbl: lang === "id" ? "Tools K3 Suite" : "Tools K3 Suite" },
+                { val: "27 Hukum", lbl: lang === "id" ? "Regulasi JDIH RI" : "K3 Statutory Laws" },
+              ].map((stat) => (
+                <div
+                  key={stat.val}
+                  className="glass-inner rounded-2xl px-3 py-2.5 text-center lg:text-left"
+                >
+                  <div className="font-mono text-sm font-bold text-[#FBE6E8] sm:text-base">
+                    {stat.val}
+                  </div>
+                  <div className="mt-0.5 text-[10px] text-[#D9A3AB] sm:text-[11px]">
+                    {stat.lbl}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
 
         <div className="relative mt-10">

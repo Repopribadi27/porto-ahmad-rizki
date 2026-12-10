@@ -439,9 +439,9 @@ export function ResumeBriefModal({
               <div className="flex items-start justify-between gap-4 border-b border-[#E8939C]/16 pb-5">
                 <div className="flex items-center gap-4">
                   <img
-                    src="/images/ahmad-studio.jpg"
+                    src="/images/ahmad-hse-front.webp"
                     alt="Ahmad Rizki Syah Putra, S.T."
-                    className="h-14 w-14 rounded-2xl border border-[#E8939C]/35 object-cover object-[50%_20%]"
+                    className="h-14 w-14 rounded-2xl border border-[#E8939C]/35 object-cover object-[50%_15%]"
                   />
                   <div>
                     <h3 id="resumeModalTitle" className="text-xl font-bold tracking-tight text-[#FFF8F9] sm:text-2xl">
@@ -579,7 +579,7 @@ export function CommandPaletteModal({
     { id: "sec-tools", label: lang === "id" ? "Galeri 4K & Simulator Tools K3 (18 Modul)" : "4K Gallery & Tools K3 Suite", keywords: "ibpr 5x5 matriks risiko per.03/men/1998 fr sr altr capa ptw apar regulasi shift 17 titik", tag: "#tools-k3", run: () => onNavigate("tools-k3") },
     { id: "sec-sektor", label: lang === "id" ? "Kesiapan Sektor Industri HRD" : "Cross-Sector HRD Readiness", keywords: "konstruksi manufaktur energi migas b3 logistik pergudangan", tag: "#sektor", run: () => onNavigate("sektor") },
     { id: "sec-cases", label: lang === "id" ? "Studi Kasus & Proyek HSE" : "HSE Case Studies", keywords: "hiradc ptw rigging crane audit ai python smkk", tag: "#karya", run: () => onNavigate("karya") },
-    { id: "sec-timeline", label: lang === "id" ? "Alur Pengendalian Risiko 4 Tahap" : "4-Stage Safety Process", keywords: "hiradc pp 50/2012 smk3 python p2h", tag: "#sistem", run: () => onNavigate("sistem") },
+    { id: "sec-timeline", label: lang === "id" ? "Alur Risiko & 5 Hierarki Pengendalian K3" : "5-Tier Hierarchy & Risk Workflow", keywords: "eliminasi substitusi rekayasa teknik administratif apd hiradc pp 50/2012 smk3 python p2h", tag: "#sistem", run: () => onNavigate("sistem") },
     { id: "act-resume", label: lang === "id" ? "Buka Ringkasan CV (Cetak HRD)" : "Open Printable HRD Brief", keywords: "cv resume ringkasan cetak pdf hrd", tag: "Print", run: onOpenResume },
     { id: "act-copy", label: lang === "id" ? "Salin Email Ahmad Rizki" : "Copy Email Address", keywords: "email salin copy kontak", tag: "Clipboard", run: onCopyEmail },
     { id: "act-contact", label: lang === "id" ? "Jadwalkan Wawancara / WhatsApp" : "Schedule Interview / Contact", keywords: "wawancara interview whatsapp telepon hire", tag: "Kontak", run: onOpenContact },

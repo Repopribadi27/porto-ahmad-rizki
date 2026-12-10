@@ -320,7 +320,7 @@ export const SHOWCASE_SCENARIOS: ShowcaseScenario[] = [
   {
     id: "ibpr-field",
     chip: { id: "Patroli Shift & IBPR", en: "Shift Patrol & IBPR" },
-    hierarchyLabel: { id: "Eliminasi, Rekayasa & Izin Kerja", en: "Engineering & Permit Gate" },
+    hierarchyLabel: { id: "5 Hierarki K3: Eliminasi s.d. APD", en: "5-Tier Controls: Elimination to PPE" },
     riskBefore: 16,
     riskAfter: 3,
     inputPreview: {
@@ -593,6 +593,34 @@ export const VERIFICATION_HIGHLIGHTS: VerificationHighlight[] = [
   },
 ];
 
+export const HIERARCHY_OF_CONTROLS_5 = [
+  {
+    tier: "01",
+    name: { id: "Eliminasi", en: "Elimination" },
+    desc: { id: "Menghilangkan sumber bahaya sepenuhnya", en: "Physically remove the hazard" },
+  },
+  {
+    tier: "02",
+    name: { id: "Substitusi", en: "Substitution" },
+    desc: { id: "Mengganti bahan atau metode ke risiko rendah", en: "Replace hazard with safer option" },
+  },
+  {
+    tier: "03",
+    name: { id: "Rekayasa Teknik", en: "Engineering Controls" },
+    desc: { id: "Isolasi energi, pelindung mesin & LOTO", en: "Isolate crews via guards & LOTO" },
+  },
+  {
+    tier: "04",
+    name: { id: "Administratif", en: "Administrative Controls" },
+    desc: { id: "Izin Kerja (PTW), SOP, rotasi & JSA/TBM", en: "PTW permits, SOPs, rotasi & JSA" },
+  },
+  {
+    tier: "05",
+    name: { id: "APD", en: "PPE" },
+    desc: { id: "Helm, harness, respirator & proteksi akhir", en: "Last line: helmet, harness & gear" },
+  },
+] as const;
+
 export interface ProcessStage {
   step: string;
   key: "discover" | "design" | "develop" | "deliver";
@@ -641,13 +669,13 @@ export const PROCESS_STAGES: ProcessStage[] = [
     },
     bullets: {
       id: [
-        "Penerapan Eliminasi, Substitusi, Rekayasa & Administrasi",
+        "Penerapan 5 Hierarki: Eliminasi, Substitusi, Rekayasa Teknik, Administratif & APD",
         "Sterilisasi radius angkat berat & pengendalian LOTO",
         "Penerbitan slip Izin Kerja Berisiko Tinggi (PTW)",
         "Briefing Toolbox Meeting fokus risiko shift harian",
       ],
       en: [
-        "Elimination, Substitution, Engineering & Admin gates",
+        "5-Tier Controls: Elimination, Substitution, Engineering, Admin & PPE",
         "Lifting exclusion radius & LOTO isolation protocols",
         "Issued high-risk Work Permits with safety prerequisites",
         "Targeted daily shift Toolbox Meeting briefs",
