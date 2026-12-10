@@ -55,6 +55,20 @@ export function Navbar({
   }, []);
 
   useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileOpen(false);
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [mobileOpen]);
+
+  useEffect(() => {
     const ids = navLinks.map((n) => n.id);
     const elements = ids
       .map((id) => document.getElementById(id))
@@ -126,6 +140,7 @@ export function Navbar({
                   key={item.id}
                   type="button"
                   onClick={() => handleLinkClick(item.id)}
+                  aria-current={isActive ? "true" : undefined}
                   className={`relative min-h-[36px] rounded-full px-3.5 text-xs font-medium whitespace-nowrap transition-colors ${
                     isActive ? "text-[#FFF8F9]" : "text-[#D9A3AB] hover:text-[#FBE6E8]"
                   }`}
@@ -201,6 +216,7 @@ export function Navbar({
               onClick={() => setMobileOpen((v) => !v)}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
+              aria-controls="mobile-nav"
               className="pressable glass-pill-dark flex h-10 w-10 items-center justify-center rounded-full lg:hidden"
             >
               {mobileOpen ? (
@@ -228,6 +244,7 @@ export function Navbar({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: 0.2, ease: EASE_DRAWER }}
+            id="mobile-nav"
             className="glass-obsidian mx-auto mt-2.5 max-w-[1040px] overflow-hidden rounded-[26px] p-3.5 lg:hidden"
           >
             <div className="mb-2.5 flex items-center justify-between rounded-2xl border border-[#E8939C]/20 bg-[#1B030A]/75 px-3.5 py-2.5 text-xs text-[#FBE6E8]">
