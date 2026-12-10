@@ -243,12 +243,12 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <div
         id="top"
-        className="bg-obsidian-silk relative min-h-screen text-white selection:bg-white/25 selection:text-white"
+        className="bg-obsidian-silk relative min-h-screen text-[#FFF8F9] selection:bg-[#B8283F]/45 selection:text-[#FBE6E8]"
       >
         {/* Subtle Film Grain Dithering Preventing Silk Gradient Banding */}
         <div aria-hidden="true" className="silk-noise-overlay pointer-events-none fixed inset-0 z-0" />
 
-        {/* FLOATING SMOKED GLASS CAPSULE NAVBAR */}
+        {/* FLOATING GARNET GLASS CAPSULE NAVBAR */}
         <Navbar
           lang={lang}
           onChangeLang={setLang}
@@ -260,13 +260,13 @@ export default function App() {
         />
 
         <main className="relative z-10 mx-auto w-full max-w-[1160px] overflow-x-clip px-4 pt-4 sm:px-6 sm:pt-8 lg:px-8 lg:pt-12">
-          {/* SECTION 1: EDITORIAL HERO + SIGNATURE SMOKED LIQUID GLASS WIDGET */}
+          {/* SECTION 1: EDITORIAL HERO + SIGNATURE GARNET LIQUID GLASS WIDGET */}
           <section aria-labelledby="hero-heading">
             <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-12">
               {/* Left Editorial Copy (7 Cols) */}
               <div className="min-w-0 lg:col-span-7">
-                <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.08] px-3 py-1 text-[11px] font-medium text-[#E4E4E7] backdrop-blur-md sm:px-3.5 sm:py-1.5 sm:text-xs">
-                  <Award className="h-3.5 w-3.5 shrink-0 text-white" strokeWidth={2} />
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#E8939C]/28 bg-[#7A1027]/40 px-3 py-1 text-[11px] font-medium text-[#FBE6E8] backdrop-blur-md sm:px-3.5 sm:py-1.5 sm:text-xs">
+                  <Award className="h-3.5 w-3.5 shrink-0 text-[#E8939C]" strokeWidth={2} />
                   <span>
                     {lang === "id"
                       ? "Ahli K3 Umum (AK3U) Kemenaker RI · Mutiara Mutu Sertifikasi"
@@ -276,46 +276,46 @@ export default function App() {
 
                 <h1
                   id="hero-heading"
-                  className="mt-4 text-[1.95rem] font-normal leading-[1.1] tracking-[-0.035em] text-[#D4D4D8] [text-wrap:balance] sm:mt-5 sm:text-5xl lg:text-[3.4rem]"
+                  className="mt-4 text-[1.95rem] font-normal leading-[1.1] tracking-[-0.035em] text-[#E6B8BF] [text-wrap:balance] sm:mt-5 sm:text-5xl lg:text-[3.4rem]"
                 >
                   {lang === "id" ? (
                     <>
-                      <strong className="font-bold text-white">Keselamatan Kerja</strong> Terukur.{" "}
+                      <strong className="font-bold text-[#FFF8F9]">Keselamatan Kerja</strong> Terukur.{" "}
                       <span
                         aria-hidden="true"
-                        className="mx-1 inline-flex h-9 w-9 -translate-y-0.5 -rotate-3 items-center justify-center rounded-xl border border-white/30 bg-white text-[#09090B] shadow-beautiful-md align-middle sm:h-11 sm:w-11 sm:-translate-y-1 sm:rounded-2xl"
+                        className="mx-1 inline-flex h-9 w-9 -translate-y-0.5 -rotate-3 items-center justify-center rounded-xl border border-[#FFF8F9]/45 bg-[#FBE6E8] text-[#B8283F] shadow-beautiful-md align-middle sm:h-11 sm:w-11 sm:-translate-y-1 sm:rounded-2xl"
                       >
                         <ShieldCheck className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={2.2} />
                       </span>{" "}
-                      Standar <strong className="font-bold text-white">HSE Universal</strong>
+                      Standar <strong className="font-bold text-[#FFF8F9]">HSE Universal</strong>
                     </>
                   ) : (
                     <>
-                      <strong className="font-bold text-white">Measurable</strong> Workplace Safety.{" "}
+                      <strong className="font-bold text-[#FFF8F9]">Measurable</strong> Workplace Safety.{" "}
                       <span
                         aria-hidden="true"
-                        className="mx-1 inline-flex h-9 w-9 -translate-y-0.5 -rotate-3 items-center justify-center rounded-xl border border-white/30 bg-white text-[#09090B] shadow-beautiful-md align-middle sm:h-11 sm:w-11 sm:-translate-y-1 sm:rounded-2xl"
+                        className="mx-1 inline-flex h-9 w-9 -translate-y-0.5 -rotate-3 items-center justify-center rounded-xl border border-[#FFF8F9]/45 bg-[#FBE6E8] text-[#B8283F] shadow-beautiful-md align-middle sm:h-11 sm:w-11 sm:-translate-y-1 sm:rounded-2xl"
                       >
                         <ShieldCheck className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={2.2} />
                       </span>{" "}
-                      Higher <strong className="font-bold text-white">HSE Standards</strong>
+                      Higher <strong className="font-bold text-[#FFF8F9]">HSE Standards</strong>
                     </>
                   )}
                 </h1>
 
-                <p className="mt-3 max-w-[56ch] text-sm leading-relaxed text-[#A1A1AA] [text-wrap:pretty] sm:mt-4 sm:text-base">
+                <p className="mt-3 max-w-[56ch] text-sm leading-relaxed text-[#E6C2C7] [text-wrap:pretty] sm:mt-4 sm:text-base">
                   {lang === "id"
                     ? "Ahmad Rizki Syah Putra, S.T. — Ahli K3 Umum Kemenaker RI & S1 Teknik Sipil dengan kompetensi pengendalian risiko IBPR/HIRADC, Izin Kerja (PTW), audit SMK3 PP 50/2012, serta pencipta platform Tools K3 (18 modul) untuk kebutuhan operasional HSE modern lintas industri."
                     : "Ahmad Rizki Syah Putra, B.Eng. — Accredited AK3U Kemenaker RI OHS Specialist uniting HIRADC risk engineering, High-Risk PTW governance, SMK3 PP 50/2012 audits, and the self-built 18-module Tools K3 web platform."}
                 </p>
 
-                {/* High-Contrast Monochrome CTA Row — Full thumb comfort on mobile */}
+                {/* High-Contrast Garnet Pearl CTA Row — Full thumb comfort on mobile */}
                 <div className="mt-5 flex flex-col gap-2.5 sm:mt-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
                   <Magnet magnetStrength={0.14} maxOffset={5} disabled={isTouchOrReduced}>
                     <button
                       type="button"
                       onClick={() => setContactOpen(true)}
-                      className="pressable inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-[#09090B] shadow-md hover:bg-[#E4E4E7] sm:w-auto"
+                      className="pressable btn-garnet-pearl inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold sm:w-auto"
                     >
                       <span>{lang === "id" ? "Jadwalkan Wawancara" : "Schedule Interview"}</span>
                       <ArrowUpRight className="h-4 w-4" strokeWidth={2.1} />
@@ -328,7 +328,7 @@ export default function App() {
                       onClick={() => scrollToSection("tools-k3")}
                       className="pressable glass-pill-dark inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full px-3 text-xs font-medium sm:min-h-[46px] sm:px-5 sm:text-sm"
                     >
-                      <Layers className="h-4 w-4 shrink-0 text-white" strokeWidth={1.85} />
+                      <Layers className="h-4 w-4 shrink-0 text-[#E8939C]" strokeWidth={1.85} />
                       <span className="truncate">{lang === "id" ? "Galeri 4K" : "4K Screens"}</span>
                     </button>
 
@@ -337,42 +337,42 @@ export default function App() {
                       onClick={() => setResumeOpen(true)}
                       className="pressable glass-pill-dark inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full px-3 text-xs font-medium sm:min-h-[46px] sm:px-5 sm:text-sm"
                     >
-                      <FileText className="h-4 w-4 shrink-0 text-white" strokeWidth={1.85} />
+                      <FileText className="h-4 w-4 shrink-0 text-[#E8939C]" strokeWidth={1.85} />
                       <span className="truncate">{lang === "id" ? "Ringkas CV" : "HRD Brief"}</span>
                     </button>
                   </div>
                 </div>
 
                 {/* Hairline Divided Credential Strip */}
-                <div className="mt-6 grid grid-cols-3 divide-x divide-white/12 border-t border-white/12 pt-4 sm:mt-8 sm:pt-5">
+                <div className="mt-6 grid grid-cols-3 divide-x divide-[#E8939C]/20 border-t border-[#E8939C]/20 pt-4 sm:mt-8 sm:pt-5">
                   <div className="pr-3">
-                    <div className="font-mono text-lg font-bold tabular-nums text-white sm:text-xl">
+                    <div className="font-mono text-lg font-bold tabular-nums text-[#FBE6E8] sm:text-xl">
                       18 Modul
                     </div>
-                    <div className="mt-0.5 text-[11px] text-[#A1A1AA]">
+                    <div className="mt-0.5 text-[11px] text-[#D9A3AB]">
                       {lang === "id" ? "Sistem Tools K3" : "Tools K3 Suite"}
                     </div>
                   </div>
                   <div className="px-3">
-                    <div className="font-mono text-lg font-bold tabular-nums text-white sm:text-xl">
+                    <div className="font-mono text-lg font-bold tabular-nums text-[#FBE6E8] sm:text-xl">
                       27 Hukum
                     </div>
-                    <div className="mt-0.5 text-[11px] text-[#A1A1AA]">
+                    <div className="mt-0.5 text-[11px] text-[#D9A3AB]">
                       {lang === "id" ? "Regulasi Kemnaker" : "Statutory Laws"}
                     </div>
                   </div>
                   <div className="pl-3">
-                    <div className="font-mono text-lg font-bold tabular-nums text-white sm:text-xl">
+                    <div className="font-mono text-lg font-bold tabular-nums text-[#FBE6E8] sm:text-xl">
                       Zero Harm
                     </div>
-                    <div className="mt-0.5 text-[11px] text-[#A1A1AA]">
+                    <div className="mt-0.5 text-[11px] text-[#D9A3AB]">
                       {lang === "id" ? "Siap Lintas Sektor" : "Cross-Industry Ready"}
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* Right Column (5 Cols): Signature Smoked Obsidian Liquid Glass Widget */}
+              {/* Right Column (5 Cols): Signature Garnet Liquid Glass Widget */}
               <div className="min-w-0 lg:col-span-5">
                 <GlassSurface
                   showHandleDots
@@ -388,25 +388,25 @@ export default function App() {
                     <img
                       src="/images/ahmad-studio.jpg"
                       alt="Ahmad Rizki Syah Putra, S.T."
-                      className="h-12 w-12 shrink-0 rounded-2xl border border-white/25 object-cover object-[50%_18%] shadow-sm"
+                      className="h-12 w-12 shrink-0 rounded-2xl border border-[#E8939C]/35 object-cover object-[50%_18%] shadow-sm"
                       loading="eager"
                     />
                     <div className="min-w-0 flex-1">
-                      <div className="truncate text-sm font-semibold text-white">
+                      <div className="truncate text-sm font-semibold text-[#FFF8F9]">
                         Ahmad Rizki Syah Putra, S.T.
                       </div>
-                      <div className="truncate text-xs text-[#A1A1AA]">
+                      <div className="truncate text-xs text-[#E8939C]">
                         S1 Teknik Sipil · Tuban &amp; Surabaya
                       </div>
                     </div>
                   </div>
 
-                  {/* Pure White Pill Toggle + Plus Circle Action matching Reference */}
+                  {/* Garnet Pearl Pill Toggle + Plus Circle Action */}
                   <div className="mb-3.5 flex items-center justify-center gap-2">
                     <button
                       type="button"
                       onClick={() => setHeroMode((m) => (m === "hse" ? "tools" : "hse"))}
-                      className="pressable inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-4 text-xs font-semibold text-[#09090B] shadow-sm hover:bg-[#E4E4E7]"
+                      className="pressable btn-garnet-pearl inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-xs font-semibold"
                     >
                       <span>{heroMode === "hse" ? "Kompetensi K3" : "Modul Tools K3"}</span>
                       <ChevronUp
@@ -424,26 +424,26 @@ export default function App() {
                       aria-label={lang === "id" ? "Buka Ringkasan CV" : "Open HRD Brief"}
                       className="pressable glass-pill-dark flex h-9 w-9 items-center justify-center rounded-full"
                     >
-                      <Plus className="h-4 w-4 text-white" strokeWidth={2} />
+                      <Plus className="h-4 w-4 text-[#FBE6E8]" strokeWidth={2} />
                     </button>
                   </div>
 
                   {/* Concentric Inner Dark Recessed Glass Panel */}
                   <GlassSurface variant="inner" className="p-3.5 sm:p-4">
                     {/* Recessed Dark Search Field */}
-                    <div className="flex items-center gap-2 rounded-full border border-white/10 bg-black/55 px-3.5 py-2 shadow-inner">
+                    <div className="flex items-center gap-2 rounded-full border border-[#E8939C]/20 bg-[#160208]/75 px-3.5 py-2 shadow-inner">
                       <input
                         type="text"
                         value={heroFilter}
                         onChange={(e) => setHeroFilter(e.target.value)}
                         placeholder={lang === "id" ? "Cari kompetensi K3..." : "Search capabilities..."}
                         aria-label="Filter capabilities"
-                        className="w-full bg-transparent text-base text-white placeholder-[#71717A] focus:outline-none sm:text-xs"
+                        className="w-full bg-transparent text-base text-[#FFF8F9] placeholder-[#B0737E] focus:outline-none sm:text-xs"
                       />
-                      <Search className="h-3.5 w-3.5 shrink-0 text-[#A1A1AA]" strokeWidth={1.85} />
+                      <Search className="h-3.5 w-3.5 shrink-0 text-[#E8939C]" strokeWidth={1.85} />
                     </div>
 
-                    {/* Interactive Checklist Rows with White Play Circles & Soft Alpha Bottom Fade */}
+                    {/* Interactive Checklist Rows with Garnet Play Circles & Soft Alpha Bottom Fade */}
                     <div className="mask-fade-bottom mt-3 max-h-[248px] space-y-1.5 overflow-hidden">
                       {glassWidgetItems.map((item) => (
                         <button
@@ -454,12 +454,12 @@ export default function App() {
                               ? item.action()
                               : scrollToSection(item.target ?? "kredensial")
                           }
-                          className="pressable group flex min-h-[34px] w-full items-center justify-between gap-2 rounded-xl px-2 py-1 text-left transition-colors hover:bg-white/[0.06]"
+                          className="pressable group flex min-h-[34px] w-full items-center justify-between gap-2 rounded-xl px-2 py-1 text-left transition-colors hover:bg-[#7A1027]/35"
                         >
-                          <span className="truncate text-xs font-normal text-[#E4E4E7] group-hover:text-white">
+                          <span className="truncate text-xs font-normal text-[#F3D5D9] group-hover:text-[#FFF8F9]">
                             {item.label}
                           </span>
-                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-[#09090B] transition-transform group-hover:scale-105">
+                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FBE6E8] text-[#330511] transition-all group-hover:scale-105 group-hover:bg-[#B8283F] group-hover:text-white">
                             <Play className="ml-0.5 h-2.5 w-2.5 fill-current" />
                           </span>
                         </button>
@@ -480,10 +480,10 @@ export default function App() {
               {MARQUEE_SAFETY_STANDARDS.map((item) => (
                 <div
                   key={item}
-                  className="flex items-center gap-5 font-mono text-xs font-medium tracking-wide text-[#D4D4D8] uppercase"
+                  className="flex items-center gap-5 font-mono text-xs font-medium tracking-wide text-[#F3D5D9] uppercase"
                 >
                   <span>{item}</span>
-                  <span aria-hidden="true" className="h-1 w-1 rounded-full bg-white/50" />
+                  <span aria-hidden="true" className="h-1 w-1 rounded-full bg-[#E8939C]" />
                 </div>
               ))}
             </Marquee>
@@ -510,18 +510,18 @@ export default function App() {
           <section id="karya" className="mt-16 scroll-mt-24 md:mt-24">
             <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
               <div>
-                <h2 className="text-2xl font-normal tracking-[-0.03em] text-[#A1A1AA] sm:text-3xl">
+                <h2 className="text-2xl font-normal tracking-[-0.03em] text-[#E6B8BF] sm:text-3xl">
                   {lang === "id" ? (
                     <>
-                      Studi Kasus <strong className="font-semibold text-white">Keselamatan &amp; Inovasi</strong> HSE
+                      Studi Kasus <strong className="font-semibold text-[#FFF8F9]">Keselamatan &amp; Inovasi</strong> HSE
                     </>
                   ) : (
                     <>
-                      Selected <strong className="font-semibold text-white">Safety Case Studies</strong>
+                      Selected <strong className="font-semibold text-[#FFF8F9]">Safety Case Studies</strong>
                     </>
                   )}
                 </h2>
-                <p className="mt-2 max-w-xl text-sm text-[#A1A1AA]">
+                <p className="mt-2 max-w-xl text-sm text-[#D9A3AB]">
                   {lang === "id"
                     ? "Klik kartu untuk memeriksa analisis bahaya, hierarki pengendalian PP 50/2012, dan output keselamatan tiap inisiatif."
                     : "Click any card to review hazard registers, Hierarchy of Controls, and measurable compliance outcomes."}
@@ -544,14 +544,14 @@ export default function App() {
                       onClick={() => setFilterCat(tab.key)}
                       aria-pressed={active}
                       className={`relative pressable min-h-[38px] rounded-full px-4 text-xs font-semibold ${
-                        active ? "text-[#09090B]" : "glass-pill-dark"
+                        active ? "text-[#330511]" : "glass-pill-dark"
                       }`}
                     >
                       {active && (
                         <motion.span
                           layoutId="caseFilterPill"
                           transition={{ type: "spring", stiffness: 360, damping: 32 }}
-                          className="absolute inset-0 rounded-full bg-white"
+                          className="absolute inset-0 rounded-full bg-[#FBE6E8]"
                         />
                       )}
                       <span className="relative z-10">{tab.label[lang]}</span>
@@ -566,23 +566,23 @@ export default function App() {
                 <SpotlightCard
                   key={study.id}
                   theme="dark"
-                  spotlightColor="#FFFFFF"
-                  intensity={0.14}
-                  borderGlow={0.4}
+                  spotlightColor="#E8939C"
+                  intensity={0.16}
+                  borderGlow={0.45}
                   spotlightSize={320}
                   className="glass-obsidian !p-4 flex h-full flex-col justify-between rounded-[28px]"
                   style={
                     {
-                      "--spotlight-card-surface": "rgba(18, 18, 22, 0.58)",
-                      "--spotlight-card-border": "rgba(255, 255, 255, 0.14)",
+                      "--spotlight-card-surface": "rgba(51, 5, 17, 0.56)",
+                      "--spotlight-card-border": "rgba(232, 147, 156, 0.22)",
                     } as React.CSSProperties
                   }
                 >
                   <div>
-                    <div className="bg-silk-sheen-panel overflow-hidden rounded-[20px] border border-white/10 p-2.5">
+                    <div className="bg-silk-sheen-panel overflow-hidden rounded-[20px] border border-[#E8939C]/18 p-2.5">
                       {finePointer ? (
                         <Lens zoomFactor={1.45} lensSize={145} ariaLabel={study.title[lang]}>
-                          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[14px] bg-[#09090B] shadow-beautiful-sm">
+                          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[14px] bg-[#160208] shadow-beautiful-sm">
                             <img
                               src={study.image}
                               alt={study.title[lang]}
@@ -593,7 +593,7 @@ export default function App() {
                           </div>
                         </Lens>
                       ) : (
-                        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[14px] bg-[#09090B] shadow-beautiful-sm">
+                        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[14px] bg-[#160208] shadow-beautiful-sm">
                           <img
                             src={study.image}
                             alt={study.title[lang]}
@@ -607,28 +607,28 @@ export default function App() {
 
                     <div className="px-2 pt-5 pb-3">
                       <div className="flex items-center justify-between gap-2 text-xs font-medium">
-                        <span className="text-[#D4D4D8]">{study.tag[lang]}</span>
-                        <span className="font-mono text-[11px] tabular-nums text-[#71717A]">
+                        <span className="text-[#E8939C]">{study.tag[lang]}</span>
+                        <span className="font-mono text-[11px] tabular-nums text-[#B0737E]">
                           {study.year}
                         </span>
                       </div>
 
-                      <h3 className="mt-2 text-xl font-semibold leading-snug tracking-tight text-white">
+                      <h3 className="mt-2 text-xl font-semibold leading-snug tracking-tight text-[#FFF8F9]">
                         {study.title[lang]}
                       </h3>
 
-                      <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[#A1A1AA]">
+                      <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[#D9A3AB]">
                         {study.overview[lang]}
                       </p>
                     </div>
                   </div>
 
                   <div className="px-2 pb-1">
-                    <div className="grid grid-cols-3 gap-2 border-t border-white/10 pt-3.5">
+                    <div className="grid grid-cols-3 gap-2 border-t border-[#E8939C]/16 pt-3.5">
                       {study.metrics.map((m) => (
                         <div key={m.value}>
-                          <div className="text-[11px] text-[#71717A]">{m.label[lang]}</div>
-                          <div className="mt-0.5 font-mono text-xs font-semibold text-white">
+                          <div className="text-[11px] text-[#B0737E]">{m.label[lang]}</div>
+                          <div className="mt-0.5 font-mono text-xs font-semibold text-[#FBE6E8]">
                             {m.value}
                           </div>
                         </div>
@@ -643,7 +643,7 @@ export default function App() {
                       <span>
                         {lang === "id" ? "Buka Detail Pengendalian" : "Open Controls Dossier"}
                       </span>
-                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#09090B]">
+                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#FBE6E8] text-[#330511]">
                         <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
                       </span>
                     </button>
@@ -668,20 +668,20 @@ export default function App() {
           {/* SECTION 8: HAIRLINE FAQ ACCORDION */}
           <section id="faq" className="mx-auto mt-16 max-w-3xl scroll-mt-24 md:mt-28">
             <div className="text-center">
-              <h2 className="text-2xl font-normal tracking-[-0.03em] text-[#A1A1AA] sm:text-3xl">
+              <h2 className="text-2xl font-normal tracking-[-0.03em] text-[#E6B8BF] sm:text-3xl">
                 {lang === "id" ? (
                   <>
-                    Kualifikasi, <strong className="font-semibold text-white">Fleksibilitas &amp; Penempatan</strong>
+                    Kualifikasi, <strong className="font-semibold text-[#FFF8F9]">Fleksibilitas &amp; Penempatan</strong>
                   </>
                 ) : (
                   <>
-                    Qualifications &amp; <strong className="font-semibold text-white">Role Readiness</strong>
+                    Qualifications &amp; <strong className="font-semibold text-[#FFF8F9]">Role Readiness</strong>
                   </>
                 )}
               </h2>
             </div>
 
-            <div className="glass-obsidian mt-8 divide-y divide-white/10 overflow-hidden rounded-[26px] px-5 sm:px-7">
+            <div className="glass-obsidian mt-8 divide-y divide-[#E8939C]/16 overflow-hidden rounded-[26px] px-5 sm:px-7">
               {FAQ_ITEMS.map((item, idx) => {
                 const isOpen = openFaq === idx;
                 return (
@@ -690,15 +690,15 @@ export default function App() {
                       type="button"
                       onClick={() => setOpenFaq(isOpen ? null : idx)}
                       aria-expanded={isOpen}
-                      className="pressable flex min-h-[60px] w-full items-center justify-between gap-4 py-4 text-left text-sm font-medium text-white hover:text-[#D4D4D8] sm:text-base"
+                      className="pressable flex min-h-[60px] w-full items-center justify-between gap-4 py-4 text-left text-sm font-medium text-[#FFF8F9] hover:text-[#FBE6E8] sm:text-base"
                     >
                       <span>{item.q[lang]}</span>
                       <span
                         aria-hidden="true"
                         className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-mono text-xs transition-colors ${
                           isOpen
-                            ? "bg-white text-[#09090B]"
-                            : "border border-white/15 bg-white/[0.08] text-white"
+                            ? "bg-[#FBE6E8] text-[#330511]"
+                            : "border border-[#E8939C]/25 bg-[#7A1027]/40 text-[#FBE6E8]"
                         }`}
                       >
                         {isOpen ? "−" : "+"}
@@ -714,7 +714,7 @@ export default function App() {
                           transition={{ duration: 0.22, ease: EASE_EXPO }}
                           className="overflow-hidden"
                         >
-                          <p className="pb-5 text-sm leading-relaxed text-[#A1A1AA]">
+                          <p className="pb-5 text-sm leading-relaxed text-[#D9A3AB]">
                             {item.a[lang]}
                           </p>
                         </motion.div>
@@ -727,24 +727,24 @@ export default function App() {
           </section>
         </main>
 
-        {/* SECTION 9: CLOSING SILK STUDIO CTA + 4-COL FOOTER + TRANSPARENT WATERMARK */}
-        <footer className="bg-silk-sheen-panel relative mt-20 overflow-hidden border-t border-white/10 pt-20 pb-[env(safe-area-inset-bottom,0px)] md:mt-24">
+        {/* SECTION 9: CLOSING GARNET SILK STUDIO CTA + FOOTER + SHIMMER WATERMARK */}
+        <footer className="bg-silk-sheen-panel relative mt-20 overflow-hidden border-t border-[#E8939C]/18 pt-20 pb-[env(safe-area-inset-bottom,0px)] md:mt-24">
           <div className="mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-xl text-center">
-              <h2 className="text-3xl font-normal tracking-[-0.03em] text-[#A1A1AA] [text-wrap:balance] sm:text-4xl">
+              <h2 className="text-3xl font-normal tracking-[-0.03em] text-[#E6B8BF] [text-wrap:balance] sm:text-4xl">
                 {lang === "id" ? (
                   <>
                     Siap menjaga budaya K3 perusahaan Anda tetap{" "}
-                    <strong className="font-semibold text-white">unggul dan terukur</strong>
+                    <strong className="font-semibold text-[#FFF8F9]">unggul dan terukur</strong>
                   </>
                 ) : (
                   <>
                     Ready to elevate workplace safety and{" "}
-                    <strong className="font-semibold text-white">measurable compliance</strong>
+                    <strong className="font-semibold text-[#FFF8F9]">measurable compliance</strong>
                   </>
                 )}
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA]">
+              <p className="mt-3 text-sm leading-relaxed text-[#D9A3AB]">
                 {lang === "id"
                   ? "Tersedia untuk peran HSE / K3 Officer, Safety Supervisor, SMK3 Compliance, dan Digital HSE Specialist di seluruh Indonesia."
                   : "Available for HSE Officer, Safety Supervisor, SMK3 Compliance, and Digital HSE placements nationwide."}
@@ -754,7 +754,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setContactOpen(true)}
-                  className="pressable inline-flex min-h-[46px] items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-[#09090B] shadow-md hover:bg-[#E4E4E7]"
+                  className="pressable btn-garnet-pearl inline-flex min-h-[46px] items-center gap-2 rounded-full px-6 text-sm font-semibold"
                 >
                   <span>{lang === "id" ? "Hubungi Ahmad Rizki" : "Book a Strategy Call"}</span>
                   <ArrowUpRight className="h-4 w-4" strokeWidth={2.1} />
@@ -764,7 +764,7 @@ export default function App() {
                   onClick={() => setResumeOpen(true)}
                   className="pressable glass-pill-dark inline-flex min-h-[46px] items-center gap-1.5 rounded-full px-5 text-sm font-medium"
                 >
-                  <FileText className="h-4 w-4" strokeWidth={1.85} />
+                  <FileText className="h-4 w-4 text-[#E8939C]" strokeWidth={1.85} />
                   <span>{lang === "id" ? "Ringkas CV HRD" : "HRD Brief"}</span>
                 </button>
                 <a
@@ -778,15 +778,15 @@ export default function App() {
               </div>
             </div>
 
-            <div className="mt-14 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-white/10 pt-10 text-xs text-[#A1A1AA] sm:mt-16 lg:grid-cols-[1.25fr_0.65fr_0.95fr_1.15fr]">
+            <div className="mt-14 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-[#E8939C]/18 pt-10 text-xs text-[#D9A3AB] sm:mt-16 lg:grid-cols-[1.25fr_0.65fr_0.95fr_1.15fr]">
               <div className="col-span-2 lg:col-span-1">
                 <div className="flex items-center gap-2">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white font-mono text-[11px] font-bold text-[#09090B]">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-[#FBE6E8] to-[#E8939C] font-mono text-[11px] font-bold text-[#330511]">
                     AR
                   </span>
-                  <span className="text-sm font-semibold text-white">Ahmad Rizki Syah Putra, S.T.</span>
+                  <span className="text-sm font-semibold text-[#FFF8F9]">Ahmad Rizki Syah Putra, S.T.</span>
                 </div>
-                <p className="mt-2.5 leading-relaxed text-[#A1A1AA]">
+                <p className="mt-2.5 leading-relaxed text-[#D9A3AB]">
                   {lang === "id"
                     ? "Ahli K3 Umum (AK3U) Kemenaker RI — PJK3 Mutiara Mutu Sertifikasi · S1 Teknik Sipil (Okt 2026) · Domisili Tuban & Surabaya."
                     : "AK3U Kemenaker RI — PJK3 Mutiara Mutu Sertifikasi · B.Eng. Civil Engineering (Oct 2026) · Tuban & Surabaya."}
@@ -798,9 +798,9 @@ export default function App() {
                     className="pressable glass-pill-dark inline-flex min-h-[34px] items-center gap-1.5 rounded-full px-3 font-mono text-[11px] font-medium"
                   >
                     {copiedEmail ? (
-                      <Check className="h-3.5 w-3.5 text-white" />
+                      <Check className="h-3.5 w-3.5 text-[#FBE6E8]" />
                     ) : (
-                      <Copy className="h-3.5 w-3.5 text-[#A1A1AA]" />
+                      <Copy className="h-3.5 w-3.5 text-[#E8939C]" />
                     )}
                     <span>{copiedEmail ? (lang === "id" ? "Tersalin" : "Copied") : "Copy Email"}</span>
                   </button>
@@ -808,7 +808,7 @@ export default function App() {
               </div>
 
               <div>
-                <div className="font-semibold text-white">
+                <div className="font-semibold text-[#FFF8F9]">
                   {lang === "id" ? "Navigasi" : "Navigation"}
                 </div>
                 <ul className="mt-3 space-y-2">
@@ -817,7 +817,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => scrollToSection(n.id)}
-                        className="hover:text-white"
+                        className="hover:text-[#FBE6E8]"
                       >
                         {n.label[lang]}
                       </button>
@@ -827,7 +827,7 @@ export default function App() {
               </div>
 
               <div>
-                <div className="font-semibold text-white">
+                <div className="font-semibold text-[#FFF8F9]">
                   {lang === "id" ? "Kompetensi K3" : "Safety Scope"}
                 </div>
                 <ul className="mt-3 space-y-2">
@@ -839,11 +839,11 @@ export default function App() {
               </div>
 
               <div className="col-span-2 lg:col-span-1">
-                <div className="font-semibold text-white">
+                <div className="font-semibold text-[#FFF8F9]">
                   {lang === "id" ? "Kontak Langsung" : "Direct Contact"}
                 </div>
                 <ul className="mt-3 space-y-2 font-mono text-[11px]">
-                  <li className="break-words sm:whitespace-nowrap text-white/90">{EMAIL_ADDRESS}</li>
+                  <li className="break-words sm:whitespace-nowrap text-[#FBE6E8]">{EMAIL_ADDRESS}</li>
                   <li>+62 895-2365-1632</li>
                   <li>Tuban &amp; Surabaya · Ready All Indonesia</li>
                 </ul>
@@ -855,7 +855,7 @@ export default function App() {
             aria-hidden="true"
             className="mx-auto mt-10 max-w-[1260px] select-none overflow-hidden px-3 text-center"
           >
-            <div className="translate-y-[18%] font-sans text-[14vw] font-bold leading-[0.78] tracking-[-0.045em] text-white/[0.08] sm:text-[13vw] lg:text-[9.25rem]">
+            <div className="translate-y-[18%] bg-gradient-to-t from-[#E8939C]/20 via-[#B8283F]/10 to-transparent bg-clip-text font-sans text-[14vw] font-bold leading-[0.78] tracking-[-0.045em] text-transparent sm:text-[13vw] lg:text-[9.25rem]">
               ahmad rizki
             </div>
           </div>
@@ -875,7 +875,7 @@ export default function App() {
               aria-label={lang === "id" ? "Kembali ke Atas" : "Back to Top"}
               className="pressable glass-pill-dark fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-30 flex h-11 w-11 items-center justify-center rounded-full shadow-beautiful-md backdrop-blur-xl sm:right-5 sm:bottom-5"
             >
-              <ArrowUp className="h-4 w-4 text-white" strokeWidth={2} />
+              <ArrowUp className="h-4 w-4 text-[#FBE6E8]" strokeWidth={2} />
             </motion.button>
           )}
         </AnimatePresence>
@@ -890,7 +890,7 @@ export default function App() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 8 }}
               transition={{ duration: 0.2, ease: EASE_EXPO }}
-              className="glass-obsidian fixed right-4 bottom-20 z-50 rounded-full px-4 py-2.5 font-mono text-xs font-medium text-white sm:right-6"
+              className="glass-obsidian fixed right-4 bottom-20 z-50 rounded-full px-4 py-2.5 font-mono text-xs font-medium text-[#FBE6E8] sm:right-6"
             >
               {toastMsg}
             </motion.div>
