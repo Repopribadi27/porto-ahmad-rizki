@@ -31,28 +31,28 @@
 :root {
   color-scheme: dark;
 
-  /* Garnet Velvet & Liquid Silk Glass Tokens (Palette 08/10: #FBE6E8 -> #E8939C -> #B8283F -> #7A1027 -> #330511) */
-  --garnet-50: #fbe6e8;
-  --garnet-200: #e8939c;
-  --garnet-500: #b8283f;
-  --garnet-700: #7a1027;
-  --garnet-950: #330511;
-  --garnet-deep: #160208;
-  --garnet-void: #0e0105;
+  /* Velvet Bordeaux — Quiet Luxury 07/10 (#F6ECEE -> #D5A7B1 -> #7E3546 -> #2A0E16) */
+  --bordeaux-50: #f6ecee;
+  --bordeaux-200: #d5a7b1;
+  --bordeaux-500: #7e3546;
+  --bordeaux-700: #59202f;
+  --bordeaux-900: #2a0e16;
+  --bordeaux-deep: #1b070d;
+  --bordeaux-void: #120408;
 
-  --glass-outer: rgba(51, 5, 17, 0.56);
-  --glass-inner: rgba(24, 3, 9, 0.62);
-  --glass-pill: rgba(122, 16, 39, 0.28);
-  --glass-pill-hover: rgba(184, 40, 63, 0.42);
+  --glass-outer: rgba(42, 14, 22, 0.58);
+  --glass-inner: rgba(27, 7, 13, 0.64);
+  --glass-pill: rgba(126, 53, 70, 0.30);
+  --glass-pill-hover: rgba(126, 53, 70, 0.54);
 
-  --ink-primary: #fff8f9;
-  --ink-secondary: #f3d5d9;
-  --ink-accent: #e8939c;
-  --ink-muted: #d9a3ab;
-  --ink-subtle: #b0737e;
+  --ink-primary: #fff9fa;
+  --ink-secondary: #ead7dc;
+  --ink-accent: #d5a7b1;
+  --ink-muted: #debac2;
+  --ink-subtle: #ba8693;
 
-  --pill-pearl: #fbe6e8;
-  --pill-pearl-ink: #330511;
+  --pill-pearl: #f6ecee;
+  --pill-pearl-ink: #2a0e16;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -62,7 +62,7 @@
 
 html {
   color-scheme: dark;
-  background-color: var(--garnet-deep);
+  background-color: var(--bordeaux-deep);
   color: var(--ink-primary);
   overflow-x: clip;
   scrollbar-gutter: stable;
@@ -72,7 +72,7 @@ html {
   scroll-padding-top: 6.5rem;
 }
 
-/* Keyboard-only skip link: off-screen until focused, then a high-contrast Garnet Pearl pill */
+/* Keyboard-only skip link: off-screen until focused, then a high-contrast Velvet Bordeaux Pearl pill */
 .skip-link {
   position: fixed;
   top: max(0.75rem, env(safe-area-inset-top, 0px));
@@ -83,14 +83,14 @@ html {
   gap: 0.5rem;
   padding: 0.7rem 1.2rem;
   border-radius: 9999px;
-  border: 1px solid rgba(255, 248, 249, 0.45);
-  background: #fbe6e8;
-  color: #330511;
+  border: 1px solid rgba(246, 236, 238, 0.45);
+  background: #f6ecee;
+  color: #2a0e16;
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: -0.01em;
   text-decoration: none;
-  box-shadow: 0 18px 40px -14px rgba(14, 1, 5, 0.78);
+  box-shadow: 0 18px 40px -14px rgba(18, 4, 8, 0.78);
   opacity: 0;
   pointer-events: none;
   transform: translate(-50%, calc(-100% - 1.5rem));
@@ -104,7 +104,7 @@ html {
   opacity: 1;
   pointer-events: auto;
   transform: translate(-50%, 0);
-  outline: 2px solid #fbe6e8;
+  outline: 2px solid #f6ecee;
   outline-offset: 3px;
 }
 
@@ -120,15 +120,15 @@ main:focus {
 
 @media (prefers-contrast: more) {
   :root {
-    --ink-secondary: #fff8f9;
-    --ink-muted: #fbe6e8;
-    --ink-subtle: #e8939c;
+    --ink-secondary: #fff9fa;
+    --ink-muted: #f6ecee;
+    --ink-subtle: #d5a7b1;
   }
   .glass-inner {
-    border-color: rgba(251, 230, 232, 0.34);
+    border-color: rgba(246, 236, 238, 0.34);
   }
   .glass-obsidian {
-    background: linear-gradient(155deg, rgba(102, 12, 36, 0.74) 0%, rgba(22, 2, 8, 0.92) 100%);
+    background: linear-gradient(155deg, rgba(84, 31, 45, 0.74) 0%, rgba(27, 7, 13, 0.92) 100%);
   }
 }
 
@@ -144,7 +144,7 @@ main:focus {
 }
 
 body {
-  background-color: var(--garnet-deep);
+  background-color: var(--bordeaux-deep);
   color: var(--ink-primary);
   overflow-x: clip;
   font-family: var(--font-sans);
@@ -177,21 +177,21 @@ a,
   display: none;
 }
 
-/* Garnet Silk Diagonal Studio Atmosphere (from #FBE6E8 glow -> via #B8283F -> to #330511 velvet base) */
+/* Crushed Silk Velvet Bordeaux Studio Atmosphere (#F6ECEE shimmer -> #D5A7B1 -> #7E3546 -> #2A0E16) */
 .bg-obsidian-silk {
-  background-color: #160208;
+  background-color: #1b070d;
   background-image:
-    radial-gradient(ellipse 72% 48% at 75% 8%, rgba(184, 40, 63, 0.28) 0%, rgba(122, 16, 39, 0.16) 44%, transparent 78%),
-    radial-gradient(ellipse 56% 42% at 14% 48%, rgba(232, 147, 156, 0.10) 0%, rgba(122, 16, 39, 0.08) 46%, transparent 74%),
-    linear-gradient(128deg, rgba(251, 230, 232, 0.075) 0%, rgba(184, 40, 63, 0.09) 28%, rgba(51, 5, 17, 0) 52%, rgba(122, 16, 39, 0.12) 74%, rgba(51, 5, 17, 0.92) 100%),
-    linear-gradient(180deg, rgba(51, 5, 17, 0.72) 0%, rgba(22, 2, 8, 0.92) 42%, rgba(51, 5, 17, 0.85) 100%);
+    radial-gradient(ellipse 74% 48% at 76% 8%, rgba(213, 167, 177, 0.14) 0%, rgba(126, 53, 70, 0.22) 42%, transparent 78%),
+    radial-gradient(ellipse 58% 42% at 14% 46%, rgba(246, 236, 238, 0.08) 0%, rgba(126, 53, 70, 0.14) 48%, transparent 76%),
+    linear-gradient(132deg, rgba(246, 236, 238, 0.075) 0%, rgba(213, 167, 177, 0.11) 24%, rgba(126, 53, 70, 0.18) 46%, rgba(42, 14, 22, 0.88) 74%, rgba(27, 7, 13, 0.96) 100%),
+    linear-gradient(180deg, rgba(42, 14, 22, 0.68) 0%, rgba(27, 7, 13, 0.92) 44%, rgba(42, 14, 22, 0.88) 100%);
 }
 
 .bg-silk-sheen-panel {
-  background-color: #26040d;
+  background-color: #260c14;
   background-image:
-    radial-gradient(ellipse 78% 66% at 16% 12%, rgba(232, 147, 156, 0.17) 0%, rgba(184, 40, 63, 0.13) 46%, transparent 76%),
-    linear-gradient(145deg, rgba(122, 16, 39, 0.34) 0%, rgba(51, 5, 17, 0.90) 56%, rgba(22, 2, 8, 0.96) 100%);
+    radial-gradient(ellipse 78% 66% at 16% 12%, rgba(213, 167, 177, 0.17) 0%, rgba(126, 53, 70, 0.22) 46%, transparent 78%),
+    linear-gradient(138deg, rgba(126, 53, 70, 0.34) 0%, rgba(42, 14, 22, 0.90) 56%, rgba(27, 7, 13, 0.96) 100%);
 }
 
 /* Fine 2% Fractal Dithering Overlay preventing gradient banding */
@@ -199,16 +199,16 @@ a,
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.032'/%3E%3C/svg%3E");
 }
 
-/* Smoked Garnet Liquid Glass with Rose-Pearl Directional Specular Highlight */
+/* Aged Bordeaux Liquid Glass with Vintage Mauve Directional Specular Rim */
 .glass-obsidian {
   position: relative;
-  background: linear-gradient(155deg, rgba(84, 10, 31, 0.54) 0%, rgba(26, 3, 10, 0.84) 100%);
-  backdrop-filter: blur(28px) saturate(126%);
-  -webkit-backdrop-filter: blur(28px) saturate(126%);
+  background: linear-gradient(155deg, rgba(72, 26, 38, 0.56) 0%, rgba(28, 9, 15, 0.85) 100%);
+  backdrop-filter: blur(28px) saturate(122%);
+  -webkit-backdrop-filter: blur(28px) saturate(122%);
   box-shadow:
-    0 24px 56px -18px rgba(14, 1, 5, 0.82),
-    0 2px 6px rgba(14, 1, 5, 0.5),
-    inset 0 1px 0 rgba(251, 230, 232, 0.22);
+    0 24px 56px -18px rgba(18, 4, 8, 0.82),
+    0 2px 6px rgba(18, 4, 8, 0.5),
+    inset 0 1px 0 rgba(246, 236, 238, 0.22);
 }
 
 .glass-obsidian::before {
@@ -220,9 +220,9 @@ a,
   pointer-events: none;
   background: linear-gradient(
     140deg,
-    rgba(251, 230, 232, 0.34) 0%,
-    rgba(232, 147, 156, 0.11) 46%,
-    rgba(184, 40, 63, 0.28) 100%
+    rgba(246, 236, 238, 0.34) 0%,
+    rgba(213, 167, 177, 0.14) 46%,
+    rgba(126, 53, 70, 0.30) 100%
   );
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
@@ -233,24 +233,24 @@ a,
    yang sama dengan panel sutra, tetapi diracik padat tanpa alfa tembus —
    kartu di bawahnya tidak boleh menyusup terlihat saat tertumpuk. */
 .stack-card-surface {
-  background-color: #26040d;
+  background-color: #1f0a12;
   background-image:
-    radial-gradient(ellipse 78% 66% at 16% 12%, rgba(232, 147, 156, 0.17) 0%, rgba(184, 40, 63, 0.13) 46%, transparent 76%),
-    linear-gradient(145deg, #400918 0%, #310511 56%, #160208 100%);
+    radial-gradient(ellipse 78% 66% at 16% 12%, rgba(213, 167, 177, 0.17) 0%, rgba(126, 53, 70, 0.13) 46%, transparent 76%),
+    linear-gradient(145deg, #3d1424 0%, #240b15 56%, #120408 100%);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
 
 .glass-inner {
-  background: rgba(24, 3, 9, 0.62);
-  border: 1px solid rgba(232, 147, 156, 0.16);
-  box-shadow: inset 0 1px 0 rgba(251, 230, 232, 0.08);
+  background: rgba(27, 7, 13, 0.64);
+  border: 1px solid rgba(213, 167, 177, 0.18);
+  box-shadow: inset 0 1px 0 rgba(246, 236, 238, 0.08);
 }
 
 .glass-pill-dark {
-  background: rgba(122, 16, 39, 0.28);
-  border: 1px solid rgba(232, 147, 156, 0.24);
-  color: #fbe6e8;
+  background: rgba(126, 53, 70, 0.30);
+  border: 1px solid rgba(213, 167, 177, 0.26);
+  color: #f6ecee;
   transition:
     background-color 180ms ease,
     border-color 180ms ease,
@@ -260,17 +260,17 @@ a,
 
 @media (hover: hover) and (pointer: fine) {
   .glass-pill-dark:hover {
-    background: rgba(184, 40, 63, 0.42);
-    border-color: rgba(251, 230, 232, 0.42);
-    color: #ffffff;
+    background: rgba(126, 53, 70, 0.54);
+    border-color: rgba(246, 236, 238, 0.44);
+    color: #fff9fa;
   }
 }
 
-.btn-garnet-pearl {
-  background-color: #fbe6e8;
-  color: #330511;
+.btn-bordeaux-pearl {
+  background-color: #f6ecee;
+  color: #2a0e16;
   box-shadow:
-    0 10px 26px -8px rgba(184, 40, 63, 0.48),
+    0 10px 26px -8px rgba(126, 53, 70, 0.52),
     inset 0 1px 0 #ffffff;
   transition:
     background-color 180ms ease,
@@ -280,21 +280,21 @@ a,
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .btn-garnet-pearl:hover {
-    background-color: #ffffff;
+  .btn-bordeaux-pearl:hover {
+    background-color: #fff9fa;
     box-shadow:
-      0 14px 30px -8px rgba(232, 147, 156, 0.42),
+      0 14px 30px -8px rgba(213, 167, 177, 0.42),
       inset 0 1px 0 #ffffff;
   }
 }
 
-.btn-garnet-crimson {
-  background: linear-gradient(180deg, #cf314a 0%, #b8283f 56%, #7a1027 100%);
-  color: #fff8f9;
-  border: 1px solid rgba(251, 230, 232, 0.28);
+.btn-bordeaux-velvet {
+  background: linear-gradient(180deg, #954457 0%, #7e3546 58%, #4f1d29 100%);
+  color: #fff9fa;
+  border: 1px solid rgba(246, 236, 238, 0.28);
   box-shadow:
-    0 10px 26px -8px rgba(184, 40, 63, 0.65),
-    inset 0 1px 0 rgba(251, 230, 232, 0.34);
+    0 10px 26px -8px rgba(126, 53, 70, 0.65),
+    inset 0 1px 0 rgba(246, 236, 238, 0.34);
   transition:
     filter 180ms ease,
     box-shadow 180ms ease,
@@ -302,11 +302,11 @@ a,
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .btn-garnet-crimson:hover {
+  .btn-bordeaux-velvet:hover {
     filter: brightness(1.08);
     box-shadow:
-      0 14px 32px -8px rgba(184, 40, 63, 0.78),
-      inset 0 1px 0 rgba(251, 230, 232, 0.45);
+      0 14px 32px -8px rgba(126, 53, 70, 0.78),
+      inset 0 1px 0 rgba(246, 236, 238, 0.45);
   }
 }
 
@@ -315,24 +315,24 @@ a,
   mask-image: linear-gradient(to bottom, #000 72%, rgba(0, 0, 0, 0.35) 90%, transparent 100%);
 }
 
-/* Garnet Harmony Scrollbar */
+/* Velvet Bordeaux Scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #160208;
+  background: #1b070d;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(232, 147, 156, 0.28);
+  background: rgba(213, 167, 177, 0.32);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(251, 230, 232, 0.45);
+  background: rgba(246, 236, 238, 0.48);
 }
 
 :focus-visible {
-  outline: 2px solid #fbe6e8;
+  outline: 2px solid #f6ecee;
   outline-offset: 2px;
 }
 
@@ -382,25 +382,25 @@ p {
   }
 }
 
-/* Velvet Garnet Layered Depth Shadows */
+/* Velvet Bordeaux Layered Depth Shadows */
 .shadow-beautiful-sm {
   box-shadow:
-    0 4px 12px -2px rgba(14, 1, 5, 0.65),
-    0 1px 0 rgba(251, 230, 232, 0.1) inset;
+    0 4px 12px -2px rgba(18, 4, 8, 0.65),
+    0 1px 0 rgba(246, 236, 238, 0.1) inset;
 }
 
 .shadow-beautiful-md {
   box-shadow:
-    0 18px 40px -14px rgba(14, 1, 5, 0.78),
-    0 4px 12px -2px rgba(14, 1, 5, 0.5),
-    0 1px 0 rgba(251, 230, 232, 0.14) inset;
+    0 18px 40px -14px rgba(18, 4, 8, 0.78),
+    0 4px 12px -2px rgba(18, 4, 8, 0.5),
+    0 1px 0 rgba(246, 236, 238, 0.14) inset;
 }
 
 .shadow-beautiful-lg {
   box-shadow:
-    0 32px 68px -20px rgba(14, 1, 5, 0.88),
-    0 8px 20px -4px rgba(14, 1, 5, 0.6),
-    0 1px 0 rgba(251, 230, 232, 0.18) inset;
+    0 32px 68px -20px rgba(18, 4, 8, 0.88),
+    0 8px 20px -4px rgba(18, 4, 8, 0.6),
+    0 1px 0 rgba(246, 236, 238, 0.18) inset;
 }
 
 /* ── Senter Inspeksi: lapisan sorot yang mengikuti kursor ──────────────── */
