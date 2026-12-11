@@ -386,13 +386,13 @@ export function ProcessTimelineVisuals({
 
               {isEvenVisualLeft ? (
                 <>
-                  <div className="order-2 lg:order-1 lg:pr-14">{renderVisualStudio()}</div>
-                  <div className="order-1 lg:order-2">{textColumn}</div>
+                  <div className="order-2 min-w-0 lg:order-1 lg:pr-14">{renderVisualStudio()}</div>
+                  <div className="order-1 min-w-0 lg:order-2">{textColumn}</div>
                 </>
               ) : (
                 <>
-                  <div>{textColumn}</div>
-                  <div className="lg:pl-14">{renderVisualStudio()}</div>
+                  <div className="min-w-0">{textColumn}</div>
+                  <div className="min-w-0 lg:pl-14">{renderVisualStudio()}</div>
                 </>
               )}
             </div>
