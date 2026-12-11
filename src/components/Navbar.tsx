@@ -105,8 +105,8 @@ export function Navbar({
       <div
         className={`relative mx-auto overflow-hidden rounded-full border transition-all duration-300 ease-out backdrop-blur-2xl ${
           scrolled
-            ? "max-w-[1040px] border-[#E8939C]/25 bg-[#2A040E]/82 px-3 py-1.5 shadow-beautiful-lg sm:px-5"
-            : "max-w-[1140px] border-[#E8939C]/18 bg-[#330511]/68 px-3 py-1.5 shadow-beautiful-md sm:px-5"
+            ? "max-w-[1040px] border-[#D5A7B1]/25 bg-[#240B12]/82 px-3 py-1.5 shadow-beautiful-lg sm:px-5"
+            : "max-w-[1140px] border-[#D5A7B1]/18 bg-[#2A0E16]/68 px-3 py-1.5 shadow-beautiful-md sm:px-5"
         }`}
       >
         <div className="flex items-center justify-between gap-2">
@@ -116,18 +116,18 @@ export function Navbar({
             onClick={() => handleLinkClick("top")}
             className="pressable flex min-h-[40px] shrink-0 items-center gap-2.5 rounded-full pr-1.5 text-left whitespace-nowrap"
           >
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#FBE6E8] to-[#E8939C] font-mono text-xs font-bold text-[#330511] shadow-xs">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#F6ECEE] to-[#D5A7B1] font-mono text-xs font-bold text-[#2A0E16] shadow-xs">
               AR
             </span>
-            <span className="text-sm font-semibold tracking-tight text-[#FFF8F9]">
-              ahmad<span className="font-normal text-[#E8939C]">.hse</span>
+            <span className="text-sm font-semibold tracking-tight text-[#FFF9FA]">
+              ahmad<span className="font-normal text-[#D5A7B1]">.hse</span>
             </span>
             <span
               aria-hidden="true"
               className="relative ml-0.5 hidden h-2 w-2 sm:inline-flex"
             >
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#E8939C] opacity-70" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#FBE6E8]" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#D5A7B1] opacity-70" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#F6ECEE]" />
             </span>
           </button>
 
@@ -142,14 +142,14 @@ export function Navbar({
                   onClick={() => handleLinkClick(item.id)}
                   aria-current={isActive ? "true" : undefined}
                   className={`relative min-h-[36px] rounded-full px-3.5 text-xs font-medium whitespace-nowrap transition-colors ${
-                    isActive ? "text-[#FFF8F9]" : "text-[#D9A3AB] hover:text-[#FBE6E8]"
+                    isActive ? "text-[#FFF9FA]" : "text-[#DEBAC2] hover:text-[#F6ECEE]"
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="navActivePill"
                       transition={{ type: "spring", stiffness: 360, damping: 32 }}
-                      className="absolute inset-0 -z-10 rounded-full border border-[#E8939C]/35 bg-gradient-to-b from-[#B8283F]/50 to-[#7A1027]/55 shadow-inner"
+                      className="absolute inset-0 -z-10 rounded-full border border-[#D5A7B1]/35 bg-gradient-to-b from-[#7E3546]/50 to-[#59202F]/55 shadow-inner"
                     />
                   )}
                   <span className="relative z-10">{item.label[lang]}</span>
@@ -175,13 +175,13 @@ export function Navbar({
               onClick={onOpenResume}
               className="pressable glass-pill-dark inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-xs font-medium whitespace-nowrap"
             >
-              <FileText className="h-3.5 w-3.5 shrink-0 text-[#E8939C]" strokeWidth={1.85} />
+              <FileText className="h-3.5 w-3.5 shrink-0 text-[#D5A7B1]" strokeWidth={1.85} />
               <span className="hidden sm:inline">{lang === "id" ? "Ringkas CV" : "HRD Brief"}</span>
               <span className="sm:hidden">CV</span>
             </button>
 
             <div
-              className="flex shrink-0 items-center rounded-full border border-[#E8939C]/20 bg-[#180309]/70 p-0.5"
+              className="flex shrink-0 items-center rounded-full border border-[#D5A7B1]/20 bg-[#1B070D]/70 p-0.5"
               role="group"
               aria-label="Language switch"
             >
@@ -193,8 +193,8 @@ export function Navbar({
                   aria-pressed={lang === code}
                   className={`pressable min-h-[28px] min-w-[28px] rounded-full px-2 font-mono text-[10px] font-semibold uppercase transition-colors ${
                     lang === code
-                      ? "bg-[#FBE6E8] text-[#330511]"
-                      : "text-[#D9A3AB] hover:text-[#FBE6E8]"
+                      ? "bg-[#F6ECEE] text-[#2A0E16]"
+                      : "text-[#DEBAC2] hover:text-[#F6ECEE]"
                   }`}
                 >
                   {code}
@@ -205,7 +205,7 @@ export function Navbar({
             <button
               type="button"
               onClick={onOpenContact}
-              className="pressable btn-garnet-pearl hidden min-h-[38px] items-center gap-1 rounded-full px-4 text-xs font-semibold whitespace-nowrap sm:inline-flex"
+              className="pressable btn-bordeaux-pearl hidden min-h-[38px] items-center gap-1 rounded-full px-4 text-xs font-semibold whitespace-nowrap sm:inline-flex"
             >
               <span>{lang === "id" ? "Hubungi HSE" : "Contact"}</span>
               <ArrowUpRight className="h-3.5 w-3.5 shrink-0" strokeWidth={2.1} />
@@ -232,7 +232,7 @@ export function Navbar({
         <motion.div
           aria-hidden="true"
           style={{ scaleX }}
-          className="absolute right-5 bottom-0 left-5 h-[1.5px] origin-left rounded-full bg-gradient-to-r from-[#7A1027] via-[#B8283F] to-[#FBE6E8]"
+          className="absolute right-5 bottom-0 left-5 h-[1.5px] origin-left rounded-full bg-gradient-to-r from-[#59202F] via-[#7E3546] to-[#F6ECEE]"
         />
       </div>
 
@@ -247,9 +247,9 @@ export function Navbar({
             id="mobile-nav"
             className="glass-obsidian mx-auto mt-2.5 max-w-[1040px] overflow-hidden rounded-[26px] p-3.5 lg:hidden"
           >
-            <div className="mb-2.5 flex items-center justify-between rounded-2xl border border-[#E8939C]/20 bg-[#1B030A]/75 px-3.5 py-2.5 text-xs text-[#FBE6E8]">
+            <div className="mb-2.5 flex items-center justify-between rounded-2xl border border-[#D5A7B1]/20 bg-[#1B070D]/75 px-3.5 py-2.5 text-xs text-[#F6ECEE]">
               <span className="flex items-center gap-1.5 font-medium">
-                <Award className="h-3.5 w-3.5 text-[#E8939C]" strokeWidth={1.9} />
+                <Award className="h-3.5 w-3.5 text-[#D5A7B1]" strokeWidth={1.9} />
                 AK3U Kemenaker RI · Mutiara Mutu
               </span>
               <button
@@ -258,7 +258,7 @@ export function Navbar({
                   setMobileOpen(false);
                   onOpenCommand();
                 }}
-                className="btn-garnet-pearl flex h-7 items-center gap-1 rounded-full px-2.5 font-mono text-[10px] font-semibold"
+                className="btn-bordeaux-pearl flex h-7 items-center gap-1 rounded-full px-2.5 font-mono text-[10px] font-semibold"
               >
                 <Search className="h-3 w-3" />
                 <span>Cari</span>
@@ -273,16 +273,16 @@ export function Navbar({
                   onClick={() => handleLinkClick(item.id)}
                   className={`pressable flex min-h-[44px] items-center justify-between rounded-xl px-3.5 text-left text-sm font-medium ${
                     activeId === item.id
-                      ? "border border-[#E8939C]/35 bg-gradient-to-r from-[#B8283F]/45 to-[#7A1027]/45 text-[#FFF8F9]"
-                      : "text-[#F3D5D9] active:bg-[#7A1027]/35"
+                      ? "border border-[#D5A7B1]/35 bg-gradient-to-r from-[#7E3546]/45 to-[#59202F]/45 text-[#FFF9FA]"
+                      : "text-[#EAD7DC] active:bg-[#59202F]/35"
                   }`}
                 >
                   <span>{item.label[lang]}</span>
-                  <ArrowUpRight className="h-4 w-4 text-[#E8939C]" strokeWidth={1.75} />
+                  <ArrowUpRight className="h-4 w-4 text-[#D5A7B1]" strokeWidth={1.75} />
                 </button>
               ))}
 
-              <div className="mt-2 grid grid-cols-2 gap-2 border-t border-[#E8939C]/15 pt-3">
+              <div className="mt-2 grid grid-cols-2 gap-2 border-t border-[#D5A7B1]/15 pt-3">
                 <button
                   type="button"
                   onClick={() => {
@@ -291,7 +291,7 @@ export function Navbar({
                   }}
                   className="pressable glass-pill-dark flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl px-3 text-xs font-medium"
                 >
-                  <FileText className="h-3.5 w-3.5 text-[#E8939C]" strokeWidth={1.85} />
+                  <FileText className="h-3.5 w-3.5 text-[#D5A7B1]" strokeWidth={1.85} />
                   <span>{lang === "id" ? "Ringkas CV" : "HRD Brief"}</span>
                 </button>
                 <button
@@ -300,7 +300,7 @@ export function Navbar({
                     setMobileOpen(false);
                     onOpenContact();
                   }}
-                  className="pressable btn-garnet-pearl flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl px-3 text-xs font-semibold"
+                  className="pressable btn-bordeaux-pearl flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl px-3 text-xs font-semibold"
                 >
                   <span>{lang === "id" ? "Hubungi HSE" : "Contact HSE"}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
