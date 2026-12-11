@@ -42,22 +42,22 @@ export function EndorsementCarousel({ lang, wibTime }: Props) {
         <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-10">
           {/* Left Editorial Portrait Stage (Photo 2 Smooth Garnet Studio) */}
           <div className="lg:col-span-4">
-            <div className="glass-inner relative mx-auto flex h-[310px] max-w-[300px] flex-col justify-end overflow-hidden rounded-[24px] bg-[#260C14] sm:h-[330px] lg:max-w-none">
+            <div className="glass-inner relative mx-auto flex h-[310px] max-w-[300px] flex-col justify-end overflow-hidden rounded-[24px] bg-[#2B040E] sm:h-[330px] lg:max-w-none">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0"
                 style={{
                   background:
-                    "radial-gradient(ellipse 78% 70% at 50% 40%, rgba(126, 53, 70, 0.24) 0%, rgba(42, 14, 22, 0.72) 64%, #1B070D 100%)",
+                    "radial-gradient(ellipse 78% 70% at 50% 40%, rgba(184, 40, 63, 0.24) 0%, rgba(51, 5, 17, 0.72) 64%, #160208 100%)",
                 }}
               />
               <div
                 className="pointer-events-none absolute inset-0 z-10 overflow-hidden"
                 style={{
                   WebkitMaskImage:
-                    "radial-gradient(ellipse 88% 86% at 50% 42%, #000 50%, rgba(0, 0, 0, 0.5) 78%, transparent 100%)",
+                    "radial-gradient(ellipse 92% 90% at 50% 42%, #000 58%, rgba(0, 0, 0, 0.6) 84%, transparent 100%)",
                   maskImage:
-                    "radial-gradient(ellipse 88% 86% at 50% 42%, #000 50%, rgba(0, 0, 0, 0.5) 78%, transparent 100%)",
+                    "radial-gradient(ellipse 92% 90% at 50% 42%, #000 58%, rgba(0, 0, 0, 0.6) 84%, transparent 100%)",
                 }}
               >
                 <img
@@ -70,21 +70,13 @@ export function EndorsementCarousel({ lang, wibTime }: Props) {
               </div>
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 z-15"
-                style={{
-                  background:
-                    "radial-gradient(ellipse 76% 74% at 50% 42%, transparent 48%, rgba(42, 14, 22, 0.52) 82%, rgba(27, 7, 13, 0.92) 100%)",
-                }}
+                className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-24 bg-gradient-to-t from-[#160208] via-[#160208]/75 to-transparent"
               />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-24 bg-gradient-to-t from-[#1B070D] via-[#1B070D]/75 to-transparent"
-              />
-              <div className="relative z-30 m-2.5 mt-auto flex items-center justify-between rounded-xl border border-[#D5A7B1]/25 bg-[#240B12]/85 px-3 py-1.5 backdrop-blur-md">
-                <span className="font-mono text-[10px] font-medium text-[#F6ECEE]">
+              <div className="relative z-30 m-2.5 mt-auto flex items-center justify-between rounded-xl border border-[#E8939C]/25 bg-[#22040C]/85 px-3 py-1.5 backdrop-blur-md">
+                <span className="font-mono text-[10px] font-medium text-[#FBE6E8]">
                   Tuban &amp; Surabaya
                 </span>
-                <span className="font-mono text-[10px] font-semibold tabular-nums text-[#D5A7B1]">
+                <span className="font-mono text-[10px] font-semibold tabular-nums text-[#E8939C]">
                   {wibTime || "08:00"} WIB
                 </span>
               </div>
@@ -93,28 +85,28 @@ export function EndorsementCarousel({ lang, wibTime }: Props) {
 
           {/* Right Editorial Verification Intro */}
           <div className="text-center lg:col-span-8 lg:text-left">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#D5A7B1]/25 bg-[#1B070D]/75 px-3.5 py-1.5 backdrop-blur-md">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#D5A7B1]" strokeWidth={2} />
-              <span className="text-xs font-semibold text-[#FFF9FA]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#E8939C]/25 bg-[#1B030A]/75 px-3.5 py-1.5 backdrop-blur-md">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#E8939C]" strokeWidth={2} />
+              <span className="text-xs font-semibold text-[#FFF8F9]">
                 Ahmad Rizki Syah Putra, S.T. · HSE &amp; Safety Engineering
               </span>
             </div>
 
             <h2
               id="verification-heading"
-              className="mt-4 text-2xl font-normal tracking-[-0.03em] text-[#E2C2CA] sm:text-3xl lg:text-4xl"
+              className="mt-4 text-2xl font-normal tracking-[-0.03em] text-[#E6B8BF] sm:text-3xl lg:text-4xl"
             >
               {lang === "id" ? (
                 <>
-                  Rekam <strong className="font-semibold text-[#FFF9FA]">Verifikasi &amp; Standar</strong> Kerja Lapangan
+                  Rekam <strong className="font-semibold text-[#FFF8F9]">Verifikasi &amp; Standar</strong> Kerja Lapangan
                 </>
               ) : (
                 <>
-                  Verified <strong className="font-semibold text-[#FFF9FA]">Track Record &amp; HSE</strong> Principles
+                  Verified <strong className="font-semibold text-[#FFF8F9]">Track Record &amp; HSE</strong> Principles
                 </>
               )}
             </h2>
-            <p className="mx-auto mt-2.5 max-w-xl text-sm leading-relaxed text-[#DEBAC2] lg:mx-0 sm:text-base">
+            <p className="mx-auto mt-2.5 max-w-xl text-sm leading-relaxed text-[#D9A3AB] lg:mx-0 sm:text-base">
               {lang === "id"
                 ? "Ringkasan kualifikasi AK3U Kemenaker RI, pengawasan K3 berisiko tinggi, pengembangan Tools K3 (18 modul), serta otomatisasi Python/AI."
                 : "Accredited AK3U Kemenaker RI standards, high-risk field supervision, 18-module Tools K3 engineering, and AI/Python safety automation."}
@@ -130,10 +122,10 @@ export function EndorsementCarousel({ lang, wibTime }: Props) {
                   key={stat.val}
                   className="glass-inner rounded-2xl px-3 py-2.5 text-center lg:text-left"
                 >
-                  <div className="font-mono text-sm font-bold text-[#F6ECEE] sm:text-base">
+                  <div className="font-mono text-sm font-bold text-[#FBE6E8] sm:text-base">
                     {stat.val}
                   </div>
-                  <div className="mt-0.5 text-[10px] text-[#DEBAC2] sm:text-[11px]">
+                  <div className="mt-0.5 text-[10px] text-[#D9A3AB] sm:text-[11px]">
                     {stat.lbl}
                   </div>
                 </div>
@@ -153,25 +145,25 @@ export function EndorsementCarousel({ lang, wibTime }: Props) {
                   <article className="glass-inner relative flex h-full flex-col justify-between overflow-hidden rounded-[22px] p-6">
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute top-3 right-4 select-none font-sans text-8xl font-extrabold leading-none text-[#D5A7B1]/[0.07]"
+                      className="pointer-events-none absolute top-3 right-4 select-none font-sans text-8xl font-extrabold leading-none text-[#E8939C]/[0.07]"
                     >
                       ”
                     </span>
 
                     <div className="relative z-10">
-                      <div className="inline-flex items-center gap-1.5 rounded-full border border-[#D5A7B1]/25 bg-[#59202F]/40 px-3 py-1 font-mono text-[10px] font-medium text-[#F6ECEE]">
-                        <ShieldCheck className="h-3.5 w-3.5 text-[#D5A7B1]" strokeWidth={1.8} />
+                      <div className="inline-flex items-center gap-1.5 rounded-full border border-[#E8939C]/25 bg-[#7A1027]/40 px-3 py-1 font-mono text-[10px] font-medium text-[#FBE6E8]">
+                        <ShieldCheck className="h-3.5 w-3.5 text-[#E8939C]" strokeWidth={1.8} />
                         <span>{item.scope[lang]}</span>
                       </div>
 
-                      <p className="mt-4 text-sm leading-relaxed text-[#EAD7DC]">
+                      <p className="mt-4 text-sm leading-relaxed text-[#F3D5D9]">
                         “{item.statement[lang]}”
                       </p>
                     </div>
 
-                    <div className="relative z-10 mt-6 border-t border-[#D5A7B1]/16 pt-3.5">
-                      <div className="text-xs font-semibold text-[#FFF9FA]">{item.source}</div>
-                      <div className="mt-0.5 text-[11px] font-medium text-[#D5A7B1]">
+                    <div className="relative z-10 mt-6 border-t border-[#E8939C]/16 pt-3.5">
+                      <div className="text-xs font-semibold text-[#FFF8F9]">{item.source}</div>
+                      <div className="mt-0.5 text-[11px] font-medium text-[#E8939C]">
                         {item.role[lang]}
                       </div>
                     </div>
@@ -186,7 +178,7 @@ export function EndorsementCarousel({ lang, wibTime }: Props) {
               type="button"
               onClick={() => emblaApi?.scrollPrev()}
               aria-label={lang === "id" ? "Kartu sebelumnya" : "Previous card"}
-              className="pressable btn-bordeaux-pearl flex h-11 w-11 items-center justify-center rounded-full"
+              className="pressable btn-garnet-pearl flex h-11 w-11 items-center justify-center rounded-full"
             >
               <ChevronLeft className="h-4 w-4" strokeWidth={2} />
             </button>
@@ -196,7 +188,7 @@ export function EndorsementCarousel({ lang, wibTime }: Props) {
                 <span
                   key={item.id}
                   className={`h-1.5 rounded-full transition-all duration-200 ${
-                    selectedIndex === idx ? "w-6 bg-[#D5A7B1]" : "w-1.5 bg-[#D5A7B1]/30"
+                    selectedIndex === idx ? "w-6 bg-[#E8939C]" : "w-1.5 bg-[#E8939C]/30"
                   }`}
                 />
               ))}
@@ -206,7 +198,7 @@ export function EndorsementCarousel({ lang, wibTime }: Props) {
               type="button"
               onClick={() => emblaApi?.scrollNext()}
               aria-label={lang === "id" ? "Kartu berikutnya" : "Next card"}
-              className="pressable btn-bordeaux-pearl flex h-11 w-11 items-center justify-center rounded-full"
+              className="pressable btn-garnet-pearl flex h-11 w-11 items-center justify-center rounded-full"
             >
               <ChevronRight className="h-4 w-4" strokeWidth={2} />
             </button>
