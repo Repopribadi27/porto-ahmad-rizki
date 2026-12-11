@@ -802,19 +802,21 @@ aria-label={lang === "id" ? "Tutup pratinjau 4K" : "Close 4K viewer"}
             </div>
           </div>
 
-          <div className="relative mx-auto flex min-h-0 w-full max-w-[1380px] flex-1 items-center justify-center overflow-auto overscroll-contain rounded-[24px] border border-[#D5A7B1]/22 bg-[#1B070D] p-2 shadow-2xl sm:p-4">
-            <img
-              src={imgSrc}
-              alt={current.title}
-              onClick={() => setZoomScale((z) => (z === 1 ? 1.5 : 1))}
-              style={{
-                width: zoomScale === 1 ? "100%" : `${zoomScale * 100}%`,
-                maxWidth: zoomScale === 1 && device === "desktop" ? "100%" : device === "mobile" && zoomScale === 1 ? "390px" : "none",
-              }}
-              className={`h-auto cursor-zoom-in rounded-xl object-contain transition-[width] duration-200 ${
-                device === "mobile" ? "mx-auto shadow-beautiful-lg" : ""
-              }`}
-            />
+          <div className="flex min-h-0 w-full flex-1 items-center justify-center">
+            <div className="relative mx-auto max-h-full w-full max-w-[1380px] overflow-auto overscroll-contain rounded-[24px] border border-[#D5A7B1]/22 bg-[#1B070D] p-2 shadow-2xl sm:p-4">
+              <img
+                src={imgSrc}
+                alt={current.title}
+                onClick={() => setZoomScale((z) => (z === 1 ? 1.5 : 1))}
+                style={{
+                  width: zoomScale === 1 ? "100%" : `${zoomScale * 100}%`,
+                  maxWidth: zoomScale === 1 && device === "desktop" ? "100%" : device === "mobile" && zoomScale === 1 ? "390px" : "none",
+                }}
+                className={`mx-auto block h-auto cursor-zoom-in rounded-xl object-contain transition-[width] duration-200 ${
+                  device === "mobile" ? "shadow-beautiful-lg" : ""
+                }`}
+              />
+            </div>
           </div>
 
           <div className="mx-auto mt-3 flex w-full max-w-[1380px] items-center justify-between gap-2 pb-[env(safe-area-inset-bottom,0px)]">
