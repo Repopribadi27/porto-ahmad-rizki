@@ -314,7 +314,7 @@ export function CapabilitiesBentoGrid({ lang, onContact, onInspectCases }: Props
             <div className="bg-silk-sheen-panel relative flex h-48 items-center justify-center overflow-hidden rounded-[20px] border border-[#D5A7B1]/18 p-2.5">
               <div className="relative h-full w-full overflow-hidden rounded-[14px] border border-[#D5A7B1]/25 bg-[#1B070D] shadow-beautiful-lg">
                 <img
-                  src="/images/tools-k3/02-ibpr-dark-4k.webp"
+                  src="/images/tools-k3/02-ibpr-dark-4k.webp?v=bx2"
                   alt="Matriks IBPR 5x5 — Tools K3 Dark 4K"
                   width={3840}
                   height={2400}

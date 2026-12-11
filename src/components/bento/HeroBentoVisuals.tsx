@@ -150,7 +150,7 @@ export function HeroBentoVisuals({ lang, onSelectScenario }: Props) {
         <div className="bg-silk-sheen-panel relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-[20px] border border-[#D5A7B1]/18 p-2.5">
           <div className="relative h-full w-full overflow-hidden rounded-[14px] border border-[#D5A7B1]/25 bg-[#1B070D] shadow-beautiful-md">
             <img
-              src="/images/tools-k3/01-dashboard-dark-4k.webp"
+              src="/images/tools-k3/01-dashboard-dark-4k.webp?v=bx2"
               alt="Tools K3 — Platform 18 Modul HSE"
               width={3840}
               height={2400}
