@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
 import Lenis from "lenis";
-import { AnimatePresence, MotionConfig, motion } from "motion/react";
+import { AnimatePresence, MotionConfig, motion, useScroll, useTransform } from "motion/react";
 import {
   ArrowUp,
   ArrowUpRight,
@@ -16,26 +16,55 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
-import { Lens } from "@/components/ui/lens";
 import { Marquee } from "@/components/ui/marquee";
+import { BlurFade } from "@/components/ui/blur-fade";
+import { NumberTicker } from "@/components/ui/number-ticker";
+import { BorderBeam } from "@/components/ui/border-beam";
 import { GlassSurface } from "@/components/ui/GlassSurface";
-import SpotlightCard from "@/components/reactbits/SpotlightCard/SpotlightCard";
 import Magnet from "@/components/reactbits/Magnet/Magnet";
 import { Navbar, type NavItem } from "@/components/Navbar";
+import { IntroSplash } from "@/components/IntroSplash";
 import { HeroBentoVisuals } from "@/components/bento/HeroBentoVisuals";
 import { CredentialsSection } from "@/components/bento/CredentialsSection";
 import { CapabilitiesBentoGrid } from "@/components/bento/CapabilitiesBentoGrid";
-import { ToolsK3Showcase } from "@/components/bento/ToolsK3Showcase";
+const ToolsK3Showcase = lazy(() =>
+  import("@/components/bento/ToolsK3Showcase").then((m) => ({ default: m.ToolsK3Showcase }))
+);
 import { EndorsementCarousel } from "@/components/bento/EndorsementCarousel";
+import { CaseStudiesSection } from "@/components/bento/CaseStudiesSection";
+import { MetricsBand } from "@/components/bento/MetricsBand";
+import { SectionRail, type RailSection } from "@/components/SectionRail";
+
+const QueryConsole = lazy(() =>
+  import("@/components/bento/QueryConsole").then((m) => ({ default: m.QueryConsole }))
+);
+const SpotlightInspection = lazy(() =>
+  import("@/components/bento/SpotlightInspection").then((m) => ({ default: m.SpotlightInspection }))
+);
+const ControlStack = lazy(() =>
+  import("@/components/bento/ControlStack").then((m) => ({ default: m.ControlStack }))
+);
+const TechSheet = lazy(() =>
+  import("@/components/bento/TechSheet").then((m) => ({ default: m.TechSheet }))
+);
+
+const FieldGallery = lazy(() =>
+  import("@/components/bento/FieldGallery").then((m) => ({ default: m.FieldGallery }))
+);
 import { ProcessTimelineVisuals } from "@/components/bento/ProcessTimelineVisuals";
+const CaseStudyModal = lazy(() =>
+  import("@/components/Modals").then((m) => ({ default: m.CaseStudyModal }))
+);
+const ContactModal = lazy(() =>
+  import("@/components/Modals").then((m) => ({ default: m.ContactModal }))
+);
+const ResumeBriefModal = lazy(() =>
+  import("@/components/Modals").then((m) => ({ default: m.ResumeBriefModal }))
+);
+const CommandPaletteModal = lazy(() =>
+  import("@/components/Modals").then((m) => ({ default: m.CommandPaletteModal }))
+);
 import {
-  CaseStudyModal,
-  CommandPaletteModal,
-  ContactModal,
-  ResumeBriefModal,
-} from "@/components/Modals";
-import {
-  CASE_STUDIES,
   FAQ_ITEMS,
   MARQUEE_SAFETY_STANDARDS,
   SHOWCASE_SCENARIOS,
@@ -52,7 +81,6 @@ export default function App() {
   const [lang, setLang] = useState<Lang>("id");
   const [heroFilter, setHeroFilter] = useState("");
   const [heroMode, setHeroMode] = useState<"hse" | "tools">("hse");
-  const [filterCat, setFilterCat] = useState<"all" | "field" | "tech">("all");
   const [scenarioIdx, setScenarioIdx] = useState(0);
   const [checkedGates, setCheckedGates] = useState<Record<string, boolean>>({});
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -66,6 +94,50 @@ export default function App() {
   const [finePointer, setFinePointer] = useState(true);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const heroGlowRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll();
+  const watermarkX = useTransform(scrollYProgress, [0.82, 1], [36, -36]);
+  const heroRef = useRef<HTMLElement | null>(null);
+  const { scrollYProgress: heroProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const blobY1 = useTransform(heroProgress, [0, 1], [0, 64]);
+  const blobY2 = useTransform(heroProgress, [0, 1], [0, -48]);
+  const [showIntro, setShowIntro] = useState(
+    () =>
+      !(
+        typeof window !== "undefined" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ),
+  );
+
+  useEffect(() => {
+    if (!showIntro) return;
+    const t = window.setTimeout(() => setShowIntro(false), 1250);
+    return () => window.clearTimeout(t);
+  }, [showIntro]);
+
+  useEffect(() => {
+    if (!finePointer) return;
+    const onMove = (e: PointerEvent) => {
+      const el = (e.target as HTMLElement | null)?.closest?.(
+        ".spot-glow",
+      ) as HTMLElement | null;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      el.style.setProperty("--my", `${e.clientY - r.top}px`);
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onMove);
+  }, [finePointer]);
+
+  const handleHeroPointer = (e: React.PointerEvent<HTMLElement>) => {
+    if (!finePointer || !heroGlowRef.current) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    heroGlowRef.current.style.background = `radial-gradient(560px circle at ${e.clientX - r.left}px ${e.clientY - r.top}px, rgba(255,255,255,0.075), transparent 65%)`;
+  };
 
   useEffect(() => {
     const hoverQuery = window.matchMedia("(hover: none), (pointer: coarse)");
@@ -206,18 +278,32 @@ export default function App() {
     }
   };
 
-  const filteredStudies = useMemo(() => {
-    if (filterCat === "all") return CASE_STUDIES;
-    return CASE_STUDIES.filter((s) => s.category === filterCat);
-  }, [filterCat]);
-
   const navLinks: NavItem[] = [
     { id: "kredensial", label: { id: "Kredensial", en: "Credentials" } },
+    { id: "lapangan", label: { id: "Lapangan", en: "Field" } },
     { id: "tools-k3", label: { id: "Tools K3", en: "Tools K3" } },
     { id: "karya", label: { id: "Studi Kasus", en: "Case Studies" } },
     { id: "profil", label: { id: "Rekam K3", en: "Track Record" } },
     { id: "sistem", label: { id: "Alur K3", en: "Process" } },
   ];
+
+  const railSections: RailSection[] = useMemo(
+    () => [
+      { id: "kredensial", label: lang === "id" ? "Kredensial" : "Credentials" },
+      { id: "angka", label: lang === "id" ? "Rekam Angka" : "Numbers" },
+      { id: "lapangan", label: lang === "id" ? "Lapangan" : "Field" },
+      { id: "senter", label: lang === "id" ? "Senter Inspeksi" : "Inspection Torch" },
+      { id: "lapis", label: lang === "id" ? "Lapis Kendali" : "Control Layers" },
+      { id: "tools-k3", label: "Tools K3" },
+      { id: "karya", label: lang === "id" ? "Studi Kasus" : "Case Studies" },
+      { id: "profil", label: lang === "id" ? "Rekam K3" : "Track Record" },
+      { id: "sistem", label: lang === "id" ? "Alur K3" : "Process" },
+      { id: "lembar", label: lang === "id" ? "Lembar Teknis" : "Tech Sheet" },
+      { id: "tanya", label: lang === "id" ? "Tanya-Jawab" : "Q&A" },
+      { id: "faq", label: "FAQ" },
+    ],
+    [lang],
+  );
 
   const handleSelectHeroScenario = (idx: number) => {
     setScenarioIdx(idx);
@@ -242,7 +328,12 @@ export default function App() {
       { id: "h4", label: lang === "id" ? "Matriks Risiko IBPR / HIRADC 5×5" : "5×5 IBPR / HIRADC Risk Matrix", target: "tools-k3" },
       { id: "h5", label: lang === "id" ? "Kalkulator Statistik PER.03/MEN/1998" : "PER.03/MEN/1998 FR/SR Engine", target: "tools-k3" },
       { id: "h6", label: lang === "id" ? "Inspeksi Shift 17 Titik & P2H Alat" : "17-Pt Daily Patrol & P2H Fleet", target: "sistem" },
-      { id: "h7", label: lang === "id" ? "Ringkas CV 1 Halaman Siap Cetak" : "Printable 1-Page HRD Brief", action: () => setResumeOpen(true) },
+      { id: "h7", label: lang === "id" ? "Senter Inspeksi Bahaya" : "Hazard Inspection Torch", target: "senter" },
+      { id: "h8", label: lang === "id" ? "Hirarki Lapis Kendali Risiko" : "Risk Control Hierarchy Stack", target: "lapis" },
+      { id: "h9", label: lang === "id" ? "Lembar Teknis K3 Monokrom" : "Monochrome K3 Technical Sheet", target: "lembar" },
+      { id: "h10", label: lang === "id" ? "Ringkas CV 1 Halaman Siap Cetak" : "Printable 1-Page HRD Brief", action: () => setResumeOpen(true) },
+      { id: "h8", label: lang === "id" ? "Rekam Jejak Angka K3" : "Track Record in Numbers", target: "angka" },
+      { id: "h9", label: lang === "id" ? "Tanya-Jawab Rekruter & K3" : "Recruiter & K3 Q&A", target: "tanya" },
     ];
     const toolsList = [
       { id: "t1", label: lang === "id" ? "Galeri Asli 4K (Dark & Light Mode)" : "Authentic 4K Gallery (Dark & Light)", target: "tools-k3" },
@@ -262,8 +353,10 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <div
         id="top"
-        className="bg-obsidian-silk relative min-h-screen text-[#FFF9FA] selection:bg-[#7E3546]/45 selection:text-[#F6ECEE]"
+        className="bg-obsidian-silk relative min-h-screen text-[#FFF8F9] selection:bg-[#B8283F]/45 selection:text-[#FBE6E8]"
       >
+        <AnimatePresence>{showIntro && <IntroSplash />}</AnimatePresence>
+
         {/* Keyboard-only shortcut past the floating navbar */}
         <a href="#main" className="skip-link">
           {lang === "id" ? "Lewati ke konten utama" : "Skip to main content"}
@@ -283,67 +376,93 @@ export default function App() {
           onOpenCommand={() => setCommandOpen(true)}
         />
 
+        <a
+          href="#main"
+          className="pressable sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:inline-flex focus:min-h-[40px] focus:items-center focus:rounded-full focus:bg-white focus:px-4 focus:text-sm focus:font-semibold focus:text-[#09090B]"
+        >
+          {lang === "id" ? "Lewati ke konten utama" : "Skip to main content"}
+        </a>
+
+        <SectionRail
+          sections={railSections}
+          ariaLabel={lang === "id" ? "Navigasi bagian halaman" : "Page section navigation"}
+        />
+
         <main
           id="main"
           tabIndex={-1}
           className="relative z-10 mx-auto w-full max-w-[1160px] overflow-x-clip px-4 pt-4 focus:outline-none sm:px-6 sm:pt-8 lg:px-8 lg:pt-12"
         >
           {/* SECTION 1: EDITORIAL HERO + SIGNATURE GARNET LIQUID GLASS WIDGET */}
-          <section aria-labelledby="hero-heading">
-            <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-12">
+          <section ref={heroRef} aria-labelledby="hero-heading" className="relative" onPointerMove={handleHeroPointer}>
+            <motion.div aria-hidden="true" style={{ y: blobY1 }} className="pointer-events-none absolute top-[-90px] left-[-120px] h-[340px] w-[340px]">
+              <div className="aurora-blob inset-0 h-full w-full bg-white/[0.055]" />
+            </motion.div>
+            <motion.div aria-hidden="true" style={{ y: blobY2 }} className="pointer-events-none absolute top-[150px] right-[-110px] h-[300px] w-[300px]">
+              <div className="aurora-blob inset-0 h-full w-full bg-white/[0.04]" style={{ animationDelay: "-6s" }} />
+            </motion.div>
+            <div ref={heroGlowRef} aria-hidden="true" className="pointer-events-none absolute inset-0 z-0" />
+            <div className="relative z-10 grid items-center gap-6 lg:grid-cols-12 lg:gap-12">
               {/* Left Editorial Copy (7 Cols) */}
               <div className="min-w-0 lg:col-span-7">
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#D5A7B1]/28 bg-[#59202F]/40 px-3 py-1 text-[11px] font-medium text-[#F6ECEE] backdrop-blur-md sm:px-3.5 sm:py-1.5 sm:text-xs">
-                  <Award className="h-3.5 w-3.5 shrink-0 text-[#D5A7B1]" strokeWidth={2} />
+                <BlurFade delay={0.05} offset={10}>
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#E8939C]/28 bg-[#7A1027]/40 px-3 py-1 text-[11px] font-medium text-[#FBE6E8] backdrop-blur-md sm:px-3.5 sm:py-1.5 sm:text-xs">
+                  <Award className="h-3.5 w-3.5 shrink-0 text-[#E8939C]" strokeWidth={2} />
                   <span>
                     {lang === "id"
                       ? "Ahli K3 Umum (AK3U) Kemenaker RI · Mutiara Mutu Sertifikasi"
                       : "AK3U Kemenaker RI Certified · Mutiara Mutu Sertifikasi"}
                   </span>
                 </div>
+                </BlurFade>
 
+                <BlurFade delay={0.13} offset={12}>
                 <h1
                   id="hero-heading"
-                  className="mt-4 text-[1.95rem] font-normal leading-[1.1] tracking-[-0.035em] text-[#E2C2CA] [text-wrap:balance] sm:mt-5 sm:text-5xl lg:text-[3.4rem]"
+                  className="mt-4 text-[1.95rem] font-normal leading-[1.1] tracking-[-0.035em] text-[#E6B8BF] [text-wrap:balance] sm:mt-5 sm:text-5xl lg:text-[3.4rem]"
                 >
                   {lang === "id" ? (
                     <>
-                      <strong className="font-bold text-[#FFF9FA]">Keselamatan Kerja</strong> Terukur.{" "}
+                      <strong className="font-bold text-[#FFF8F9]">Keselamatan Kerja</strong> Terukur.{" "}
                       <span
                         aria-hidden="true"
-                        className="mx-1 inline-flex h-9 w-9 -translate-y-0.5 -rotate-3 items-center justify-center rounded-xl border border-[#FFF9FA]/45 bg-[#F6ECEE] text-[#7E3546] shadow-beautiful-md align-middle sm:h-11 sm:w-11 sm:-translate-y-1 sm:rounded-2xl"
+                        className="mx-1 inline-flex h-9 w-9 -translate-y-0.5 -rotate-3 items-center justify-center rounded-xl border border-[#FFF8F9]/45 bg-[#FBE6E8] text-[#B8283F] shadow-beautiful-md align-middle sm:h-11 sm:w-11 sm:-translate-y-1 sm:rounded-2xl"
                       >
                         <ShieldCheck className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={2.2} />
                       </span>{" "}
-                      Standar <strong className="font-bold text-[#FFF9FA]">HSE Universal</strong>
+                      Standar <strong className="font-bold text-[#FFF8F9]">HSE Universal</strong>
                     </>
                   ) : (
                     <>
-                      <strong className="font-bold text-[#FFF9FA]">Measurable</strong> Workplace Safety.{" "}
+                      <strong className="font-bold text-[#FFF8F9]">Measurable</strong> Workplace Safety.{" "}
                       <span
                         aria-hidden="true"
-                        className="mx-1 inline-flex h-9 w-9 -translate-y-0.5 -rotate-3 items-center justify-center rounded-xl border border-[#FFF9FA]/45 bg-[#F6ECEE] text-[#7E3546] shadow-beautiful-md align-middle sm:h-11 sm:w-11 sm:-translate-y-1 sm:rounded-2xl"
+                        className="mx-1 inline-flex h-9 w-9 -translate-y-0.5 -rotate-3 items-center justify-center rounded-xl border border-[#FFF8F9]/45 bg-[#FBE6E8] text-[#B8283F] shadow-beautiful-md align-middle sm:h-11 sm:w-11 sm:-translate-y-1 sm:rounded-2xl"
                       >
                         <ShieldCheck className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={2.2} />
                       </span>{" "}
-                      Higher <strong className="font-bold text-[#FFF9FA]">HSE Standards</strong>
+                      Higher <strong className="font-bold text-[#FFF8F9]">HSE Standards</strong>
                     </>
                   )}
                 </h1>
+                </BlurFade>
 
-                <p className="mt-3 max-w-[56ch] text-sm leading-relaxed text-[#E2C2CA] [text-wrap:pretty] sm:mt-4 sm:text-base">
+                <BlurFade delay={0.21} offset={10}>
+                <p className="mt-3 max-w-[56ch] text-sm leading-relaxed text-[#E6C2C7] [text-wrap:pretty] sm:mt-4 sm:text-base">
                   {lang === "id"
                     ? "Ahmad Rizki Syah Putra, S.T. — Ahli K3 Umum Kemenaker RI & S1 Teknik Sipil dengan kompetensi pengendalian risiko IBPR/HIRADC, Izin Kerja (PTW), audit SMK3 PP 50/2012, serta pencipta platform Tools K3 (18 modul) untuk kebutuhan operasional HSE modern lintas industri."
                     : "Ahmad Rizki Syah Putra, B.Eng. — Accredited AK3U Kemenaker RI OHS Specialist uniting HIRADC risk engineering, High-Risk PTW governance, SMK3 PP 50/2012 audits, and the self-built 18-module Tools K3 web platform."}
                 </p>
+                </BlurFade>
 
+                <BlurFade delay={0.29} offset={10}>
                 {/* High-Contrast Garnet Pearl CTA Row — Full thumb comfort on mobile */}
                 <div className="mt-5 flex flex-col gap-2.5 sm:mt-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
                   <Magnet magnetStrength={0.14} maxOffset={5} disabled={isTouchOrReduced}>
                     <button
                       type="button"
                       onClick={() => setContactOpen(true)}
-                      className="pressable btn-bordeaux-pearl inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold sm:w-auto"
+                      className="pressable btn-garnet-pearl inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold sm:w-auto"
                     >
                       <span>{lang === "id" ? "Jadwalkan Wawancara" : "Schedule Interview"}</span>
                       <ArrowUpRight className="h-4 w-4" strokeWidth={2.1} />
@@ -351,57 +470,65 @@ export default function App() {
                   </Magnet>
 
                   <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center sm:gap-3">
-                    <button
-                      type="button"
-                      onClick={() => scrollToSection("tools-k3")}
-                      className="pressable glass-pill-dark inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full px-3 text-xs font-medium sm:min-h-[46px] sm:px-5 sm:text-sm"
+                    <a
+                      href="#tools-k3"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        scrollToSection("tools-k3");
+                      }}
+                      className="pressable glass-pill-dark btn-shine inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full px-3 text-xs font-medium sm:min-h-[46px] sm:px-5 sm:text-sm"
                     >
-                      <Layers className="h-4 w-4 shrink-0 text-[#D5A7B1]" strokeWidth={1.85} />
+                      <Layers className="h-4 w-4 shrink-0 text-[#E8939C]" strokeWidth={1.85} />
                       <span className="truncate">{lang === "id" ? "Galeri 4K" : "4K Screens"}</span>
-                    </button>
+                    </a>
 
                     <button
                       type="button"
                       onClick={() => setResumeOpen(true)}
-                      className="pressable glass-pill-dark inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full px-3 text-xs font-medium sm:min-h-[46px] sm:px-5 sm:text-sm"
+                      className="pressable glass-pill-dark btn-shine inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full px-3 text-xs font-medium sm:min-h-[46px] sm:px-5 sm:text-sm"
                     >
-                      <FileText className="h-4 w-4 shrink-0 text-[#D5A7B1]" strokeWidth={1.85} />
+                      <FileText className="h-4 w-4 shrink-0 text-[#E8939C]" strokeWidth={1.85} />
                       <span className="truncate">{lang === "id" ? "Ringkas CV" : "HRD Brief"}</span>
                     </button>
                   </div>
                 </div>
 
+                </BlurFade>
+
+                <BlurFade delay={0.37} offset={10} inView>
                 {/* Hairline Divided Credential Strip */}
-                <div className="mt-6 grid grid-cols-3 divide-x divide-[#D5A7B1]/20 border-t border-[#D5A7B1]/20 pt-4 sm:mt-8 sm:pt-5">
+                <div className="mt-6 grid grid-cols-3 divide-x divide-[#E8939C]/20 border-t border-[#E8939C]/20 pt-4 sm:mt-8 sm:pt-5">
                   <div className="pr-3">
-                    <div className="font-mono text-lg font-bold tabular-nums text-[#F6ECEE] sm:text-xl">
-                      18 Modul
+                    <div className="font-mono text-lg font-bold tabular-nums text-[#FBE6E8] sm:text-xl">
+                      <NumberTicker value={18} /> Modul
                     </div>
-                    <div className="mt-0.5 text-[11px] text-[#DEBAC2]">
+                    <div className="mt-0.5 text-[11px] text-[#D9A3AB]">
                       {lang === "id" ? "Sistem Tools K3" : "Tools K3 Suite"}
                     </div>
                   </div>
                   <div className="px-3">
-                    <div className="font-mono text-lg font-bold tabular-nums text-[#F6ECEE] sm:text-xl">
-                      27 Hukum
+                    <div className="font-mono text-lg font-bold tabular-nums text-[#FBE6E8] sm:text-xl">
+                      <NumberTicker value={27} /> Hukum
                     </div>
-                    <div className="mt-0.5 text-[11px] text-[#DEBAC2]">
+                    <div className="mt-0.5 text-[11px] text-[#D9A3AB]">
                       {lang === "id" ? "Regulasi Kemnaker" : "Statutory Laws"}
                     </div>
                   </div>
                   <div className="pl-3">
-                    <div className="font-mono text-lg font-bold tabular-nums text-[#F6ECEE] sm:text-xl">
+                    <div className="font-mono text-lg font-bold tabular-nums text-[#FBE6E8] sm:text-xl">
                       Zero Harm
                     </div>
-                    <div className="mt-0.5 text-[11px] text-[#DEBAC2]">
+                    <div className="mt-0.5 text-[11px] text-[#D9A3AB]">
                       {lang === "id" ? "Siap Lintas Sektor" : "Cross-Industry Ready"}
                     </div>
                   </div>
                 </div>
+                </BlurFade>
               </div>
 
               {/* Right Column (5 Cols): Signature Garnet Liquid Glass Widget */}
               <div className="min-w-0 lg:col-span-5">
+                <BlurFade delay={0.24} offset={14}>
                 <GlassSurface
                   showHandleDots
                   statusPill={
@@ -413,19 +540,21 @@ export default function App() {
                 >
                   {/* Profile Header Strip seamlessly anchored at top */}
                   <div className="mb-3 flex items-center gap-3 px-2 pt-0.5">
-                    <div className="h-12 w-12 shrink-0 overflow-hidden rounded-2xl border border-[#D5A7B1]/35 bg-[#260C14] shadow-sm">
+                    <div className="h-12 w-12 shrink-0 overflow-hidden rounded-2xl border border-[#E8939C]/35 bg-[#2B040E] shadow-sm">
                       <img
                         src="/images/ahmad-hse-front.webp"
                         alt="Ahmad Rizki Syah Putra, S.T."
+                        width={682}
+                        height={1024}
                         className="h-full w-full scale-125 object-cover object-[50%_18%]"
                         loading="eager"
                       />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="truncate text-sm font-semibold text-[#FFF9FA]">
+                      <div className="truncate text-sm font-semibold text-[#FFF8F9]">
                         Ahmad Rizki Syah Putra, S.T.
                       </div>
-                      <div className="truncate text-xs text-[#D5A7B1]">
+                      <div className="truncate text-xs text-[#E8939C]">
                         S1 Teknik Sipil · Tuban &amp; Surabaya
                       </div>
                     </div>
@@ -436,7 +565,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => setHeroMode((m) => (m === "hse" ? "tools" : "hse"))}
-                      className="pressable btn-bordeaux-pearl inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-xs font-semibold"
+                      className="pressable btn-garnet-pearl inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-xs font-semibold"
                     >
                       <span>{heroMode === "hse" ? "Kompetensi K3" : "Modul Tools K3"}</span>
                       <ChevronUp
@@ -454,264 +583,216 @@ export default function App() {
                       aria-label={lang === "id" ? "Buka Ringkasan CV" : "Open HRD Brief"}
                       className="pressable glass-pill-dark flex h-9 w-9 items-center justify-center rounded-full"
                     >
-                      <Plus className="h-4 w-4 text-[#F6ECEE]" strokeWidth={2} />
+                      <Plus className="h-4 w-4 text-[#FBE6E8]" strokeWidth={2} />
                     </button>
                   </div>
 
                   {/* Concentric Inner Dark Recessed Glass Panel */}
                   <GlassSurface variant="inner" className="p-3.5 sm:p-4">
                     {/* Recessed Dark Search Field */}
-                    <div className="flex items-center gap-2 rounded-full border border-[#D5A7B1]/20 bg-[#1B070D]/75 px-3.5 py-2 shadow-inner">
+                    <div className="flex items-center gap-2 rounded-full border border-[#E8939C]/20 bg-[#160208]/75 px-3.5 py-2 shadow-inner">
                       <input
                         type="text"
                         value={heroFilter}
                         onChange={(e) => setHeroFilter(e.target.value)}
                         placeholder={lang === "id" ? "Cari kompetensi K3..." : "Search capabilities..."}
                         aria-label="Filter capabilities"
-                        className="w-full bg-transparent text-base text-[#FFF9FA] placeholder-[#BA8693] focus:outline-none sm:text-xs"
+                        className="w-full bg-transparent text-base text-[#FFF8F9] placeholder-[#B0737E] focus:outline-none sm:text-xs"
                       />
-                      <Search className="h-3.5 w-3.5 shrink-0 text-[#D5A7B1]" strokeWidth={1.85} />
+                      <Search className="h-3.5 w-3.5 shrink-0 text-[#E8939C]" strokeWidth={1.85} />
                     </div>
 
                     {/* Interactive Checklist Rows with Garnet Play Circles & Soft Alpha Bottom Fade */}
                     <div className="mask-fade-bottom mt-3 max-h-[248px] space-y-1.5 overflow-hidden">
-                      {glassWidgetItems.map((item) => (
-                        <button
-                          key={item.id}
-                          type="button"
-                          onClick={() =>
-                            "action" in item && item.action
-                              ? item.action()
-                              : scrollToSection(item.target ?? "kredensial")
-                          }
-                          className="pressable group flex min-h-[34px] w-full items-center justify-between gap-2 rounded-xl px-2 py-1 text-left transition-colors hover:bg-[#59202F]/35"
-                        >
-                          <span className="truncate text-xs font-normal text-[#EAD7DC] group-hover:text-[#FFF9FA]">
-                            {item.label}
-                          </span>
-                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#F6ECEE] text-[#2A0E16] transition-all group-hover:scale-105 group-hover:bg-[#7E3546] group-hover:text-white">
-                            <Play className="ml-0.5 h-2.5 w-2.5 fill-current" />
-                          </span>
-                        </button>
-                      ))}
+                      {glassWidgetItems.map((item) => {
+                        const rowClass =
+                          "pressable group flex min-h-[34px] w-full items-center justify-between gap-2 rounded-xl px-2 py-1 text-left transition-colors hover:bg-[#7A1027]/35";
+                        const target = "target" in item ? item.target : null;
+                        const rowInner = (
+                          <>
+                            <span className="truncate text-xs font-normal text-[#F3D5D9] group-hover:text-[#FFF8F9]">
+                              {item.label}
+                            </span>
+                            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FBE6E8] text-[#330511] transition-all group-hover:scale-105 group-hover:bg-[#B8283F] group-hover:text-white">
+                              <Play className="ml-0.5 h-2.5 w-2.5 fill-current" />
+                            </span>
+                          </>
+                        );
+                        return target ? (
+                          <a
+                            key={item.id}
+                            href={`#${target}`}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              scrollToSection(target);
+                            }}
+                            className={rowClass}
+                          >
+                            {rowInner}
+                          </a>
+                        ) : (
+                          <button
+                            key={item.id}
+                            type="button"
+                            onClick={() => {
+                              if ("action" in item && item.action) item.action();
+                            }}
+                            className={rowClass}
+                          >
+                            {rowInner}
+                          </button>
+                        );
+                      })}
                     </div>
                   </GlassSurface>
                 </GlassSurface>
+                </BlurFade>
               </div>
             </div>
 
             {/* 3-Card Swipeable / Grid Showcase Row */}
-            <HeroBentoVisuals lang={lang} onSelectScenario={handleSelectHeroScenario} />
+            <BlurFade inView delay={0.08} offset={16}>
+              <HeroBentoVisuals lang={lang} onSelectScenario={handleSelectHeroScenario} />
+            </BlurFade>
           </section>
 
+          {/* PITA TIPOGRAFI BESAR — identitas K3 */}
+          <div aria-hidden="true" className="mt-12 overflow-hidden border-y border-white/8 py-5 md:mt-16">
+            <Marquee className="[--duration:24s] [--gap:2.75rem]">
+              {["Zero Harm", "Safety First", "IBPR · HIRADC", "SMK3 PP 50/2012", "Zero Accident"].map(
+                (w, i) => (
+                  <span
+                    key={w}
+                    className={`font-sans text-5xl font-bold tracking-[-0.02em] uppercase sm:text-6xl lg:text-7xl ${
+                      i % 2 ? "text-outline" : "text-white/90"
+                    }`}
+                  >
+                    {w}
+                  </span>
+                ),
+              )}
+            </Marquee>
+          </div>
+
           {/* CONTINUOUS REGULATORY STANDARDS MARQUEE RIBBON */}
-          <div className="glass-obsidian mt-14 overflow-hidden rounded-2xl py-3 md:mt-16">
+          <div className="glass-obsidian relative mt-14 overflow-hidden rounded-2xl py-3 md:mt-16">
+            <BorderBeam size={90} duration={9} colorFrom="rgba(255,255,255,0.95)" colorTo="rgba(255,255,255,0.05)" />
             <Marquee pauseOnHover className="[--duration:38s] [--gap:2.25rem]">
               {MARQUEE_SAFETY_STANDARDS.map((item) => (
                 <div
                   key={item}
-                  className="flex items-center gap-5 font-mono text-xs font-medium tracking-wide text-[#EAD7DC] uppercase"
+                  className="flex items-center gap-5 font-mono text-xs font-medium tracking-wide text-[#F3D5D9] uppercase"
                 >
                   <span>{item}</span>
-                  <span aria-hidden="true" className="h-1 w-1 rounded-full bg-[#D5A7B1]" />
+                  <span aria-hidden="true" className="h-1 w-1 rounded-full bg-[#E8939C]" />
                 </div>
               ))}
             </Marquee>
           </div>
 
           {/* SECTION 2: KREDENSIAL RESMI + FLEKSIBILITAS LINTAS SEKTOR HRD */}
-          <CredentialsSection
-            lang={lang}
-            onExploreTools={() => scrollToSection("tools-k3")}
-            onOpenResume={() => setResumeOpen(true)}
-          />
+          <BlurFade inView offset={18}>
+            <CredentialsSection
+              lang={lang}
+              onExploreTools={() => scrollToSection("tools-k3")}
+              onOpenResume={() => setResumeOpen(true)}
+            />
+          </BlurFade>
 
-          {/* SECTION 3: MATRIX KEPATUHAN & BENTO 2+3 ASIMETRIS */}
-          <CapabilitiesBentoGrid
-            lang={lang}
-            onContact={() => setContactOpen(true)}
-            onInspectCases={() => scrollToSection("karya")}
-          />
+          {/* SECTION 3: REKAM JEJAK ANGKA (METRIK ANIMASI) */}
+          <BlurFade inView offset={18}>
+            <MetricsBand lang={lang} />
+          </BlurFade>
 
-          {/* SECTION 4: DUAL-THEME 4K TOOLS K3 GALERI + LIVE SIMULATOR */}
-          <ToolsK3Showcase lang={lang} />
+          {/* SECTION 4: MATRIX KEPATUHAN & BENTO 2+3 ASIMETRIS */}
+          <BlurFade inView offset={18}>
+            <CapabilitiesBentoGrid
+              lang={lang}
+              onContact={() => setContactOpen(true)}
+              onInspectCases={() => scrollToSection("karya")}
+            />
+          </BlurFade>
 
-          {/* SECTION 5: SELECTED UNIVERSAL HSE CASE STUDIES */}
-          <section id="karya" className="mt-16 scroll-mt-24 md:mt-24">
-            <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-              <div>
-                <h2 className="text-2xl font-normal tracking-[-0.03em] text-[#E2C2CA] sm:text-3xl">
-                  {lang === "id" ? (
-                    <>
-                      Studi Kasus <strong className="font-semibold text-[#FFF9FA]">Keselamatan &amp; Inovasi</strong> HSE
-                    </>
-                  ) : (
-                    <>
-                      Selected <strong className="font-semibold text-[#FFF9FA]">Safety Case Studies</strong>
-                    </>
-                  )}
-                </h2>
-                <p className="mt-2 max-w-xl text-sm text-[#DEBAC2]">
-                  {lang === "id"
-                    ? "Klik kartu untuk memeriksa analisis bahaya, hierarki pengendalian PP 50/2012, dan output keselamatan tiap inisiatif."
-                    : "Click any card to review hazard registers, Hierarchy of Controls, and measurable compliance outcomes."}
-                </p>
-              </div>
+          {/* SECTION 5: DOKUMENTASI LAPANGAN ASLI (FOTO AKTUAL) */}
+          <Suspense fallback={<div aria-hidden="true" className="mt-14 min-h-[460px] sm:mt-24" />}>
+            <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.55, ease: "easeOut" }}>
+              <FieldGallery lang={lang} />
+            </motion.div>
+          </Suspense>
 
-              <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter case studies">
-                {(
-                  [
-                    { key: "all", label: { id: "Semua", en: "All" } },
-                    { key: "field", label: { id: "Operasional K3", en: "Field HSE" } },
-                    { key: "tech", label: { id: "Tools K3 & AI", en: "Tools & AI" } },
-                  ] as const
-                ).map((tab) => {
-                  const active = filterCat === tab.key;
-                  return (
-                    <button
-                      key={tab.key}
-                      type="button"
-                      onClick={() => setFilterCat(tab.key)}
-                      aria-pressed={active}
-                      className={`relative pressable min-h-[38px] rounded-full px-4 text-xs font-semibold ${
-                        active ? "text-[#2A0E16]" : "glass-pill-dark"
-                      }`}
-                    >
-                      {active && (
-                        <motion.span
-                          layoutId="caseFilterPill"
-                          transition={{ type: "spring", stiffness: 360, damping: 32 }}
-                          className="absolute inset-0 rounded-full bg-[#F6ECEE]"
-                        />
-                      )}
-                      <span className="relative z-10">{tab.label[lang]}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+          {/* SECTION 6: SENTER INSPEKSI — LEMBAR BAHYA YANG DISOROT KURSOR */}
+          <Suspense fallback={<div aria-hidden="true" className="mt-16 min-h-[620px] md:mt-24" />}>
+            <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.55, ease: "easeOut" }}>
+              <SpotlightInspection lang={lang} finePointer={finePointer} />
+            </motion.div>
+          </Suspense>
 
-            <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-              {filteredStudies.map((study) => (
-                <SpotlightCard
-                  key={study.id}
-                  theme="dark"
-                  spotlightColor="#D5A7B1"
-                  intensity={0.16}
-                  borderGlow={0.45}
-                  spotlightSize={320}
-                  className="glass-obsidian !p-4 flex h-full flex-col justify-between rounded-[28px]"
-                  style={
-                    {
-                      "--spotlight-card-surface": "rgba(42, 14, 22, 0.56)",
-                      "--spotlight-card-border": "rgba(213, 167, 177, 0.22)",
-                    } as React.CSSProperties
-                  }
-                >
-                  <div>
-                    <div className="bg-silk-sheen-panel overflow-hidden rounded-[20px] border border-[#D5A7B1]/18 p-2.5">
-                      {finePointer ? (
-                        <Lens zoomFactor={1.45} lensSize={145} ariaLabel={study.title[lang]}>
-                          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[14px] bg-[#1B070D] shadow-beautiful-sm">
-                            <img
-                              src={study.image}
-                              alt={study.title[lang]}
-                              style={{ objectPosition: study.imagePosition ?? "50% 50%" }}
-                              className="h-full w-full object-cover"
-                              loading="lazy"
-                            />
-                          </div>
-                        </Lens>
-                      ) : (
-                        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[14px] bg-[#1B070D] shadow-beautiful-sm">
-                          <img
-                            src={study.image}
-                            alt={study.title[lang]}
-                            style={{ objectPosition: study.imagePosition ?? "50% 50%" }}
-                            className="h-full w-full object-cover"
-                            loading="lazy"
-                          />
-                        </div>
-                      )}
-                    </div>
+          {/* SECTION 7: TUMPUKAN LAPIS KENDALI RISIKO (STICKY STACKING) */}
+          <Suspense fallback={<div aria-hidden="true" className="mt-16 min-h-[520px] md:mt-24" />}>
+            <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.55, ease: "easeOut" }}>
+              <ControlStack lang={lang} />
+            </motion.div>
+          </Suspense>
 
-                    <div className="px-2 pt-5 pb-3">
-                      <div className="flex items-center justify-between gap-2 text-xs font-medium">
-                        <span className="text-[#D5A7B1]">{study.tag[lang]}</span>
-                        <span className="font-mono text-[11px] tabular-nums text-[#BA8693]">
-                          {study.year}
-                        </span>
-                      </div>
+          {/* SECTION 8: DUAL-THEME 4K TOOLS K3 GALERI + LIVE SIMULATOR */}
+          <Suspense fallback={<div aria-hidden="true" className="mt-14 min-h-[560px] sm:mt-24" />}>
+            <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.55, ease: "easeOut" }}>
+              <ToolsK3Showcase lang={lang} />
+            </motion.div>
+          </Suspense>
 
-                      <h3 className="mt-2 text-xl font-semibold leading-snug tracking-tight text-[#FFF9FA]">
-                        {study.title[lang]}
-                      </h3>
+          {/* SECTION 9: SELECTED UNIVERSAL HSE CASE STUDIES */}
+          <BlurFade inView offset={18}>
+            <CaseStudiesSection lang={lang} finePointer={finePointer} onOpenStudy={setActiveStudy} />
+          </BlurFade>
 
-                      <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[#DEBAC2]">
-                        {study.overview[lang]}
-                      </p>
-                    </div>
-                  </div>
+          {/* SECTION 10: HORIZONTAL VERIFICATION CAROUSEL (Embla) */}
+          <BlurFade inView offset={18}>
+            <EndorsementCarousel lang={lang} wibTime={wibTime} />
+          </BlurFade>
 
-                  <div className="px-2 pb-1">
-                    <div className="grid grid-cols-3 gap-2 border-t border-[#D5A7B1]/16 pt-3.5">
-                      {study.metrics.map((m) => (
-                        <div key={m.value}>
-                          <div className="text-[11px] text-[#BA8693]">{m.label[lang]}</div>
-                          <div className="mt-0.5 font-mono text-xs font-semibold text-[#F6ECEE]">
-                            {m.value}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
+          {/* SECTION 11: 4-STAGE ZIG-ZAG RISK DELIVERY PROCESS TIMELINE */}
+          <BlurFade inView offset={18}>
+            <ProcessTimelineVisuals
+              lang={lang}
+              scenarioIdx={scenarioIdx}
+              onSelectScenario={setScenarioIdx}
+              checkedGates={checkedGates}
+              onToggleGate={toggleGate}
+            />
+          </BlurFade>
 
-                    <button
-                      type="button"
-                      onClick={() => setActiveStudy(study)}
-                      className="pressable glass-pill-dark mt-4 flex min-h-[44px] w-full items-center justify-between rounded-xl px-4 text-xs font-semibold"
-                    >
-                      <span>
-                        {lang === "id" ? "Buka Detail Pengendalian" : "Open Controls Dossier"}
-                      </span>
-                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#F6ECEE] text-[#2A0E16]">
-                        <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
-                      </span>
-                    </button>
-                  </div>
-                </SpotlightCard>
-              ))}
-            </div>
-          </section>
+          {/* SECTION 12: LEMBAR TEKNIS MONOKROM (BLUEPRINT SHEET) */}
+          <Suspense fallback={<div aria-hidden="true" className="mt-16 min-h-[380px] md:mt-24" />}>
+            <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.55, ease: "easeOut" }}>
+              <TechSheet lang={lang} />
+            </motion.div>
+          </Suspense>
 
-          {/* SECTION 6: HORIZONTAL VERIFICATION CAROUSEL (Embla) */}
-          <EndorsementCarousel lang={lang} wibTime={wibTime} />
+          {/* SECTION 13: KONSOL TANYA-JAWAB REKRUTER (HERO_QUERIES) */}
+          <Suspense fallback={<div aria-hidden="true" className="mt-16 min-h-[520px] md:mt-24" />}>
+            <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.55, ease: "easeOut" }}>
+              <QueryConsole lang={lang} onContact={() => setContactOpen(true)} />
+            </motion.div>
+          </Suspense>
 
-          {/* SECTION 7: 4-STAGE ZIG-ZAG RISK DELIVERY PROCESS TIMELINE */}
-          <ProcessTimelineVisuals
-            lang={lang}
-            scenarioIdx={scenarioIdx}
-            onSelectScenario={setScenarioIdx}
-            checkedGates={checkedGates}
-            onToggleGate={toggleGate}
-          />
-
-          {/* SECTION 8: HAIRLINE FAQ ACCORDION */}
+          {/* SECTION 14: HAIRLINE FAQ ACCORDION */}
           <section id="faq" className="mx-auto mt-16 max-w-3xl scroll-mt-24 md:mt-28">
             <div className="text-center">
-              <h2 className="text-2xl font-normal tracking-[-0.03em] text-[#E2C2CA] sm:text-3xl">
+              <h2 className="text-2xl font-normal tracking-[-0.03em] text-[#E6B8BF] sm:text-3xl">
                 {lang === "id" ? (
                   <>
-                    Kualifikasi, <strong className="font-semibold text-[#FFF9FA]">Fleksibilitas &amp; Penempatan</strong>
+                    Kualifikasi, <strong className="font-semibold text-[#FFF8F9]">Fleksibilitas &amp; Penempatan</strong>
                   </>
                 ) : (
                   <>
-                    Qualifications &amp; <strong className="font-semibold text-[#FFF9FA]">Role Readiness</strong>
+                    Qualifications &amp; <strong className="font-semibold text-[#FFF8F9]">Role Readiness</strong>
                   </>
                 )}
               </h2>
             </div>
 
-            <div className="glass-obsidian mt-8 divide-y divide-[#D5A7B1]/16 overflow-hidden rounded-[26px] px-5 sm:px-7">
+            <div className="glass-obsidian mt-8 divide-y divide-[#E8939C]/16 overflow-hidden rounded-[26px] px-5 sm:px-7">
               {FAQ_ITEMS.map((item, idx) => {
                 const isOpen = openFaq === idx;
                 return (
@@ -720,15 +801,15 @@ export default function App() {
                       type="button"
                       onClick={() => setOpenFaq(isOpen ? null : idx)}
                       aria-expanded={isOpen}
-                      className="pressable flex min-h-[60px] w-full items-center justify-between gap-4 py-4 text-left text-sm font-medium text-[#FFF9FA] hover:text-[#F6ECEE] sm:text-base"
+                      className="pressable flex min-h-[60px] w-full items-center justify-between gap-4 py-4 text-left text-sm font-medium text-[#FFF8F9] hover:text-[#FBE6E8] sm:text-base"
                     >
                       <span>{item.q[lang]}</span>
                       <span
                         aria-hidden="true"
                         className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-mono text-xs transition-colors ${
                           isOpen
-                            ? "bg-[#F6ECEE] text-[#2A0E16]"
-                            : "border border-[#D5A7B1]/25 bg-[#59202F]/40 text-[#F6ECEE]"
+                            ? "bg-[#FBE6E8] text-[#330511]"
+                            : "border border-[#E8939C]/25 bg-[#7A1027]/40 text-[#FBE6E8]"
                         }`}
                       >
                         {isOpen ? "−" : "+"}
@@ -744,7 +825,7 @@ export default function App() {
                           transition={{ duration: 0.22, ease: EASE_EXPO }}
                           className="overflow-hidden"
                         >
-                          <p className="pb-5 text-sm leading-relaxed text-[#DEBAC2]">
+                          <p className="pb-5 text-sm leading-relaxed text-[#D9A3AB]">
                             {item.a[lang]}
                           </p>
                         </motion.div>
@@ -757,24 +838,24 @@ export default function App() {
           </section>
         </main>
 
-        {/* SECTION 9: CLOSING GARNET SILK STUDIO CTA + FOOTER + SHIMMER WATERMARK */}
-        <footer className="bg-silk-sheen-panel relative mt-20 overflow-hidden border-t border-[#D5A7B1]/18 pt-20 pb-[env(safe-area-inset-bottom,0px)] md:mt-24">
+        {/* SECTION 15: CLOSING GARNET SILK STUDIO CTA + 4-COL FOOTER + TRANSPARENT WATERMARK */}
+        <footer className="bg-silk-sheen-panel relative mt-20 overflow-hidden border-t border-[#E8939C]/18 pt-20 pb-[env(safe-area-inset-bottom,0px)] md:mt-24">
           <div className="mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-xl text-center">
-              <h2 className="text-3xl font-normal tracking-[-0.03em] text-[#E2C2CA] [text-wrap:balance] sm:text-4xl">
+              <h2 className="text-3xl font-normal tracking-[-0.03em] text-[#E6B8BF] [text-wrap:balance] sm:text-4xl">
                 {lang === "id" ? (
                   <>
                     Siap menjaga budaya K3 perusahaan Anda tetap{" "}
-                    <strong className="font-semibold text-[#FFF9FA]">unggul dan terukur</strong>
+                    <strong className="font-semibold text-[#FFF8F9]">unggul dan terukur</strong>
                   </>
                 ) : (
                   <>
                     Ready to elevate workplace safety and{" "}
-                    <strong className="font-semibold text-[#FFF9FA]">measurable compliance</strong>
+                    <strong className="font-semibold text-[#FFF8F9]">measurable compliance</strong>
                   </>
                 )}
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#DEBAC2]">
+              <p className="mt-3 text-sm leading-relaxed text-[#D9A3AB]">
                 {lang === "id"
                   ? "Tersedia untuk peran HSE / K3 Officer, Safety Supervisor, SMK3 Compliance, dan Digital HSE Specialist di seluruh Indonesia."
                   : "Available for HSE Officer, Safety Supervisor, SMK3 Compliance, and Digital HSE placements nationwide."}
@@ -784,7 +865,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setContactOpen(true)}
-                  className="pressable btn-bordeaux-pearl inline-flex min-h-[46px] items-center gap-2 rounded-full px-6 text-sm font-semibold"
+                  className="pressable btn-garnet-pearl inline-flex min-h-[46px] items-center gap-2 rounded-full px-6 text-sm font-semibold"
                 >
                   <span>{lang === "id" ? "Hubungi Ahmad Rizki" : "Book a Strategy Call"}</span>
                   <ArrowUpRight className="h-4 w-4" strokeWidth={2.1} />
@@ -792,31 +873,31 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setResumeOpen(true)}
-                  className="pressable glass-pill-dark inline-flex min-h-[46px] items-center gap-1.5 rounded-full px-5 text-sm font-medium"
+                  className="pressable glass-pill-dark btn-shine inline-flex min-h-[46px] items-center gap-1.5 rounded-full px-5 text-sm font-medium"
                 >
-                  <FileText className="h-4 w-4 text-[#D5A7B1]" strokeWidth={1.85} />
+                  <FileText className="h-4 w-4 text-[#E8939C]" strokeWidth={1.85} />
                   <span>{lang === "id" ? "Ringkas CV HRD" : "HRD Brief"}</span>
                 </button>
                 <a
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="pressable glass-pill-dark inline-flex min-h-[46px] items-center rounded-full px-5 text-sm font-medium"
+                  className="pressable glass-pill-dark btn-shine inline-flex min-h-[46px] items-center rounded-full px-5 text-sm font-medium"
                 >
                   WhatsApp
                 </a>
               </div>
             </div>
 
-            <div className="mt-14 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-[#D5A7B1]/18 pt-10 text-xs text-[#DEBAC2] sm:mt-16 lg:grid-cols-[1.25fr_0.65fr_0.95fr_1.15fr]">
+            <div className="mt-14 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-[#E8939C]/18 pt-10 text-xs text-[#D9A3AB] sm:mt-16 lg:grid-cols-[1.25fr_0.65fr_0.95fr_1.15fr]">
               <div className="col-span-2 lg:col-span-1">
                 <div className="flex items-center gap-2">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-[#F6ECEE] to-[#D5A7B1] font-mono text-[11px] font-bold text-[#2A0E16]">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-[#FBE6E8] to-[#E8939C] font-mono text-[11px] font-bold text-[#330511]">
                     AR
                   </span>
-                  <span className="text-sm font-semibold text-[#FFF9FA]">Ahmad Rizki Syah Putra, S.T.</span>
+                  <span className="text-sm font-semibold text-[#FFF8F9]">Ahmad Rizki Syah Putra, S.T.</span>
                 </div>
-                <p className="mt-2.5 leading-relaxed text-[#DEBAC2]">
+                <p className="mt-2.5 leading-relaxed text-[#D9A3AB]">
                   {lang === "id"
                     ? "Ahli K3 Umum (AK3U) Kemenaker RI — PJK3 Mutiara Mutu Sertifikasi · S1 Teknik Sipil (Okt 2026) · Domisili Tuban & Surabaya."
                     : "AK3U Kemenaker RI — PJK3 Mutiara Mutu Sertifikasi · B.Eng. Civil Engineering (Oct 2026) · Tuban & Surabaya."}
@@ -828,9 +909,9 @@ export default function App() {
                     className="pressable glass-pill-dark inline-flex min-h-[34px] items-center gap-1.5 rounded-full px-3 font-mono text-[11px] font-medium"
                   >
                     {copiedEmail ? (
-                      <Check className="h-3.5 w-3.5 text-[#F6ECEE]" />
+                      <Check className="h-3.5 w-3.5 text-[#FBE6E8]" />
                     ) : (
-                      <Copy className="h-3.5 w-3.5 text-[#D5A7B1]" />
+                      <Copy className="h-3.5 w-3.5 text-[#E8939C]" />
                     )}
                     <span>{copiedEmail ? (lang === "id" ? "Tersalin" : "Copied") : "Copy Email"}</span>
                   </button>
@@ -838,7 +919,7 @@ export default function App() {
               </div>
 
               <div>
-                <div className="font-semibold text-[#FFF9FA]">
+                <div className="font-semibold text-[#FFF8F9]">
                   {lang === "id" ? "Navigasi" : "Navigation"}
                 </div>
                 <ul className="mt-3 space-y-2">
@@ -847,7 +928,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => scrollToSection(n.id)}
-                        className="hover:text-[#F6ECEE]"
+                        className="hover:text-[#FBE6E8]"
                       >
                         {n.label[lang]}
                       </button>
@@ -857,7 +938,7 @@ export default function App() {
               </div>
 
               <div>
-                <div className="font-semibold text-[#FFF9FA]">
+                <div className="font-semibold text-[#FFF8F9]">
                   {lang === "id" ? "Kompetensi K3" : "Safety Scope"}
                 </div>
                 <ul className="mt-3 space-y-2">
@@ -869,11 +950,11 @@ export default function App() {
               </div>
 
               <div className="col-span-2 lg:col-span-1">
-                <div className="font-semibold text-[#FFF9FA]">
+                <div className="font-semibold text-[#FFF8F9]">
                   {lang === "id" ? "Kontak Langsung" : "Direct Contact"}
                 </div>
                 <ul className="mt-3 space-y-2 font-mono text-[11px]">
-                  <li className="break-words sm:whitespace-nowrap text-[#F6ECEE]">{EMAIL_ADDRESS}</li>
+                  <li className="break-words sm:whitespace-nowrap text-[#FBE6E8]">{EMAIL_ADDRESS}</li>
                   <li>+62 895-2365-1632</li>
                   <li>Tuban &amp; Surabaya · Ready All Indonesia</li>
                 </ul>
@@ -885,28 +966,74 @@ export default function App() {
             aria-hidden="true"
             className="mx-auto mt-10 max-w-[1260px] select-none overflow-hidden px-3 text-center"
           >
-            <div className="translate-y-[18%] bg-gradient-to-t from-[#D5A7B1]/20 via-[#7E3546]/10 to-transparent bg-clip-text font-sans text-[14vw] font-bold leading-[0.78] tracking-[-0.045em] text-transparent sm:text-[13vw] lg:text-[9.25rem]">
+            <motion.div style={{ x: watermarkX, y: "18%" }} className="font-sans text-[14vw] font-bold leading-[0.78] tracking-[-0.045em] bg-gradient-to-t from-[#E8939C]/20 via-[#B8283F]/10 to-transparent bg-clip-text text-transparent sm:text-[13vw] lg:text-[9.25rem]">
               ahmad rizki
-            </div>
+            </motion.div>
           </div>
         </footer>
+
+        <div aria-hidden="true" className="h-16 lg:hidden" />
 
         {/* Subtle Top Return Pill (Accessible on both Mobile & Desktop after deep scroll) */}
         <AnimatePresence>
           {showScrollTop && (
-            <motion.button
-              type="button"
+            <motion.a
+              href="#top"
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 8 }}
               transition={{ duration: 0.2, ease: EASE_EXPO }}
-              onClick={() => scrollToSection("top")}
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection("top");
+              }}
               title={lang === "id" ? "Kembali ke Atas" : "Back to Top"}
               aria-label={lang === "id" ? "Kembali ke Atas" : "Back to Top"}
-              className="pressable glass-pill-dark fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-30 flex h-11 w-11 items-center justify-center rounded-full shadow-beautiful-md backdrop-blur-xl sm:right-5 sm:bottom-5"
+              className="pressable glass-pill-dark fixed right-4 bottom-[calc(max(1rem,env(safe-area-inset-bottom))+4.25rem)] z-30 flex h-11 w-11 items-center justify-center rounded-full shadow-beautiful-md backdrop-blur-xl sm:right-5 lg:bottom-5"
             >
-              <ArrowUp className="h-4 w-4 text-[#F6ECEE]" strokeWidth={2} />
-            </motion.button>
+              <ArrowUp className="h-4 w-4 text-[#FBE6E8]" strokeWidth={2} />
+            </motion.a>
+          )}
+        </AnimatePresence>
+
+        {/* Mobile CTA Dock — akses cepat HRD di ponsel & tablet kecil */}
+        <AnimatePresence>
+          {showScrollTop && (
+            <motion.nav
+              aria-label={lang === "id" ? "Aksi cepat" : "Quick actions"}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 12 }}
+              transition={{ duration: 0.22, ease: EASE_EXPO }}
+              className="fixed inset-x-0 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 flex justify-center px-4 lg:hidden"
+            >
+              <div className="glass-obsidian flex items-center gap-1.5 rounded-full p-1.5 shadow-beautiful-lg">
+                <button
+                  type="button"
+                  onClick={() => setContactOpen(true)}
+                  className="pressable inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-white px-4 text-[13px] font-semibold whitespace-nowrap text-[#09090B] shadow-sm hover:bg-[#E4E4E7]"
+                >
+                  <span>{lang === "id" ? "Wawancara" : "Interview"}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.2} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setResumeOpen(true)}
+                  className="pressable glass-pill-dark inline-flex min-h-[42px] items-center gap-1.5 rounded-full px-3.5 text-[13px] font-medium whitespace-nowrap"
+                >
+                  <FileText className="h-3.5 w-3.5" strokeWidth={1.85} />
+                  <span>CV</span>
+                </button>
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="pressable glass-pill-dark inline-flex min-h-[42px] items-center rounded-full px-3.5 text-[13px] font-medium whitespace-nowrap"
+                >
+                  WhatsApp
+                </a>
+              </div>
+            </motion.nav>
           )}
         </AnimatePresence>
 
@@ -920,15 +1047,16 @@ export default function App() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 8 }}
               transition={{ duration: 0.2, ease: EASE_EXPO }}
-              className="glass-obsidian fixed right-4 bottom-20 z-50 rounded-full px-4 py-2.5 font-mono text-xs font-medium text-[#F6ECEE] sm:right-6"
+              className="glass-obsidian fixed right-4 bottom-20 z-50 rounded-full px-4 py-2.5 font-mono text-xs font-medium text-[#FBE6E8] sm:right-6"
             >
               {toastMsg}
             </motion.div>
           )}
         </AnimatePresence>
 
-        {/* Modals */}
-        <CaseStudyModal
+        {/* Modals — dimuat terpisah agar bundel awal tetap ringan */}
+        <Suspense fallback={null}>
+          <CaseStudyModal
           study={activeStudy}
           lang={lang}
           onClose={() => setActiveStudy(null)}
@@ -953,7 +1081,8 @@ export default function App() {
           onOpenResume={() => setResumeOpen(true)}
           onOpenContact={() => setContactOpen(true)}
           onCopyEmail={handleCopyEmail}
-        />
+          />
+        </Suspense>
       </div>
     </MotionConfig>
   );
