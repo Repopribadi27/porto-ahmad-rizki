@@ -4,6 +4,8 @@ import {
   ArrowRight,
   Award,
   ExternalLink,
+  FileCheck2,
+  HeartPulse,
   Factory,
   Flame,
   GraduationCap,
@@ -13,6 +15,7 @@ import {
   Truck,
 } from "lucide-react";
 import { HRD_SECTOR_READINESS, type Lang } from "@/data/portfolioData";
+import { ImageLightbox4KModal, type LightboxSlide } from "@/components/Modals";
 
 interface Props {
   lang: Lang;
@@ -21,10 +24,119 @@ interface Props {
 }
 
 const SECTOR_ICONS = [HardHat, Factory, Flame, Truck];
+
+interface Certificate {
+  id: string;
+  icon: typeof Award;
+  image: string;
+  number: string;
+  date: Record<Lang, string>;
+  title: Record<Lang, string>;
+  issuer: Record<Lang, string>;
+  desc: Record<Lang, string>;
+  chips: Record<Lang, string[]>;
+}
+
+const CERTIFICATES: Certificate[] = [
+  {
+    id: "ak3u",
+    icon: Award,
+    image: "/images/sertifikat/ak3u.webp?v=bx1",
+    number: "No. AK3U-AK1049/1226/002",
+    date: { id: "24 Nov – 8 Des 2026", en: "24 Nov – 8 Dec 2026" },
+    title: {
+      id: "Pembinaan Calon Ahli K3 Umum — Sertifikasi KEMNAKER RI",
+      en: "General OHS Expert Candidate Training — KEMNAKER RI Certification",
+    },
+    issuer: {
+      id: "PT Mutiara Mutu Sertifikasi (PJK3)",
+      en: "PT Mutiara Mutu Sertifikasi (licensed OHS training provider)",
+    },
+    desc: {
+      id: "Menyelesaikan pembinaan Calon Ahli Keselamatan dan Kesehatan Kerja Umum selama 12 hari: landasan UU No. 1 Tahun 1970, P2K3 dan SMK3, norma K3 konstruksi, instalasi listrik dan penanggulangan kebakaran, kesehatan dan lingkungan kerja, manajemen risiko dan analisa kecelakaan, mekanik serta pesawat uap dan bejana tekanan — ditutup praktik kunjungan lapangan, evaluasi post test, dan seminar. Sertifikat resmi Kementerian Ketenagakerjaan RI sedang dalam proses penerbitan (estimasi maks. 120 hari kerja sejak 8 Desember 2026).",
+      en: "Completed the 12-day General OHS Expert candidate program: Law No. 1/1970 foundations, P2K3 and SMK3, construction, electrical and fire-protection norms, occupational health and work environment, risk management and accident analysis, mechanical and pressure-vessel safety — capped by a field inspection practicum, post test, and seminar. The official Ministry of Manpower certificate is in issuance (est. max. 120 working days from 8 December 2026).",
+    },
+    chips: {
+      id: ["UU 1/1970", "P2K3 & SMK3", "Manajemen Risiko", "PUBT", "Praktik Lapangan"],
+      en: ["Law 1/1970", "P2K3 & SMK3", "Risk Management", "Pressure Vessels", "Field Practicum"],
+    },
+  },
+  {
+    id: "basic-first-aid",
+    icon: HeartPulse,
+    image: "/images/sertifikat/basic-first-aid.webp?v=bx1",
+    number: "No. BFA-AK1049/1226/002",
+    date: { id: "8 Des 2026", en: "8 Dec 2026" },
+    title: { id: "Basic First Aid", en: "Basic First Aid" },
+    issuer: {
+      id: "PT Mutiara Mutu Sertifikasi",
+      en: "PT Mutiara Mutu Sertifikasi",
+    },
+    desc: {
+      id: "Kompetensi pertolongan pertama di tempat kerja: penanganan gangguan umum dan gawat darurat, teknik pembidaian, resusitasi jantung paru (RJP), penanganan patah tulang dan terkilir, serta evakuasi korban kecelakaan kerja.",
+      en: "Workplace first-aid competence: general and emergency case handling, splinting technique, cardiopulmonary resuscitation (CPR), fracture and sprain care, and workplace casualty evacuation.",
+    },
+    chips: {
+      id: ["RJP / CPR", "Pembidaian", "Evakuasi Korban"],
+      en: ["CPR", "Splinting", "Casualty Evacuation"],
+    },
+  },
+  {
+    id: "basic-fire-fighting",
+    icon: Flame,
+    image: "/images/sertifikat/basic-fire-fighting.webp?v=bx1",
+    number: "No. BFF-AK1049/1226/002",
+    date: { id: "8 Des 2026", en: "8 Dec 2026" },
+    title: { id: "Basic Fire Fighting", en: "Basic Fire Fighting" },
+    issuer: {
+      id: "PT Mutiara Mutu Sertifikasi",
+      en: "PT Mutiara Mutu Sertifikasi",
+    },
+    desc: {
+      id: "Kompetensi dasar penanggulangan kebakaran: teori api dan fenomena kebakaran, prosedur darurat dan evakuasi, pengoperasian Alat Pemadam Api Ringan (APAR), praktik pemadaman dengan APAR, dan pemadaman tradisional karung basah.",
+      en: "Foundational firefighting competence: fire theory and phenomena, emergency and evacuation procedures, portable extinguisher (APAR) operation, live extinguisher practice, and traditional wet-sack suppression.",
+    },
+    chips: {
+      id: ["Teori Api", "APAR", "Evakuasi Kebakaran"],
+      en: ["Fire Theory", "Extinguishers", "Fire Evacuation"],
+    },
+  },
+  {
+    id: "surat-keterangan",
+    icon: FileCheck2,
+    image: "/images/sertifikat/surat-keterangan.webp?v=bx1",
+    number: "No. 002/AK1049/MMS/XII/2026",
+    date: { id: "8 Des 2026", en: "8 Dec 2026" },
+    title: {
+      id: "Surat Keterangan Pembinaan AK3U",
+      en: "AK3U Training Completion Letter",
+    },
+    issuer: {
+      id: "PT Mutiara Mutu Sertifikasi · Depok",
+      en: "PT Mutiara Mutu Sertifikasi · Depok",
+    },
+    desc: {
+      id: "Surat keterangan resmi PJK3 yang menyatakan penyelesaian Pembinaan Calon Ahli K3 Umum Sertifikasi Kementerian Ketenagakerjaan RI pada 24 November – 8 Desember 2026, sebagai bukti kelulusan selama sertifikat resmi Kemnaker diterbitkan.",
+      en: "Official provider letter attesting completion of the KEMNAKER RI General OHS Expert candidate training on 24 November – 8 December 2026, serving as proof of graduation while the official ministry certificate is issued.",
+    },
+    chips: {
+      id: ["Bukti Kelulusan", "PJK3 Resmi"],
+      en: ["Proof of Completion", "Licensed Provider"],
+    },
+  },
+];
 const EASE_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
 
 export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props) {
   const [activeSectorIdx, setActiveSectorIdx] = useState(0);
+  const [certIdx, setCertIdx] = useState<number | null>(null);
+  const certSlides: LightboxSlide[] = CERTIFICATES.map((c) => ({
+    id: c.id,
+    badge: lang === "id" ? "SERTIFIKAT" : "CERTIFICATE",
+    title: c.title[lang],
+    subtitle: `${c.issuer[lang]} · ${c.date[lang]} · ${c.number}`,
+    imageDesktop: c.image,
+  }));
   const activeSector = HRD_SECTOR_READINESS[activeSectorIdx] ?? HRD_SECTOR_READINESS[0];
   const ActiveSectorIcon = SECTOR_ICONS[activeSectorIdx % SECTOR_ICONS.length];
 
@@ -249,6 +361,123 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
             </div>
           </article>
         </div>
+
+        {/* CERTIFICATE GALLERY: AK3U FLAGSHIP + SUPPORTING DOCUMENTS */}
+        <div className="glass-obsidian overflow-hidden rounded-[28px] p-5 sm:p-8">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h3 className="text-lg font-semibold tracking-tight text-[#FFF9FA] sm:text-xl">
+                {lang === "id" ? "Sertifikat & Bukti Pembinaan Resmi" : "Certificates & Official Training Proof"}
+              </h3>
+              <p className="mt-0.5 text-xs text-[#DEBAC2]">
+                {lang === "id"
+                  ? "Dokumen asli hasil pembinaan di PT Mutiara Mutu Sertifikasi — klik untuk memperbesar."
+                  : "Original documents from PT Mutiara Mutu Sertifikasi training — click to enlarge."}
+              </p>
+            </div>
+            <span className="rounded-full border border-[#D5A7B1]/30 bg-[#59202F]/40 px-3 py-1 font-mono text-[10px] font-semibold tracking-wider text-[#F6ECEE]">
+              {lang === "id" ? "4 DOKUMEN · DES 2026" : "4 DOCUMENTS · DEC 2026"}
+            </span>
+          </div>
+
+          <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-12">
+            {/* AK3U flagship certificate */}
+            <article className="overflow-hidden rounded-[22px] border border-[#D5A7B1]/22 bg-[#1B070D]/60 lg:col-span-5">
+              <button
+                type="button"
+                onClick={() => setCertIdx(0)}
+                aria-label={CERTIFICATES[0].title[lang]}
+                className="group relative block w-full cursor-zoom-in"
+              >
+                <img
+                  src={CERTIFICATES[0].image}
+                  alt={CERTIFICATES[0].title[lang]}
+                  width={1700}
+                  height={2200}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[1700/2200] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+                />
+                <span className="absolute right-3 bottom-3 rounded-full bg-[#2A0E16]/85 px-3 py-1 text-[11px] font-semibold text-[#F6ECEE] backdrop-blur-md">
+                  {lang === "id" ? "Perbesar" : "Enlarge"}
+                </span>
+              </button>
+              <div className="p-5">
+                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                  <span className="font-mono text-[11px] font-semibold whitespace-nowrap text-[#D5A7B1]">{CERTIFICATES[0].number}</span>
+                  <span className="font-mono text-[11px] whitespace-nowrap text-[#BA8693]">{CERTIFICATES[0].date[lang]}</span>
+                </div>
+                <h4 className="mt-2 text-base font-semibold leading-snug text-[#FFF9FA]">
+                  {CERTIFICATES[0].title[lang]}
+                </h4>
+                <p className="mt-1 text-xs font-medium text-[#D5A7B1]">{CERTIFICATES[0].issuer[lang]}</p>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#DEBAC2]">{CERTIFICATES[0].desc[lang]}</p>
+                <div className="mt-3.5 flex flex-wrap gap-1.5">
+                  {CERTIFICATES[0].chips[lang].map((chip) => (
+                    <span
+                      key={chip}
+                      className="rounded-full border border-[#D5A7B1]/25 bg-[#59202F]/35 px-2.5 py-0.5 text-[11px] font-medium text-[#F6ECEE]"
+                    >
+                      {chip}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </article>
+
+            {/* Supporting certificates */}
+            <div className="flex flex-col gap-5 lg:col-span-7">
+              {CERTIFICATES.slice(1).map((cert, i) => {
+                const CertIcon = cert.icon;
+                return (
+                  <article
+                    key={cert.id}
+                    className="flex flex-1 gap-4 overflow-hidden rounded-[22px] border border-[#D5A7B1]/22 bg-[#1B070D]/60 p-4 sm:gap-5 sm:p-5"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setCertIdx(i + 1)}
+                      aria-label={cert.title[lang]}
+                      className="group relative w-24 shrink-0 cursor-zoom-in self-start overflow-hidden rounded-xl sm:w-32"
+                    >
+                      <img
+                        src={cert.image}
+                        alt={cert.title[lang]}
+                        width={1700}
+                        height={2200}
+                        loading="lazy"
+                        decoding="async"
+                        className="aspect-[1700/2200] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    </button>
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#D5A7B1]/25 bg-[#59202F]/40">
+                          <CertIcon className="h-4 w-4 text-[#D5A7B1]" strokeWidth={1.85} />
+                        </span>
+                        <span className="font-mono text-[11px] font-semibold whitespace-nowrap text-[#D5A7B1]">{cert.number}</span>
+                        <span className="font-mono text-[11px] whitespace-nowrap text-[#BA8693]">{cert.date[lang]}</span>
+                      </div>
+                      <h4 className="mt-2 text-base font-semibold leading-snug text-[#FFF9FA]">{cert.title[lang]}</h4>
+                      <p className="mt-0.5 text-xs font-medium text-[#D5A7B1]">{cert.issuer[lang]}</p>
+                      <p className="mt-2 text-sm leading-relaxed text-[#DEBAC2]">{cert.desc[lang]}</p>
+                      <div className="mt-3 flex flex-wrap gap-1.5">
+                        {cert.chips[lang].map((chip) => (
+                          <span
+                            key={chip}
+                            className="rounded-full border border-[#D5A7B1]/25 bg-[#59202F]/35 px-2.5 py-0.5 text-[11px] font-medium text-[#F6ECEE]"
+                          >
+                            {chip}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* CROSS-SECTOR HRD READINESS */}
@@ -369,6 +598,14 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
           </AnimatePresence>
         </div>
       </div>
+      <ImageLightbox4KModal
+        open={certIdx !== null}
+        slides={certSlides}
+        activeIdx={certIdx ?? 0}
+        onChangeIdx={(idx) => setCertIdx(idx)}
+        onClose={() => setCertIdx(null)}
+        lang={lang}
+      />
     </section>
   );
 }
