@@ -34,6 +34,7 @@ import { CaseStudiesSection } from "@/components/bento/CaseStudiesSection";
 import { MetricsBand } from "@/components/bento/MetricsBand";
 import { SectionRail, type RailSection } from "@/components/SectionRail";
 import { BorderBeam } from "@/components/ui/border-beam";
+import { Parallax } from "@/components/Parallax";
 
 const QueryConsole = lazy(() =>
   import("@/components/bento/QueryConsole").then((m) => ({ default: m.QueryConsole }))
@@ -528,6 +529,7 @@ export default function App() {
 
               {/* Right Column (5 Cols): Signature Garnet Liquid Glass Widget */}
               <div className="min-w-0 lg:col-span-5">
+                <Parallax speed={0.035} max={12} mobileMax={5}>
                 <BlurFade delay={0.24} offset={14}>
                 <GlassSurface
                   showHandleDots
@@ -647,6 +649,7 @@ export default function App() {
                   </GlassSurface>
                 </GlassSurface>
                 </BlurFade>
+                </Parallax>
               </div>
             </div>
 
@@ -841,7 +844,7 @@ export default function App() {
         {/* SECTION 15: CLOSING BORDEAUX SILK STUDIO CTA + 4-COL FOOTER + TRANSPARENT WATERMARK */}
         <footer className="bg-silk-sheen-panel relative mt-20 overflow-hidden border-t border-[#D5A7B1]/18 pt-20 pb-[env(safe-area-inset-bottom,0px)] md:mt-24">
           <div className="mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-8">
-            <div className="mx-auto max-w-xl text-center">
+            <Parallax speed={0.03} max={10} mobileMax={0} className="mx-auto max-w-xl text-center">
               <h2 className="text-3xl font-normal tracking-[-0.03em] text-[#E2C2CA] [text-wrap:balance] sm:text-4xl">
                 {lang === "id" ? (
                   <>
@@ -887,7 +890,7 @@ export default function App() {
                   WhatsApp
                 </a>
               </div>
-            </div>
+            </Parallax>
 
             <div className="mt-14 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-[#D5A7B1]/18 pt-10 text-xs text-[#DEBAC2] sm:mt-16 lg:grid-cols-[1.25fr_0.65fr_0.95fr_1.15fr]">
               <div className="col-span-2 lg:col-span-1">

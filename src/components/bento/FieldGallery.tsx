@@ -4,6 +4,7 @@ import { Camera, Maximize2 } from "lucide-react";
 
 import { ImageLightbox4KModal, type LightboxSlide } from "@/components/Modals";
 import { FIELD_GALLERY, type Lang } from "@/data/portfolioData";
+import { Parallax } from "@/components/Parallax";
 
 interface FieldGalleryProps {
   lang: Lang;
@@ -92,6 +93,12 @@ export function FieldGallery({ lang }: FieldGalleryProps) {
             }`}
           >
             <div className={`relative w-full overflow-hidden ${idx === 2 ? "aspect-[16/11] sm:aspect-[3/4]" : "aspect-[3/4]"}`}>
+              <Parallax
+                speed={0.04 + idx * 0.012}
+                max={14}
+                mobileMax={7}
+                className="absolute inset-x-0 -top-4 -bottom-4"
+              >
               <motion.img
                 src={photo.image}
                 srcSet={`${photo.imageSmall} 540w, ${photo.image} 1080w`}
@@ -107,6 +114,7 @@ export function FieldGallery({ lang }: FieldGalleryProps) {
                 transition={{ duration: 0.8, ease: "easeOut" }}
                 className="h-full w-full object-cover transition-transform duration-[600ms] ease-out group-hover:scale-[1.05]"
               />
+              </Parallax>
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08080B] via-[#08080B]/30 to-transparent"

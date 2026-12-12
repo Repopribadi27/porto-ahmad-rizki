@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { HRD_SECTOR_READINESS, type Lang } from "@/data/portfolioData";
 import { ImageLightbox4KModal, type LightboxSlide } from "@/components/Modals";
+import { Parallax } from "@/components/Parallax";
 
 interface Props {
   lang: Lang;
@@ -142,7 +143,7 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
 
   return (
     <section id="kredensial" aria-labelledby="credentials-heading" className="mt-16 scroll-mt-24 md:mt-24">
-      <div className="mx-auto max-w-2xl text-center">
+      <Parallax speed={0.03} max={8} mobileMax={0} className="mx-auto max-w-2xl text-center">
         <h2
           id="credentials-heading"
           className="text-2xl font-normal leading-tight tracking-[-0.03em] text-[#E2C2CA] [text-wrap:balance] sm:text-3xl lg:text-4xl"
@@ -162,7 +163,7 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
             ? "Memadukan landasan hukum keselamatan kerja resmi, logika analisis bahaya fisik di lapangan, dan platform Tools K3 buatan sendiri."
             : "Uniting certified Indonesian OHS statutory governance, civil engineering hazard rigor, and bespoke operational safety software."}
         </p>
-      </div>
+      </Parallax>
 
       {/* ASYMMETRIC GARNET GLASS CREDENTIALS */}
       <div className="mt-8 space-y-5 md:mt-10">
@@ -387,8 +388,9 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
                 type="button"
                 onClick={() => setCertIdx(0)}
                 aria-label={CERTIFICATES[0].title[lang]}
-                className="group relative block w-full cursor-zoom-in"
+                className="group relative block w-full cursor-zoom-in overflow-hidden"
               >
+                <Parallax speed={0.028} max={10} mobileMax={5}>
                 <img
                   src={CERTIFICATES[0].image}
                   alt={CERTIFICATES[0].title[lang]}
@@ -396,8 +398,9 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
                   height={2200}
                   loading="lazy"
                   decoding="async"
-                  className="aspect-[1700/2200] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+                  className="aspect-[1700/2200] w-full scale-[1.05] object-cover object-top transition-transform duration-500 group-hover:scale-[1.07]"
                 />
+                </Parallax>
                 <span className="absolute right-3 bottom-3 rounded-[10px] bg-[#2A0E16]/85 px-3 py-1 text-[11px] font-semibold text-[#F6ECEE] backdrop-blur-md">
                   {lang === "id" ? "Perbesar" : "Enlarge"}
                 </span>
