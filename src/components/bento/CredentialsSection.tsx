@@ -251,9 +251,9 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
                 }}
               >
                 <img
-                  src="/images/ahmad-hse-front.webp?v=studio2"
+                  src="/images/ahmad-hse-front-wide.webp?v=studio2"
                   alt="Ahmad Rizki Syah Putra, S.T. — Ahli K3 Umum Kemenaker RI"
-                  className="h-full w-full object-cover object-[50%_12%]"
+                  className="h-full w-full object-cover object-[50%_18%]"
                   loading="eager"
                   decoding="async"
                 />
