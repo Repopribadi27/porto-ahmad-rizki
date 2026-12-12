@@ -40,6 +40,34 @@ const BUKTI = [
   { angka: "2", label: { id: "Domain produk sendiri", en: "Self-owned product domains" } },
 ];
 
+
+const DAFTAR_SKILL = [
+  {
+    kelompok: { id: "K3 & Keselamatan Kerja", en: "HSE & Workplace Safety" },
+    warna: "#E8939C",
+    items: {
+      id: ["Ahli K3 Umum (pembinaan Kemnaker)", "IBPR / HIRADC & penilaian risiko", "JSA & Izin Kerja (PTW)", "Audit SMK3 PP 50/2012", "Investigasi insiden (5 Why, Fishbone)", "K3 Konstruksi, Listrik & Kebakaran", "Kesehatan & lingkungan kerja (NAB)", "Basic First Aid & Fire Fighting", "Regulasi K3 Indonesia (27 regulasi terindeks)"],
+      en: ["General HSE Expert (Kemnaker training)", "HIRADC & risk assessment", "JSA & Permit to Work", "SMK3 audit PP 50/2012", "Incident investigation (5 Why, Fishbone)", "Construction, Electrical & Fire Safety", "Occupational health & hygiene (OEL)", "Basic First Aid & Fire Fighting", "Indonesian HSE regulation (27 indexed)"],
+    },
+  },
+  {
+    kelompok: { id: "Fullstack Development", en: "Fullstack Development" },
+    warna: "#D5A7B1",
+    items: {
+      id: ["React & TypeScript", "Next.js & Vite", "Tailwind CSS & desain UI/UX", "Supabase (Postgres, Auth, RLS)", "REST API & integrasi AI (Gemini, DeepSeek)", "Vercel deployment & domain/DNS", "Git & GitHub", "Animasi web (Motion, GSAP, parallax)", "PWA & antarmuka lapangan mobile-first"],
+      en: ["React & TypeScript", "Next.js & Vite", "Tailwind CSS & UI/UX design", "Supabase (Postgres, Auth, RLS)", "REST APIs & AI integration (Gemini, DeepSeek)", "Vercel deployment & domain/DNS", "Git & GitHub", "Web animation (Motion, GSAP, parallax)", "PWA & mobile-first field interfaces"],
+    },
+  },
+  {
+    kelompok: { id: "Produk Tools K3", en: "HSE Tool Products" },
+    warna: "#B08A6A",
+    items: {
+      id: ["Platform Tools K3 — 18 modul live", "6 prototipe HSE demo interaktif", "Sistem inspeksi & patroli QR", "Manajemen CAPA & tenggat otomatis", "Dasbor leading indicator", "Kalkulator rekayasa K3", "Digitalisasi formulir & laporan", "Desain tema UI berbeda per produk", "Dokumentasi & studi kasus produk"],
+      en: ["Tools K3 platform — 18 live modules", "6 interactive HSE demo prototypes", "QR inspection & patrol systems", "CAPA & automatic deadline management", "Leading-indicator dashboards", "HSE engineering calculators", "Form & report digitalisation", "Distinct UI theme design per product", "Product documentation & case studies"],
+    },
+  },
+];
+
 export function SignatureSkillSection({
   lang,
   onExplore,
@@ -51,7 +79,7 @@ export function SignatureSkillSection({
     <section
       id="keahlian"
       aria-labelledby="keahlian-heading"
-      className="glass-obsidian bg-silk-sheen-panel mt-14 scroll-mt-24 overflow-hidden rounded-[10px] p-4 sm:mt-20 sm:p-8 lg:p-10"
+      className="glass-obsidian bg-silk-sheen-panel beam-border sheen-auto mt-14 scroll-mt-24 overflow-hidden rounded-[10px] p-4 sm:mt-20 sm:p-8 lg:p-10"
     >
       <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#D5A7B1]/80">
         {lang === "id" ? "Keahlian Menonjol · HSE × Fullstack" : "Signature Skill · HSE × Fullstack"}
@@ -102,6 +130,32 @@ export function SignatureSkillSection({
               </div>
             </div>
           </article>
+        ))}
+      </div>
+
+      <h3 className="mt-10 font-mono text-[11px] uppercase tracking-[0.22em] text-[#D5A7B1]/85">
+        {lang === "id" ? "Daftar Skill Saya" : "My Skill Inventory"}
+      </h3>
+      <div className="mt-4 grid gap-4 lg:grid-cols-3">
+        {DAFTAR_SKILL.map((g, gi) => (
+          <div
+            key={g.kelompok.id}
+            className="rise-in rounded-[10px] border border-[#D5A7B1]/14 bg-[#1B070D]/55 p-5 transition duration-300 hover:-translate-y-1 hover:border-[#D5A7B1]/32"
+            style={{ animationDelay: `${gi * 0.12}s` }}
+          >
+            <p className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.16em]" style={{ color: g.warna }}>
+              <span aria-hidden className="pulse-dot inline-block h-2 w-2 rounded-full" style={{ background: g.warna }} />
+              {g.kelompok[lang]}
+            </p>
+            <ul className="mt-3.5 flex flex-col gap-2">
+              {g.items[lang].map((item) => (
+                <li key={item} className="flex items-start gap-2 text-sm leading-snug text-[#EAD7DC] transition duration-200 hover:translate-x-0.5 hover:text-[#FFF9FA]">
+                  <span aria-hidden className="mt-[7px] h-1 w-1 shrink-0 rounded-full" style={{ background: g.warna }} />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
         ))}
       </div>
 

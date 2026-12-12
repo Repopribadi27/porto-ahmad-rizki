@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
-import { Expand, Play, X } from "lucide-react";
+import { ChevronDown, Expand, Play, X } from "lucide-react";
 import { Parallax } from "@/components/Parallax";
+import { BlurFade } from "@/components/ui/blur-fade";
 
 /**
  * Seksi Prototipe Tools HSE — enam prototipe interaktif (Des 2026),
  * tema UI/UX berbeda-beda dalam satu keluarga Velvet Bordeaux.
- * Tangkapan layar HD asli 3840×2400 dari build lokal; klik untuk perbesar.
+ * Layout editorial bergantian, penjelasan lengkap per prototipe
+ * (masalah, cara kerja, fitur, kemudahan bagi HSE), tangkapan HD
+ * 3840×2400, demo live, dan animasi reveal/hover yang dinamis.
  */
 
 interface Prototipe {
@@ -14,8 +17,11 @@ interface Prototipe {
   nama: { id: string; en: string };
   tema: { id: string; en: string };
   sinyal: string;
-  deskripsi: { id: string; en: string };
+  ringkas: { id: string; en: string };
+  masalah: { id: string; en: string };
+  caraKerja: { id: string[]; en: string[] };
   fitur: { id: string[]; en: string[] };
+  kemudahan: { id: string; en: string };
   dasar: string;
 }
 
@@ -26,13 +32,35 @@ const PROTOTIPE: Prototipe[] = [
     nama: { id: "Near-Miss QR + Triage CAPA", en: "Near-Miss QR + CAPA Triage" },
     tema: { id: "Papan Sinyal Budaya", en: "Culture Signal Board" },
     sinyal: "#E8A33D",
-    deskripsi: {
-      id: "Laporan observasi dan near miss via QR per area kerja, ditriage dengan matriks risiko 5×5, ditugaskan sebagai CAPA bertenggat, dan dipantau sebagai leading indicator — sinyal lemah ditangkap sebelum menjadi kecelakaan.",
-      en: "Observation and near-miss reporting via per-area QR codes, triaged on a 5×5 risk matrix, assigned as dated CAPAs, and tracked as a leading indicator — weak signals caught before they become accidents.",
+    ringkas: {
+      id: "Mengubah laporan near miss dari formulir yang ditakuti menjadi sinyal budaya yang hidup.",
+      en: "Turns near-miss reporting from a feared form into a living culture signal.",
+    },
+    masalah: {
+      id: "Di banyak tempat kerja, near miss dan kondisi tidak aman tidak terlapor karena formulirnya ribet, pekerja takut disalahkan, dan laporan yang masuk tidak pernah terlihat tindak lanjutnya. Akibatnya bahaya baru ketahuan setelah menjadi insiden — padahal rasio Heinrich menunjukkan ratusan sinyal lemah mendahului satu kecelakaan serius.",
+      en: "In many workplaces, near misses and unsafe conditions go unreported: forms are cumbersome, workers fear blame, and submitted reports vanish without visible follow-up. Hazards then surface only after an incident — even though hundreds of weak signals precede every serious accident.",
+    },
+    caraKerja: {
+      id: [
+        "Pekerja memindai QR di area kerja, mengisi laporan kurang dari 1 menit — bisa anonim, bisa dengan foto.",
+        "Petugas K3 mentriage laporan di papan tiket dan menilai risikonya dengan matriks 5×5.",
+        "CAPA ditugaskan ke penanggung jawab dengan tenggat; status bergerak Baru → Ditriage → Perbaikan → Tertutup.",
+        "Dasbor menampilkan tren, peta sinyal per area, dan CAPA lewat tenggat sebagai leading indicator.",
+      ],
+      en: [
+        "Workers scan the area QR code and report in under a minute — anonymous, with photo.",
+        "The HSE officer triages tickets and scores risk on a 5×5 matrix.",
+        "CAPAs are assigned with deadlines; status moves New → Triaged → Fixing → Closed.",
+        "The dashboard shows trends, an area signal map, and overdue CAPAs as leading indicators.",
+      ],
     },
     fitur: {
-      id: ["Formulir QR anonim", "Matriks risiko 5×5", "Peta sinyal area", "Dasbor tren"],
-      en: ["Anonymous QR form", "5×5 risk matrix", "Area signal map", "Trend dashboard"],
+      id: ["Formulir QR tanpa login + opsi anonim", "Unggah foto bukti", "Papan tiket perforasi bernomor seri", "Matriks risiko 5×5 interaktif", "Penugasan CAPA bertenggat", "Peta grid sinyal 12 area", "Grafik tren 6 bulan", "Filter status, area, dan pencarian"],
+      en: ["No-login QR form + anonymous option", "Photo evidence upload", "Perforated ticket board with serials", "Interactive 5×5 risk matrix", "Dated CAPA assignment", "12-area signal grid map", "6-month trend chart", "Status, area, and text filters"],
+    },
+    kemudahan: {
+      id: "HSE tidak lagi mengejar laporan kertas: sinyal masuk sendiri, prioritas terlihat dari matriks risiko, dan manajemen melihat budaya melapor tumbuh lewat angka — bukan sekadar slogan safety.",
+      en: "HSE stops chasing paper reports: signals arrive on their own, priorities are visible from the risk matrix, and management sees reporting culture grow in numbers — not slogans.",
     },
     dasar: "SMK3 PP 50/2012 · ISO 45001",
   },
@@ -42,13 +70,35 @@ const PROTOTIPE: Prototipe[] = [
     nama: { id: "LOTO Digital — Energy Isolation Planner", en: "Digital LOTO — Energy Isolation Planner" },
     tema: { id: "Industrial Lockout", en: "Industrial Lockout" },
     sinyal: "#F2C230",
-    deskripsi: {
-      id: "Register peralatan dan sumber energinya, checklist isolasi terpandu per titik, QR lock/tag, verifikasi nol energi berfoto, pelepasan berurutan terbalik, group lockout, dan audit trail yang tidak bisa diubah.",
-      en: "Equipment and energy-source register, guided per-point isolation checklist, QR lock/tags, photo-verified zero-energy state, reverse-order release, group lockout, and an immutable audit trail.",
+    ringkas: {
+      id: "Isolasi energi yang terpandu langkah demi langkah sampai nol energi terverifikasi.",
+      en: "Guided energy isolation, step by step, until zero energy is verified.",
+    },
+    masalah: {
+      id: "Pekerjaan perawatan pada peralatan berenergi adalah salah satu penyebab kecelakaan fatal: titik isolasi terlewat, energi tersimpan (tekanan, gravitasi, panas) terlupakan, gembok dilepas orang lain, dan tidak ada catatan siapa mengisolasi apa. Prosedur LOTO di kertas sulit diaudit dan mudah dilompati.",
+      en: "Maintenance on energised equipment is a leading fatal-accident cause: isolation points get missed, stored energy (pressure, gravity, heat) is forgotten, locks are removed by others, and nobody can prove who isolated what. Paper LOTO is hard to audit and easy to skip.",
+    },
+    caraKerja: {
+      id: [
+        "Pilih peralatan; sistem menampilkan semua sumber energinya — listrik, pneumatik, hidrolik, mekanik, gravitasi, termal.",
+        "Checklist isolasi berjalan satu titik demi satu titik, tidak bisa melompat, masing-masing dengan QR lock/tag dan foto verifikasi.",
+        "Verifikasi nol energi (coba start, ukur tegangan, buang tekanan sisa) menghasilkan segel NOL ENERGI TERVERIFIKASI.",
+        "Pelepasan isolasi dipandu urutan terbalik; group lockout mencegah pelepasan selama gembok pribadi masih terpasang.",
+      ],
+      en: [
+        "Pick the equipment; the system lists every energy source — electrical, pneumatic, hydraulic, mechanical, gravity, thermal.",
+        "The isolation checklist runs point by point with no skipping, each with a QR lock/tag and photo verification.",
+        "Zero-energy verification (try-start, voltage test, bleed pressure) issues the ZERO ENERGY VERIFIED seal.",
+        "Release is guided in reverse order; group lockout blocks release while personal locks remain.",
+      ],
     },
     fitur: {
-      id: ["Checklist terpandu", "Segel nol energi", "Group lockout", "Audit trail"],
-      en: ["Guided checklist", "Zero-energy seal", "Group lockout", "Audit trail"],
+      id: ["Register peralatan & sumber energi", "Checklist isolasi terpandu", "QR lock/tag per titik", "Foto verifikasi nol energi", "Group lockout (hasp)", "Dasbor isolasi aktif & overdue", "Audit trail lengkap", "Pelepasan urutan terbalik"],
+      en: ["Equipment & energy-source register", "Guided isolation checklist", "Per-point QR lock/tag", "Zero-energy photo verification", "Group lockout (hasp)", "Active & overdue isolation dashboard", "Complete audit trail", "Reverse-order release"],
+    },
+    kemudahan: {
+      id: "Petugas isolasi dipandu sistem, pengawas melihat status semua isolasi secara real-time, dan auditor mendapat jejak digital yang rapi — risiko energi tak terkendali turun drastis.",
+      en: "Isolation officers are guided by the system, supervisors see every isolation in real time, and auditors get a clean digital trail — uncontrolled-energy risk drops sharply.",
     },
     dasar: "OSHA 1910.147 · Permenaker 38/2016",
   },
@@ -58,13 +108,33 @@ const PROTOTIPE: Prototipe[] = [
     nama: { id: "Kalkulator Rekayasa K3", en: "HSE Engineering Calculator" },
     tema: { id: "Engineering Instrument", en: "Engineering Instrument" },
     sinyal: "#3FA37C",
-    deskripsi: {
-      id: "Empat instrumen hitung real-time: jarak bebas jatuh, dosis kebisingan terhadap NAB 85 dBA, iklim kerja ISBB terhadap tabel ambang batas, dan ventilasi ruang terbatas — lengkap dengan rumus dan dasar regulasinya.",
-      en: "Four real-time instruments: fall clearance, noise dose against the 85 dBA limit, WBGT heat stress against threshold tables, and confined-space ventilation — each with its formula and regulation basis.",
+    ringkas: {
+      id: "Empat instrumen hitung teknis K3 yang menjawab dalam hitungan detik, berdasar regulasi.",
+      en: "Four technical HSE instruments that answer in seconds, grounded in regulation.",
+    },
+    masalah: {
+      id: "Keputusan teknis K3 sering diambil dengan perkiraan: cukupkah jarak bebas jatuh dari ketinggian ini? Sudah melebihi NAB-kah paparan bising hari ini? Amankah iklim kerja untuk beban sedang? Hitungan manual lambat, rawan salah, dan jarang disertai dasar regulasinya saat ditanya auditor.",
+      en: "Technical HSE decisions are often made by gut feel: is this fall clearance enough? Has today's noise exposure exceeded the limit? Is this heat stress safe for moderate work? Manual calculation is slow, error-prone, and rarely cited when auditors ask.",
+    },
+    caraKerja: {
+      id: [
+        "Pilih instrumen: Fall Clearance, Dosis Kebisingan, Iklim Kerja ISBB, atau Ventilasi Ruang Terbatas.",
+        "Geser slider atau isi angka — hasil, status aman/melebihi, dan visualnya berubah real-time tanpa tombol hitung.",
+        "Baca rumus dan dasar regulasinya tepat di bawah hasil; salin ringkasan hasil untuk ditempel ke laporan atau JSA.",
+      ],
+      en: [
+        "Pick an instrument: Fall Clearance, Noise Dose, WBGT Heat Stress, or Confined-Space Ventilation.",
+        "Drag sliders or type values — result, safe/exceeded status, and visuals update in real time.",
+        "Read the formula and regulation basis under the result; copy the summary into reports or JSAs.",
+      ],
     },
     fitur: {
-      id: ["Fall clearance", "Dosis kebisingan", "ISBB / WBGT", "Ventilasi ruang terbatas"],
-      en: ["Fall clearance", "Noise dose", "WBGT heat stress", "Confined-space ventilation"],
+      id: ["Fall clearance + skema garis berskala", "Dosis bising multi-segmen + gauge", "ISBB dalam/luar ruang + tabel NAB", "Ventilasi ruang terbatas (ACH/debit)", "Status aman–peringatan–melebihi", "Rumus & dasar regulasi terbuka", "Salin hasil satu klik", "Angka raksasa tabular, terbaca di lapangan"],
+      en: ["Fall clearance + scaled line diagram", "Multi-segment noise dose + gauge", "Indoor/outdoor WBGT + limit table", "Confined-space ventilation (ACH/flow)", "Safe–warning–exceeded status", "Open formulas & regulation basis", "One-click result copy", "Giant tabular readouts for field use"],
+    },
+    kemudahan: {
+      id: "Petugas HSE mengambil keputusan teknis yang dapat dipertanggungjawabkan di tempat, tanpa membuka buku regulasi dan kalkulator terpisah — cepat, konsisten, dan terdokumentasi.",
+      en: "HSE officers make defensible technical decisions on the spot, without separate regulation books and calculators — fast, consistent, documented.",
     },
     dasar: "Permenaker 5/2018 · Permenaker 11/2023",
   },
@@ -74,13 +144,35 @@ const PROTOTIPE: Prototipe[] = [
     nama: { id: "SMK3 Self-Assessment", en: "SMK3 Self-Assessment" },
     tema: { id: "Audit Dossier", en: "Audit Dossier" },
     sinyal: "#B08A6A",
-    deskripsi: {
-      id: "Penilaian mandiri kriteria SMK3 per tingkat penerapan dengan penskoran otomatis, radar capaian lima elemen, daftar kesenjangan, catatan bukti objektif, dan laporan siap cetak untuk manajemen.",
-      en: "Self-assessment of SMK3 criteria by implementation tier with automatic scoring, a five-element radar profile, gap list, objective evidence notes, and a print-ready management report.",
+    ringkas: {
+      id: "Memotret kesiapan SMK3 perusahaan sebelum auditor eksternal datang.",
+      en: "A snapshot of SMK3 readiness before the external auditor arrives.",
+    },
+    masalah: {
+      id: "Banyak perusahaan baru tahu kesenjangan SMK3-nya saat audit eksternal, ketika temuan sudah menjadi ketidaksesuaian resmi. Penilaian mandiri dengan spreadsheet sulit dibaca manajemen: skor per elemen tidak terlihat, prioritas perbaikan tidak jelas.",
+      en: "Many companies discover their SMK3 gaps only during the external audit, when findings become official nonconformities. Spreadsheet self-assessments are hard for management to read: element scores and repair priorities stay invisible.",
+    },
+    caraKerja: {
+      id: [
+        "Pilih tingkat penilaian: Awal, Transisi, atau Lanjutan sesuai skala perusahaan.",
+        "Jawab kriteria per elemen (Terpenuhi / Sebagian / Belum) sambil mencatat bukti objektifnya.",
+        "Skor total, radar capaian lima elemen, dan daftar kesenjangan terhitung otomatis.",
+        "Cetak laporan ringkas untuk manajemen dengan rekomendasi prioritas dari elemen terlemah.",
+      ],
+      en: [
+        "Choose the assessment tier: Initial, Transitional, or Advanced, per company scale.",
+        "Answer criteria per element (Met / Partial / Not yet) with objective evidence notes.",
+        "Total score, five-element radar, and gap list compute automatically.",
+        "Print a management summary with priorities from the weakest element.",
+      ],
     },
     fitur: {
-      id: ["Tiga tingkat penilaian", "Radar capaian", "Daftar kesenjangan", "Cetak laporan"],
-      en: ["Three assessment tiers", "Radar profile", "Gap list", "Print report"],
+      id: ["Tiga tingkat PP 50/2012", "Kuesioner per elemen berkode kriteria", "Catatan bukti objektif", "Penskoran otomatis", "Radar capaian + garis target 85%", "Stempel skor kesiapan audit", "Daftar kesenjangan terurut", "Ekspor cetak bersih"],
+      en: ["Three PP 50/2012 tiers", "Per-element coded criteria", "Objective evidence notes", "Automatic scoring", "Radar profile + 85% target line", "Audit-readiness score stamp", "Sorted gap list", "Clean print export"],
+    },
+    kemudahan: {
+      id: "Tim K3 tahu persis elemen mana yang lemah dan apa yang harus diperbaiki lebih dulu, jauh sebelum audit — persiapan audit berubah dari panik menjadi terencana.",
+      en: "The HSE team knows exactly which element is weak and what to fix first, long before the audit — preparation becomes planned instead of panicked.",
     },
     dasar: "PP 50/2012",
   },
@@ -90,13 +182,35 @@ const PROTOTIPE: Prototipe[] = [
     nama: { id: "Incident Investigation Wizard", en: "Incident Investigation Wizard" },
     tema: { id: "Case File Forensik", en: "Forensic Case File" },
     sinyal: "#C0392B",
-    deskripsi: {
-      id: "Dari kronologi kartu bukti, pohon 5 Why bercabang sampai akar sistemik, peta faktor fishbone 6M yang tergambar otomatis, sampai CAPA tertutup — cara berpikir penyelidik, bukan pengisi formulir.",
-      en: "From evidence-card chronology and a branching 5-Why tree down to systemic roots, to an auto-drawn 6M fishbone and closed CAPAs — an investigator's way of thinking, not form-filling.",
+    ringkas: {
+      id: "Investigasi yang menggali sampai akar sistemik, bukan berhenti di 'pekerja ceroboh'.",
+      en: "Investigation that digs to systemic roots instead of stopping at 'worker carelessness'.",
+    },
+    masalah: {
+      id: "Investigasi insiden sering berhenti pada penyebab permukaan — pekerja ceroboh, kurang hati-hati — sehingga CAPA-nya hanya teguran dan pelatihan ulang. Insiden yang sama berulang karena akar sistemiknya (jadwal, desain area, pengawasan) tidak pernah tersentuh.",
+      en: "Incident investigations often stop at surface causes — careless worker, lack of attention — so CAPAs become warnings and retraining. The same incident repeats because systemic roots (schedules, area design, supervision) are never touched.",
+    },
+    caraKerja: {
+      id: [
+        "Susun kronologi dari kartu bukti berlabel nomor dan penanda jam kejadian.",
+        "Gali pohon 5 Why yang bisa bercabang; tandai simpul penyebab akar dan faktor kontribusi.",
+        "Petakan faktor ke fishbone 6M (Manusia, Mesin, Metode, Material, Lingkungan, Pengukuran) yang tergambar otomatis.",
+        "Rumuskan CAPA yang mengacu ke penyebab akar, pantau tenggatnya, lalu cetak laporan investigasi.",
+      ],
+      en: [
+        "Build the chronology from numbered evidence cards with event timestamps.",
+        "Grow a branching 5-Why tree; mark root causes and contributing factors.",
+        "Map factors onto an auto-drawn 6M fishbone (Man, Machine, Method, Material, Environment, Measurement).",
+        "Define CAPAs tied to root causes, track deadlines, and print the investigation report.",
+      ],
     },
     fitur: {
-      id: ["Kronologi bukti", "Pohon 5 Why", "Fishbone 6M", "CAPA & laporan"],
-      en: ["Evidence chronology", "5-Why tree", "6M fishbone", "CAPA & report"],
+      id: ["Kronologi kartu bukti", "Pohon 5 Why interaktif bercabang", "Pin penyebab akar", "Fishbone 6M otomatis (SVG)", "Tautan akar → fishbone → CAPA", "Pemantauan tenggat CAPA", "Laporan investigasi siap cetak", "Contoh kasus sampai akar sistemik"],
+      en: ["Evidence-card chronology", "Branching interactive 5-Why tree", "Root-cause pins", "Automatic 6M fishbone (SVG)", "Root → fishbone → CAPA links", "CAPA deadline tracking", "Print-ready investigation report", "Worked case to systemic roots"],
+    },
+    kemudahan: {
+      id: "Tim investigasi dipandu berpikir seperti penyelidik: setiap kesimpulan tertaut ke bukti dan akar, CAPA menyasar sistemnya — peluang insiden berulang turun nyata.",
+      en: "Investigation teams are guided to think like investigators: every conclusion links to evidence and roots, CAPAs target the system — repeat incidents drop for real.",
     },
     dasar: "PP 50/2012 · ISO 45001",
   },
@@ -106,13 +220,35 @@ const PROTOTIPE: Prototipe[] = [
     nama: { id: "AI Hazard Spotter", en: "AI Hazard Spotter" },
     tema: { id: "Vision Scan · Eksperimental", en: "Vision Scan · Experimental" },
     sinyal: "#E8939C",
-    deskripsi: {
-      id: "Demo eksperimental deteksi bahaya dari citra area kerja: bounding box berlabel, tingkat keyakinan, dan saran pengendalian mengikuti hierarki lima tingkat — manusia tetap penentu akhirnya.",
-      en: "Experimental hazard-detection demo from work-area imagery: labelled bounding boxes, confidence levels, and control suggestions along the five-tier hierarchy — the human stays the final judge.",
+    ringkas: {
+      id: "Mata kedua berbasis AI untuk membantu inspeksi visual area kerja.",
+      en: "An AI second pair of eyes assisting visual work-area inspection.",
+    },
+    masalah: {
+      id: "Inspeksi visual bergantung penuh pada ketajaman mata dan pengalaman petugas; bahaya seperti APD tidak lengkap, kabel terkelupas, atau akses terhalang mudah terlewat, terutama di area luas dan saat petugas lelah. Dokumentasi temuan pun sering tidak konsisten.",
+      en: "Visual inspection depends entirely on the officer's eyes and experience; missing PPE, damaged cables, or blocked access are easily missed across wide areas or when fatigued. Finding documentation is often inconsistent too.",
+    },
+    caraKerja: {
+      id: [
+        "Pilih foto contoh area kerja atau unggah citra area sendiri.",
+        "Tekan Pindai Bahaya: garis pindai menyapu, lalu bounding box muncul pada titik bahaya dengan label dan keyakinan.",
+        "Tinjau tiap temuan: tingkat risiko, alasan berbahaya, dan saran pengendalian mengikuti hierarki lima tingkat.",
+        "Beri umpan balik Tepat/Tidak Tepat — manusia tetap penentu akhir, AI hanya membantu melihat.",
+      ],
+      en: [
+        "Pick a sample work-area image or upload your own.",
+        "Press Scan: a scanline sweeps, then bounding boxes appear on hazards with labels and confidence.",
+        "Review each finding: risk level, why it matters, and controls along the five-tier hierarchy.",
+        "Give Right/Wrong feedback — humans stay the final judge; AI only helps see.",
+      ],
     },
     fitur: {
-      id: ["Pindai citra area", "Bounding box risiko", "Hierarki pengendalian", "Umpan balik tepat/tidak"],
-      en: ["Area image scan", "Risk bounding boxes", "Control hierarchy", "Right/wrong feedback"],
+      id: ["Tiga skenario area contoh", "Unggah citra sendiri", "Bounding box berlabel risiko", "Tingkat keyakinan deteksi", "Saran hierarki pengendalian 5 tingkat", "Sorot dua arah foto ↔ temuan", "Umpan balik tepat/tidak", "Label eksperimental yang jujur"],
+      en: ["Three sample area scenarios", "Upload your own image", "Risk-labelled bounding boxes", "Detection confidence levels", "Five-tier control suggestions", "Two-way photo ↔ finding highlight", "Right/wrong feedback", "Honest experimental labelling"],
+    },
+    kemudahan: {
+      id: "Inspeksi awal jadi lebih cepat dan konsisten, petugas pemula terbantu mengenali pola bahaya, dan temuan terdokumentasi rapi — dengan batas yang jelas bahwa ini alat bantu, bukan pengganti Ahli K3.",
+      en: "Initial inspection gets faster and more consistent, junior officers learn hazard patterns, and findings are neatly documented — with a clear boundary: an aid, not an HSE replacement.",
     },
     dasar: "Hierarki pengendalian PP 50/2012",
   },
@@ -120,6 +256,7 @@ const PROTOTIPE: Prototipe[] = [
 
 export function PrototipeSection({ lang }: { lang: "id" | "en" }) {
   const [aktif, setAktif] = useState<Prototipe | null>(null);
+  const [terbuka, setTerbuka] = useState<string | null>(null);
 
   useEffect(() => {
     if (!aktif) return;
@@ -138,7 +275,7 @@ export function PrototipeSection({ lang }: { lang: "id" | "en" }) {
     <section
       id="prototipe"
       aria-labelledby="prototipe-heading"
-      className="glass-obsidian bg-silk-sheen-panel mt-14 scroll-mt-24 overflow-hidden rounded-[10px] p-4 sm:mt-24 sm:p-8 lg:p-10"
+      className="glass-obsidian bg-silk-sheen-panel beam-border mt-14 scroll-mt-24 overflow-hidden rounded-[10px] p-4 sm:mt-24 sm:p-8 lg:p-10"
     >
       <div className="flex flex-col justify-between gap-5 border-b border-[#D5A7B1]/16 pb-6 lg:flex-row lg:items-end">
         <div>
@@ -161,8 +298,8 @@ export function PrototipeSection({ lang }: { lang: "id" | "en" }) {
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#DEBAC2]">
             {lang === "id"
-              ? "Enam prototipe interaktif yang saya rancang dan bangun sebagai fullstack developer berlatar Ahli K3: masing-masing dengan tema UI/UX sendiri, tetap dalam palet Velvet Bordeaux. Tangkapan layar HD asli dari build-nya — klik untuk memperbesar."
-              : "Six interactive prototypes I designed and built as a fullstack developer with an HSE background: each with its own UI/UX theme, all within the Velvet Bordeaux palette. True HD captures from the builds — click to enlarge."}
+              ? "Enam prototipe interaktif yang saya rancang dan bangun sebagai fullstack developer berlatar Ahli K3. Tiap prototipe dijelaskan lengkap: masalahnya, cara kerjanya, fiturnya, dan kemudahan yang diberikannya bagi HSE. Klik gambar untuk tangkapan 4K, atau coba demo live-nya."
+              : "Six interactive prototypes I designed and built as a fullstack developer with an HSE background. Each is explained in full: the problem, how it works, its features, and the ease it brings to HSE. Click an image for the 4K capture, or try the live demo."}
           </p>
         </div>
         <p className="shrink-0 font-mono text-[11px] uppercase tracking-[0.18em] text-[#D5A7B1]/70">
@@ -170,77 +307,143 @@ export function PrototipeSection({ lang }: { lang: "id" | "en" }) {
         </p>
       </div>
 
-      <div className="mt-8 grid gap-6 md:grid-cols-2 lg:gap-8">
-        {PROTOTIPE.map((p, i) => (
-          <article
-            key={p.slug}
-            className={`group overflow-hidden rounded-[10px] border border-[#D5A7B1]/16 bg-[#1B070D]/60 shadow-[inset_0_1px_0_rgba(246,236,238,.06),0_24px_60px_-28px_rgba(0,0,0,.8)] transition duration-300 hover:-translate-y-1 hover:border-[#D5A7B1]/32 ${i % 2 === 1 ? "md:mt-10" : ""}`}
-          >
-            <button
-              type="button"
-              onClick={() => setAktif(p)}
-              className="relative block w-full cursor-zoom-in overflow-hidden text-left"
-              aria-label={`${lang === "id" ? "Perbesar tangkapan" : "Enlarge capture"} ${p.nama[lang]}`}
-            >
-              <Parallax speed={0.03} max={10} mobileMax={4} className="will-change-transform">
-                <img
-                  src={`/images/prototipe/${p.slug}-1600.webp?v=px1`}
-                  srcSet={`/images/prototipe/${p.slug}-480.webp?v=px1 480w, /images/prototipe/${p.slug}-1600.webp?v=px1 1600w`}
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  alt={`${p.nama[lang]} — ${p.tema[lang]}`}
-                  loading="lazy"
-                  className="aspect-[16/10] w-full scale-[1.04] object-cover object-top"
-                />
-              </Parallax>
-              <span className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#1B070D]/85 to-transparent" />
-              <span
-                className="absolute left-3 top-3 rounded-[6px] border px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] backdrop-blur-sm"
-                style={{ color: p.sinyal, borderColor: `${p.sinyal}66`, background: "rgba(20,6,11,.78)" }}
-              >
-                {p.no} · {p.tema[lang]}
-              </span>
-              <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-[6px] bg-[#1B070D]/80 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#F6ECEE] opacity-0 backdrop-blur-sm transition duration-300 group-hover:opacity-100">
-                <Expand className="h-3 w-3" aria-hidden />
-                {lang === "id" ? "Perbesar" : "Enlarge"}
-              </span>
-            </button>
-
-            <div className="p-5 sm:p-6">
-              <h3 className="text-xl font-semibold leading-snug tracking-[-0.01em] text-[#FFF9FA] [font-family:Fraunces,Georgia,serif] sm:text-2xl">
-                {p.nama[lang]}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#DEBAC2]">{p.deskripsi[lang]}</p>
-              <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={lang === "id" ? "Fitur utama" : "Key features"}>
-                {p.fitur[lang].map((f) => (
-                  <li
-                    key={f}
-                    className="rounded-[6px] border border-[#D5A7B1]/18 bg-[#59202F]/35 px-2 py-1 text-[11px] font-medium text-[#EAD7DC]"
-                  >
-                    {f}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#D5A7B1]/12 pt-4">
-                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#D5A7B1]/75">
-                  {lang === "id" ? "Dasar" : "Basis"} · {p.dasar}
-                </p>
-                <a
-                  href={`https://prototipe-hse-rizki.vercel.app/${p.slug}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-[8px] px-3.5 py-2 text-xs font-semibold text-[#1B070D] shadow-[0_10px_24px_-10px_rgba(213,167,177,.55)] transition duration-300 hover:-translate-y-0.5"
-                  style={{ background: `linear-gradient(135deg, #F6ECEE, ${p.sinyal})` }}
+      <div className="mt-10 flex flex-col gap-12 lg:gap-16">
+        {PROTOTIPE.map((p, i) => {
+          const genap = i % 2 === 1;
+          const buka = terbuka === p.slug;
+          return (
+            <BlurFade key={p.slug} inView offset={22}>
+              <article className="group relative">
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute -top-8 select-none font-mono text-[88px] font-bold leading-none text-[#D5A7B1]/10 transition duration-500 group-hover:text-[#D5A7B1]/18 sm:text-[120px]"
+                  style={genap ? { right: 0 } : { left: 0 }}
                 >
-                  <Play className="h-3.5 w-3.5" strokeWidth={2.4} aria-hidden />
-                  {lang === "id" ? "Coba Demo Live" : "Try Live Demo"}
-                </a>
-              </div>
-            </div>
-          </article>
-        ))}
+                  {p.no}
+                </span>
+                <div className={`relative grid items-start gap-6 lg:grid-cols-12 lg:gap-10 ${genap ? "" : ""}`}>
+                  {/* Gambar */}
+                  <div className={`lg:col-span-7 ${genap ? "lg:order-2" : ""}`}>
+                    <button
+                      type="button"
+                      onClick={() => setAktif(p)}
+                      className="relative block w-full cursor-zoom-in overflow-hidden rounded-[10px] border border-[#D5A7B1]/18 text-left shadow-[inset_0_1px_0_rgba(246,236,238,.06),0_32px_70px_-28px_rgba(0,0,0,.85)] transition duration-500 hover:-translate-y-1.5 hover:border-[#D5A7B1]/38"
+                      aria-label={`${lang === "id" ? "Perbesar tangkapan" : "Enlarge capture"} ${p.nama[lang]}`}
+                    >
+                      <Parallax speed={0.035} max={12} mobileMax={5} className="will-change-transform">
+                        <img
+                          src={`/images/prototipe/${p.slug}-1600.webp?v=px1`}
+                          srcSet={`/images/prototipe/${p.slug}-480.webp?v=px1 480w, /images/prototipe/${p.slug}-1600.webp?v=px1 1600w`}
+                          sizes="(max-width: 1024px) 100vw, 58vw"
+                          alt={`${p.nama[lang]} — ${p.tema[lang]}`}
+                          loading="lazy"
+                          className="aspect-[16/10] w-full scale-[1.05] object-cover object-top transition duration-700 group-hover:scale-[1.09]"
+                        />
+                      </Parallax>
+                      <span className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#1B070D]/88 to-transparent" />
+                      <span
+                        className="absolute left-3 top-3 rounded-[6px] border px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] backdrop-blur-sm"
+                        style={{ color: p.sinyal, borderColor: `${p.sinyal}66`, background: "rgba(20,6,11,.78)" }}
+                      >
+                        {p.no} · {p.tema[lang]}
+                      </span>
+                      <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-[6px] bg-[#1B070D]/80 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#F6ECEE] opacity-0 backdrop-blur-sm transition duration-300 group-hover:opacity-100">
+                        <Expand className="h-3 w-3" aria-hidden />
+                        {lang === "id" ? "Perbesar 4K" : "Enlarge 4K"}
+                      </span>
+                      <span
+                        aria-hidden
+                        className="absolute bottom-0 left-0 h-[3px] w-0 transition-all duration-700 group-hover:w-full"
+                        style={{ background: `linear-gradient(90deg, transparent, ${p.sinyal}, transparent)` }}
+                      />
+                    </button>
+                  </div>
+
+                  {/* Teks */}
+                  <div className={`lg:col-span-5 ${genap ? "lg:order-1" : ""}`}>
+                    <p className="font-mono text-[11px] uppercase tracking-[0.2em]" style={{ color: p.sinyal }}>
+                      {lang === "id" ? "Prototipe" : "Prototype"} {p.no} — {p.tema[lang]}
+                    </p>
+                    <h3 className="mt-2 text-2xl font-semibold leading-tight text-[#FFF9FA] [font-family:Fraunces,Georgia,serif] sm:text-3xl">
+                      {p.nama[lang]}
+                    </h3>
+                    <p className="mt-2 text-base font-medium leading-relaxed text-[#F6ECEE]">{p.ringkas[lang]}</p>
+                    <p className="mt-3 text-sm leading-relaxed text-[#DEBAC2]">{p.masalah[lang]}</p>
+
+                    <div
+                      className="mt-5 overflow-hidden rounded-[10px] border border-[#D5A7B1]/14 bg-[#1B070D]/55 transition-all duration-500"
+                      style={{ maxHeight: buka ? 1400 : 0, opacity: buka ? 1 : 0, borderWidth: buka ? 1 : 0 }}
+                    >
+                      <div className="p-5">
+                        <h4 className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#D5A7B1]/85">
+                          {lang === "id" ? "Cara Kerja" : "How It Works"}
+                        </h4>
+                        <ol className="mt-2.5 flex flex-col gap-2">
+                          {p.caraKerja[lang].map((langkah, j) => (
+                            <li key={j} className="flex gap-2.5 text-sm leading-relaxed text-[#EAD7DC]">
+                              <span
+                                className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border font-mono text-[10px] font-bold"
+                                style={{ color: p.sinyal, borderColor: `${p.sinyal}77` }}
+                              >
+                                {j + 1}
+                              </span>
+                              {langkah}
+                            </li>
+                          ))}
+                        </ol>
+                        <h4 className="mt-5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#D5A7B1]/85">
+                          {lang === "id" ? "Fitur Lengkap" : "Full Features"}
+                        </h4>
+                        <ul className="mt-2.5 grid gap-1.5 sm:grid-cols-2">
+                          {p.fitur[lang].map((f) => (
+                            <li key={f} className="flex items-start gap-2 text-[13px] leading-snug text-[#DEBAC2]">
+                              <span aria-hidden className="mt-[7px] h-1 w-1 shrink-0 rounded-full" style={{ background: p.sinyal }} />
+                              {f}
+                            </li>
+                          ))}
+                        </ul>
+                        <h4 className="mt-5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#D5A7B1]/85">
+                          {lang === "id" ? "Kemudahan bagi HSE" : "Ease for HSE"}
+                        </h4>
+                        <p className="mt-2 text-sm leading-relaxed text-[#EAD7DC]">{p.kemudahan[lang]}</p>
+                      </div>
+                    </div>
+
+                    <div className="mt-5 flex flex-wrap items-center gap-2.5">
+                      <a
+                        href={`https://prototipe-hse-rizki.vercel.app/${p.slug}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-[8px] px-4 py-2.5 text-sm font-semibold text-[#1B070D] shadow-[0_12px_28px_-10px_rgba(213,167,177,.55)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_34px_-10px_rgba(213,167,177,.7)]"
+                        style={{ background: `linear-gradient(135deg, #F6ECEE, ${p.sinyal})` }}
+                      >
+                        <Play className="h-4 w-4" strokeWidth={2.4} aria-hidden />
+                        {lang === "id" ? "Coba Demo Live" : "Try Live Demo"}
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => setTerbuka(buka ? null : p.slug)}
+                        aria-expanded={buka}
+                        className="inline-flex items-center gap-1.5 rounded-[8px] border border-[#D5A7B1]/28 bg-[#59202F]/35 px-4 py-2.5 text-sm font-medium text-[#F6ECEE] transition duration-300 hover:-translate-y-0.5 hover:border-[#D5A7B1]/50"
+                      >
+                        {buka
+                          ? lang === "id" ? "Tutup Penjelasan" : "Close Explanation"
+                          : lang === "id" ? "Penjelasan Lengkap" : "Full Explanation"}
+                        <ChevronDown className={`h-4 w-4 transition duration-300 ${buka ? "rotate-180" : ""}`} aria-hidden />
+                      </button>
+                    </div>
+                    <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.16em] text-[#D5A7B1]/70">
+                      {lang === "id" ? "Dasar" : "Basis"} · {p.dasar} · React · Tailwind
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </BlurFade>
+          );
+        })}
       </div>
 
-      <p className="mt-8 text-center font-mono text-[11px] uppercase tracking-[0.18em] text-[#D5A7B1]/65">
+      <p className="mt-12 text-center font-mono text-[11px] uppercase tracking-[0.18em] text-[#D5A7B1]/65">
         {lang === "id"
           ? "Prototipe portofolio — demo interaktif, bukan pengganti penilaian Ahli K3"
           : "Portfolio prototypes — interactive demos, not a substitute for HSE professional judgement"}
