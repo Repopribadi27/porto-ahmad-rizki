@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, MessagesSquare } from "lucide-react";
 
 import { HERO_QUERIES, type Lang } from "@/data/portfolioData";
+import { BorderBeam } from "@/components/ui/border-beam";
 
 interface QueryConsoleProps {
   lang: Lang;
@@ -150,6 +151,13 @@ export function QueryConsole({ lang, onContact }: QueryConsoleProps) {
 
         <div className="lg:col-span-7">
           <div className="glass-obsidian relative overflow-hidden rounded-[10px]">
+            <BorderBeam
+              size={180}
+              duration={11}
+              borderWidth={1.5}
+              colorFrom="rgba(255,255,255,0.75)"
+              colorTo="rgba(255,255,255,0)"
+            />
 
             <div className="relative flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3">
               <div className="flex min-w-0 items-center gap-2">

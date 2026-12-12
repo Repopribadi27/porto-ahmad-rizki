@@ -33,6 +33,7 @@ import { EndorsementCarousel } from "@/components/bento/EndorsementCarousel";
 import { CaseStudiesSection } from "@/components/bento/CaseStudiesSection";
 import { MetricsBand } from "@/components/bento/MetricsBand";
 import { SectionRail, type RailSection } from "@/components/SectionRail";
+import { BorderBeam } from "@/components/ui/border-beam";
 
 const QueryConsole = lazy(() =>
   import("@/components/bento/QueryConsole").then((m) => ({ default: m.QueryConsole }))
@@ -675,6 +676,7 @@ export default function App() {
 
           {/* CONTINUOUS REGULATORY STANDARDS MARQUEE RIBBON */}
           <div className="glass-obsidian relative mt-14 overflow-hidden rounded-[8px] py-3 md:mt-16">
+            <BorderBeam size={90} duration={9} colorFrom="rgba(255,255,255,0.95)" colorTo="rgba(255,255,255,0.05)" />
             <Marquee pauseOnHover className="[--duration:38s] [--gap:2.25rem]">
               {MARQUEE_SAFETY_STANDARDS.map((item) => (
                 <div
