@@ -456,9 +456,24 @@ export default function App() {
                 <BlurFade delay={0.21} offset={10}>
                 <p className="mt-3 max-w-[56ch] text-sm leading-relaxed text-[#E2C2CA] [text-wrap:pretty] sm:mt-4 sm:text-base">
                   {lang === "id"
-                    ? "Ahmad Rizki Syah Putra, S.T. — Ahli K3 Umum Kemenaker RI & S1 Teknik Sipil dengan kompetensi pengendalian risiko IBPR/HIRADC, Izin Kerja (PTW), audit SMK3 PP 50/2012, serta pencipta platform Tools K3 (18 modul) untuk kebutuhan operasional HSE modern lintas industri."
-                    : "Ahmad Rizki Syah Putra, B.Eng. — Accredited AK3U Kemenaker RI OHS Specialist uniting HIRADC risk engineering, High-Risk PTW governance, SMK3 PP 50/2012 audits, and the self-built 18-module Tools K3 web platform."}
+                    ? "Ahmad Rizki Syah Putra, S.T. — Ahli K3 Umum & fullstack developer. S1 Teknik Sipil dengan kompetensi IBPR/HIRADC, Izin Kerja (PTW), dan audit SMK3 PP 50/2012, sekaligus pencipta platform Tools K3 (18 modul) dan 6 prototipe tools HSE interaktif untuk digitalisasi keselamatan kerja."
+                    : "Ahmad Rizki Syah Putra, B.Eng. — HSE specialist and fullstack developer uniting HIRADC risk engineering, high-risk PTW governance, SMK3 PP 50/2012 audits, the self-built 18-module Tools K3 platform, and six interactive HSE tool prototypes."}
                 </p>
+                </BlurFade>
+
+
+                <BlurFade delay={0.25} offset={10}>
+                {/* Strip Skill Menonjol — HSE x Fullstack */}
+                <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={lang === "id" ? "Keahlian menonjol" : "Standout skills"}>
+                  {(lang === "id"
+                    ? ["IBPR / HIRADC", "SMK3 PP 50/2012", "Izin Kerja (PTW)", "React · TypeScript", "Supabase · Vercel", "Digitalisasi K3"]
+                    : ["HIRADC Risk", "SMK3 PP 50/2012", "Permit to Work", "React · TypeScript", "Supabase · Vercel", "HSE Digitalisation"]
+                  ).map((skill) => (
+                    <li key={skill} className="rounded-[6px] border border-[#D5A7B1]/22 bg-[#59202F]/40 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#EAD7DC]">
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
                 </BlurFade>
 
                 <BlurFade delay={0.29} offset={10}>
