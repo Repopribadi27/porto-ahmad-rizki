@@ -439,7 +439,7 @@ export function ResumeBriefModal({
               <div className="flex items-start justify-between gap-4 border-b border-[#D5A7B1]/16 pb-5">
                 <div className="flex items-center gap-4">
                   <img
-                    src="/images/ahmad-hse-front.webp"
+                    src="/images/ahmad-hse-front.webp?v=studio2"
                     alt="Ahmad Rizki Syah Putra, S.T."
 width={320}
                     height={400}

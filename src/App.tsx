@@ -566,7 +566,7 @@ export default function App() {
                   <div className="mb-3 flex items-center gap-3 px-2 pt-0.5">
                     <div className="h-12 w-12 shrink-0 overflow-hidden rounded-[8px] border border-[#D5A7B1]/35 bg-[#260C14] shadow-sm">
                       <img
-                        src="/images/ahmad-hse-front.webp"
+                        src="/images/ahmad-hse-front.webp?v=studio2"
                         alt="Ahmad Rizki Syah Putra, S.T."
                         width={682}
                         height={1024}
