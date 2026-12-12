@@ -399,7 +399,7 @@ export default function App() {
           className="relative z-10 mx-auto w-full max-w-[1160px] overflow-x-clip px-4 pt-4 focus:outline-none sm:px-6 sm:pt-8 lg:px-8 lg:pt-12"
         >
           {/* SECTION 1: EDITORIAL HERO + SIGNATURE GARNET LIQUID GLASS WIDGET */}
-          <section ref={heroRef} aria-labelledby="hero-heading" className="relative" onPointerMove={handleHeroPointer}>
+          <section ref={heroRef} aria-labelledby="hero-heading" className="glass-obsidian relative px-5 py-8 sm:px-8 lg:px-10" onPointerMove={handleHeroPointer}>
             <motion.div aria-hidden="true" style={{ y: blobY1 }} className="pointer-events-none absolute top-[-90px] left-[-120px] h-[340px] w-[340px]">
               <div className="aurora-blob inset-0 h-full w-full bg-white/[0.055]" />
             </motion.div>
@@ -679,7 +679,7 @@ export default function App() {
           </section>
 
           {/* Strip status ala command center K3Tools — data, bukan dekorasi */}
-          <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-2 border-y border-white/10 py-3.5 font-mono text-[11px] tracking-wide text-[#A8ADB6] md:mt-16">
+          <div className="glass-obsidian mt-12 flex flex-wrap items-center gap-x-6 gap-y-2 px-5 py-4 font-mono text-[11px] tracking-wide text-[#A8ADB6] md:mt-16">
             <span className="flex items-center gap-2 text-[#E6E7E9]">
               <span aria-hidden className="pulse-dot inline-block h-2 w-2 rounded-full bg-emerald-400" />
               {lang === "id" ? "Siap kerja HSE" : "Ready for HSE work"}
@@ -852,7 +852,7 @@ export default function App() {
         </main>
 
         {/* SECTION 15: CLOSING BORDEAUX SILK STUDIO CTA + 4-COL FOOTER + TRANSPARENT WATERMARK */}
-        <footer className="bg-silk-sheen-panel relative mt-20 overflow-hidden border-t border-[#A8ADB6]/18 pt-20 pb-[env(safe-area-inset-bottom,0px)] md:mt-24">
+        <footer className="glass-obsidian relative mt-20 overflow-hidden px-5 pt-14 sm:px-8 pb-[env(safe-area-inset-bottom,0px)] md:mt-24">
           <div className="mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-8">
             <Parallax speed={0.03} max={10} mobileMax={0} className="mx-auto max-w-xl text-center">
               <h2 className="text-3xl font-normal tracking-[-0.03em] text-[#C4C9D1] [text-wrap:balance] sm:text-4xl">

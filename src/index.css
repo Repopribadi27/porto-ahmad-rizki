@@ -891,3 +891,37 @@ button:active, a:active {
     border-radius: 20px;
   }
 }
+
+/* Semua foto & elemen terbungkus kaca: bingkai kaca pada gambar */
+main img {
+  background: linear-gradient(155deg, rgba(230,231,233,0.14), rgba(23,26,33,0.30));
+  border: 1px solid rgba(230,231,233,0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.25),
+    0 20px 44px -22px rgba(0,0,0,0.8);
+}
+main figure {
+  background: linear-gradient(155deg, rgba(230,231,233,0.08), rgba(11,13,17,0.36));
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(230,231,233,0.13);
+  border-radius: 18px;
+  padding: 10px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.20), 0 24px 52px -26px rgba(0,0,0,0.85);
+}
+main figure img { border: none; box-shadow: none; background: transparent; }
+
+/* Seksi yang terlewat dari slab kaca + napas vertikal slab */
+#senter, #sistem {
+  background: linear-gradient(155deg, rgba(230,231,233,0.08) 0%, rgba(23,26,33,0.34) 44%, rgba(6,7,9,0.50) 100%);
+  backdrop-filter: blur(22px) saturate(148%);
+  -webkit-backdrop-filter: blur(22px) saturate(148%);
+  border: 1px solid rgba(230,231,233,0.15);
+  border-radius: 24px;
+  box-shadow: 0 32px 72px -28px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.28);
+  padding: clamp(20px, 4vw, 44px) clamp(16px, 3.5vw, 40px);
+}
+#keahlian, #kredensial, #angka, #lapangan, #karya, #prototipe, #lapis, #lembar, #faq, #profil {
+  padding-top: clamp(20px, 4vw, 44px);
+  padding-bottom: clamp(20px, 4vw, 44px);
+}
