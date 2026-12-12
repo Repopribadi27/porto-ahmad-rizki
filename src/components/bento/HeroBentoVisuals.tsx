@@ -22,9 +22,9 @@ export function HeroBentoVisuals({ lang, onSelectScenario }: Props) {
       <button
         type="button"
         onClick={() => onSelectScenario?.(0)}
-        className="group glass-obsidian hover-lift pressable flex w-[84vw] max-w-[340px] shrink-0 snap-start flex-col rounded-[28px] p-3.5 text-left md:w-auto md:max-w-none"
+        className="group glass-obsidian hover-lift pressable flex w-[84vw] max-w-[340px] shrink-0 snap-start flex-col rounded-[10px] p-3.5 text-left md:w-auto md:max-w-none"
       >
-        <div className="bg-silk-sheen-panel relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-[20px] border border-[#D5A7B1]/18 p-4">
+        <div className="bg-silk-sheen-panel relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-[10px] border border-[#D5A7B1]/18 p-4">
           <div className="relative z-10 w-full max-w-[245px] space-y-2.5 transition-transform duration-500 group-hover:scale-[1.03]">
             <div className="glass-inner flex items-center justify-between rounded-xl px-3 py-2.5">
               <div className="flex items-center gap-2.5">
@@ -40,7 +40,7 @@ export function HeroBentoVisuals({ lang, onSelectScenario }: Props) {
                   </div>
                 </div>
               </div>
-              <span className="rounded-full bg-[#F6ECEE] px-2 py-0.5 font-mono text-[10px] font-bold text-[#2A0E16]">
+              <span className="rounded-[10px] bg-[#F6ECEE] px-2 py-0.5 font-mono text-[10px] font-bold text-[#2A0E16]">
                 PASS
               </span>
             </div>
@@ -86,9 +86,9 @@ export function HeroBentoVisuals({ lang, onSelectScenario }: Props) {
       <button
         type="button"
         onClick={() => onSelectScenario?.(1)}
-        className="group glass-obsidian hover-lift pressable flex w-[84vw] max-w-[340px] shrink-0 snap-start flex-col rounded-[28px] p-3.5 text-left md:w-auto md:max-w-none"
+        className="group glass-obsidian hover-lift pressable flex w-[84vw] max-w-[340px] shrink-0 snap-start flex-col rounded-[10px] p-3.5 text-left md:w-auto md:max-w-none"
       >
-        <div className="bg-silk-sheen-panel relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-[20px] border border-[#D5A7B1]/18 p-4">
+        <div className="bg-silk-sheen-panel relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-[10px] border border-[#D5A7B1]/18 p-4">
           <div className="relative z-10 w-full max-w-[245px] transition-transform duration-500 group-hover:scale-[1.03]">
             <div className="glass-inner rounded-xl p-3">
               <div className="flex items-center justify-between border-b border-[#D5A7B1]/18 pb-2">
@@ -145,10 +145,10 @@ export function HeroBentoVisuals({ lang, onSelectScenario }: Props) {
       <button
         type="button"
         onClick={() => onSelectScenario?.(2)}
-        className="group glass-obsidian hover-lift pressable flex w-[84vw] max-w-[340px] shrink-0 snap-start flex-col rounded-[28px] p-3.5 text-left md:w-auto md:max-w-none"
+        className="group glass-obsidian hover-lift pressable flex w-[84vw] max-w-[340px] shrink-0 snap-start flex-col rounded-[10px] p-3.5 text-left md:w-auto md:max-w-none"
       >
-        <div className="bg-silk-sheen-panel relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-[20px] border border-[#D5A7B1]/18 p-2.5">
-          <div className="relative h-full w-full overflow-hidden rounded-[14px] border border-[#D5A7B1]/25 bg-[#1B070D] shadow-beautiful-md">
+        <div className="bg-silk-sheen-panel relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-[10px] border border-[#D5A7B1]/18 p-2.5">
+          <div className="relative h-full w-full overflow-hidden rounded-[8px] border border-[#D5A7B1]/25 bg-[#1B070D] shadow-beautiful-md">
             <img
               src="/images/tools-k3/01-dashboard-dark-4k.webp?v=bx2"
               alt="Tools K3 — Platform 18 Modul HSE"

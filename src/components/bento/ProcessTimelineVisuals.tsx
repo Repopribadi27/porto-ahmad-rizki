@@ -99,7 +99,7 @@ export function ProcessTimelineVisuals({
           const textColumn = (
             <div className={isEvenVisualLeft ? "lg:pl-14" : "lg:pr-14"}>
               <div className="flex items-center gap-2.5">
-                <span className="rounded-full bg-[#F6ECEE] px-2.5 py-0.5 font-mono text-xs font-bold text-[#2A0E16]">
+                <span className="rounded-[10px] bg-[#F6ECEE] px-2.5 py-0.5 font-mono text-xs font-bold text-[#2A0E16]">
                   {stage.step}
                 </span>
                 <h3 className="text-xl font-semibold tracking-tight text-[#FFF9FA] sm:text-2xl">
@@ -125,9 +125,9 @@ export function ProcessTimelineVisuals({
           const renderVisualStudio = () => {
             if (stage.key === "discover") {
               return (
-                <div className="glass-obsidian bg-silk-sheen-panel relative flex min-h-[260px] items-center justify-center overflow-hidden rounded-[28px] p-5 sm:p-6">
+                <div className="glass-obsidian bg-silk-sheen-panel relative flex min-h-[260px] items-center justify-center overflow-hidden rounded-[10px] p-5 sm:p-6">
                   <div className="relative z-10 w-full max-w-[330px]">
-                    <div className="glass-inner rounded-2xl p-4">
+                    <div className="glass-inner rounded-[8px] p-4">
                       <div className="flex items-center justify-between border-b border-[#D5A7B1]/16 pb-2.5">
                         <span className="text-xs font-semibold text-[#FFF9FA]">
                           RKS &amp; Site Inspection Map
@@ -155,7 +155,7 @@ export function ProcessTimelineVisuals({
                           <span className="text-[11px] font-medium text-[#EAD7DC]">
                             {lang === "id" ? "Ekstrak Klausul SMKK & SOP" : "Extracted SMKK & SOP Gates"}
                           </span>
-                          <span className="rounded-full bg-[#F6ECEE] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#2A0E16]">
+                          <span className="rounded-[10px] bg-[#F6ECEE] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#2A0E16]">
                             VERIFIED
                           </span>
                         </div>
@@ -168,8 +168,8 @@ export function ProcessTimelineVisuals({
 
             if (stage.key === "design") {
               return (
-                <div className="glass-obsidian bg-silk-sheen-panel relative overflow-hidden rounded-[28px] p-4 sm:p-5">
-                  <div className="glass-inner rounded-2xl p-4 sm:p-5">
+                <div className="glass-obsidian bg-silk-sheen-panel relative overflow-hidden rounded-[10px] p-4 sm:p-5">
+                  <div className="glass-inner rounded-[8px] p-4 sm:p-5">
                     <div className="no-scrollbar flex snap-x gap-1.5 overflow-x-auto pb-1" role="tablist" aria-label="HIRADC Scenario Tabs">
                       {SHOWCASE_SCENARIOS.map((sc, sIdx) => {
                         const active = scenarioIdx === sIdx;
@@ -180,7 +180,7 @@ export function ProcessTimelineVisuals({
                             role="tab"
                             aria-selected={active}
                             onClick={() => onSelectScenario(sIdx)}
-                            className={`pressable min-h-[34px] shrink-0 snap-start rounded-full px-3 text-[11px] font-semibold whitespace-nowrap transition-colors ${
+                            className={`pressable min-h-[34px] shrink-0 snap-start rounded-[10px] px-3 text-[11px] font-semibold whitespace-nowrap transition-colors ${
                               active
                                 ? "bg-[#F6ECEE] text-[#2A0E16] shadow-xs"
                                 : "glass-pill-dark"
@@ -296,14 +296,14 @@ export function ProcessTimelineVisuals({
 
             if (stage.key === "develop") {
               return (
-                <div className="glass-obsidian bg-silk-sheen-panel relative flex min-h-[260px] items-center justify-center overflow-hidden rounded-[28px] p-5">
-                  <div className="glass-inner relative z-10 w-full max-w-[360px] overflow-hidden rounded-2xl">
+                <div className="glass-obsidian bg-silk-sheen-panel relative flex min-h-[260px] items-center justify-center overflow-hidden rounded-[10px] p-5">
+                  <div className="glass-inner relative z-10 w-full max-w-[360px] overflow-hidden rounded-[8px]">
                     <div className="flex items-center justify-between border-b border-[#D5A7B1]/16 bg-[#59202F]/25 px-4 py-2.5">
                       <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold text-[#F6ECEE]">
                         <Terminal className="h-3.5 w-3.5 text-[#D5A7B1]" strokeWidth={1.9} />
                         audit_rks_p2h.py
                       </span>
-                      <span className="rounded-full bg-[#F6ECEE] px-2 py-0.5 font-mono text-[9px] font-bold text-[#2A0E16]">
+                      <span className="rounded-[10px] bg-[#F6ECEE] px-2 py-0.5 font-mono text-[9px] font-bold text-[#2A0E16]">
                         PYTHON + LLM
                       </span>
                     </div>
@@ -326,8 +326,8 @@ export function ProcessTimelineVisuals({
             }
 
             return (
-              <div className="glass-obsidian bg-silk-sheen-panel relative overflow-hidden rounded-[28px] p-5">
-                <div className="glass-inner rounded-2xl p-5">
+              <div className="glass-obsidian bg-silk-sheen-panel relative overflow-hidden rounded-[10px] p-5">
+                <div className="glass-inner rounded-[8px] p-5">
                   <div className="flex items-center justify-between border-b border-[#D5A7B1]/16 pb-3">
                     <div>
                       <div className="font-mono text-[10px] font-semibold text-[#D5A7B1]">

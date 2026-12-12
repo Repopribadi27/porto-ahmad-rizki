@@ -2,7 +2,6 @@ import { useRef, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, MessagesSquare } from "lucide-react";
 
-import { BorderBeam } from "@/components/ui/border-beam";
 import { HERO_QUERIES, type Lang } from "@/data/portfolioData";
 
 interface QueryConsoleProps {
@@ -62,7 +61,7 @@ export function QueryConsole({ lang, onContact }: QueryConsoleProps) {
     <section id="tanya" aria-labelledby="tanya-heading" className="mt-16 scroll-mt-24 md:mt-24">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div className="min-w-0">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.07] px-3 py-1 font-mono text-[10px] font-semibold tracking-wider text-[#D4D4D8] uppercase">
+          <span className="inline-flex items-center gap-1.5 rounded-[10px] border border-white/15 bg-white/[0.07] px-3 py-1 font-mono text-[10px] font-semibold tracking-wider text-[#D4D4D8] uppercase">
             <MessagesSquare className="h-3 w-3" strokeWidth={2} aria-hidden="true" />
             {lang === "id" ? "Tanya-Jawab Rekruter" : "Recruiter Q&A"}
           </span>
@@ -112,7 +111,7 @@ export function QueryConsole({ lang, onContact }: QueryConsoleProps) {
                 aria-controls={`tanya-panel-${item.id}`}
                 tabIndex={isActive ? 0 : -1}
                 onClick={() => setActiveIdx(idx)}
-                className={`group relative overflow-hidden rounded-[18px] border px-4 py-3.5 text-left transition-colors duration-300 ${
+                className={`group relative overflow-hidden rounded-[10px] border px-4 py-3.5 text-left transition-colors duration-300 ${
                   isActive
                     ? "border-white/20 text-white"
                     : "border-white/10 text-[#A1A1AA] hover:border-white/20 hover:text-white"
@@ -123,7 +122,7 @@ export function QueryConsole({ lang, onContact }: QueryConsoleProps) {
                     aria-hidden="true"
                     layoutId="tanya-active-panel"
                     transition={{ duration: 0.3, ease: EASE_OUT }}
-                    className="absolute inset-0 rounded-[18px] bg-white/[0.09]"
+                    className="absolute inset-0 rounded-[10px] bg-white/[0.09]"
                   />
                 ) : null}
 
@@ -150,14 +149,7 @@ export function QueryConsole({ lang, onContact }: QueryConsoleProps) {
         </div>
 
         <div className="lg:col-span-7">
-          <div className="glass-obsidian relative overflow-hidden rounded-[22px]">
-            <BorderBeam
-              size={180}
-              duration={11}
-              borderWidth={1.5}
-              colorFrom="rgba(255,255,255,0.75)"
-              colorTo="rgba(255,255,255,0)"
-            />
+          <div className="glass-obsidian relative overflow-hidden rounded-[10px]">
 
             <div className="relative flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3">
               <div className="flex min-w-0 items-center gap-2">
@@ -171,7 +163,7 @@ export function QueryConsole({ lang, onContact }: QueryConsoleProps) {
                   {active ? active.id.replace(/-/g, "_") : "ringkasan"}
                 </span>
               </div>
-              <span className="shrink-0 rounded-full border border-white/15 bg-white/[0.07] px-2 py-0.5 font-mono text-[9.5px] font-semibold tracking-wider text-[#D4D4D8] uppercase">
+              <span className="shrink-0 rounded-[10px] border border-white/15 bg-white/[0.07] px-2 py-0.5 font-mono text-[9.5px] font-semibold tracking-wider text-[#D4D4D8] uppercase">
                 AK3U
               </span>
             </div>
@@ -205,7 +197,7 @@ export function QueryConsole({ lang, onContact }: QueryConsoleProps) {
             <button
               type="button"
               onClick={onContact}
-              className="pressable glass-pill-dark mt-3 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold sm:w-auto"
+              className="pressable glass-pill-dark mt-3 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[10px] px-5 text-sm font-semibold sm:w-auto"
             >
               {lang === "id" ? "Tanyakan kebutuhan K3 Anda" : "Ask about your K3 needs"}
               <ArrowUpRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />

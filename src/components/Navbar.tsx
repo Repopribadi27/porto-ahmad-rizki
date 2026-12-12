@@ -103,7 +103,7 @@ export function Navbar({
   return (
     <header className="sticky top-0 z-40 px-3 pt-[max(0.65rem,env(safe-area-inset-top))] sm:px-6 sm:pt-3.5">
       <div
-        className={`relative mx-auto overflow-hidden rounded-full border transition-all duration-300 ease-out backdrop-blur-2xl ${
+        className={`relative mx-auto overflow-hidden rounded-[12px] border transition-all duration-300 ease-out backdrop-blur-xl ${
           scrolled
             ? "max-w-[1040px] border-[#D5A7B1]/25 bg-[#240B12]/82 px-3 py-1.5 shadow-beautiful-lg sm:px-5"
             : "max-w-[1140px] border-[#D5A7B1]/18 bg-[#2A0E16]/68 px-3 py-1.5 shadow-beautiful-md sm:px-5"
@@ -148,7 +148,7 @@ export function Navbar({
                     handleLinkClick(item.id);
                   }}
                   aria-current={isActive ? "true" : undefined}
-                  className={`relative inline-flex h-9 items-center justify-center rounded-full px-[clamp(5px,0.9vw,11px)] text-xs font-medium whitespace-nowrap transition-colors ${
+                  className={`relative inline-flex h-9 items-center justify-center rounded-[10px] px-[clamp(5px,0.9vw,11px)] text-xs font-medium whitespace-nowrap transition-colors ${
                     isActive ? "text-[#FFF9FA]" : "text-[#DEBAC2] hover:text-[#F6ECEE]"
                   }`}
                 >
@@ -180,7 +180,7 @@ export function Navbar({
             <button
               type="button"
               onClick={onOpenResume}
-              className="pressable glass-pill-dark inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-xs font-medium whitespace-nowrap"
+              className="pressable glass-pill-dark inline-flex h-9 items-center gap-1.5 rounded-[10px] px-3 text-xs font-medium whitespace-nowrap"
             >
               <FileText className="h-3.5 w-3.5 shrink-0 text-[#D5A7B1]" strokeWidth={1.85} />
               <span className="hidden min-[1150px]:inline">{lang === "id" ? "Ringkas CV" : "HRD Brief"}</span>
@@ -198,7 +198,7 @@ export function Navbar({
                   type="button"
                   onClick={() => onChangeLang(code)}
                   aria-pressed={lang === code}
-                  className={`pressable min-h-[28px] min-w-[28px] rounded-full px-2 font-mono text-[10px] font-semibold uppercase transition-colors ${
+                  className={`pressable min-h-[28px] min-w-[28px] rounded-[10px] px-2 font-mono text-[10px] font-semibold uppercase transition-colors ${
                     lang === code
                       ? "bg-[#F6ECEE] text-[#2A0E16]"
                       : "text-[#DEBAC2] hover:text-[#F6ECEE]"
@@ -212,7 +212,7 @@ export function Navbar({
             <button
               type="button"
               onClick={onOpenContact}
-              className="pressable btn-bordeaux-pearl hidden min-h-[38px] items-center gap-1 rounded-full px-4 text-xs font-semibold whitespace-nowrap sm:inline-flex"
+              className="pressable btn-bordeaux-pearl hidden min-h-[38px] items-center gap-1 rounded-[10px] px-4 text-xs font-semibold whitespace-nowrap sm:inline-flex"
             >
               <span>{lang === "id" ? "Hubungi HSE" : "Contact"}</span>
               <ArrowUpRight className="h-3.5 w-3.5 shrink-0" strokeWidth={2.1} />
@@ -252,9 +252,9 @@ export function Navbar({
             exit={{ opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: 0.2, ease: EASE_DRAWER }}
             id="mobile-nav"
-            className={`glass-obsidian mx-auto mt-2.5 overflow-hidden rounded-[26px] p-3.5 transition-all duration-300 lg:hidden ${scrolled ? "max-w-[1040px]" : "max-w-[1140px]"}`}
+            className={`glass-obsidian mx-auto mt-2.5 overflow-hidden rounded-[10px] p-3.5 transition-all duration-300 lg:hidden ${scrolled ? "max-w-[1040px]" : "max-w-[1140px]"}`}
           >
-            <div className="mb-2.5 flex items-center justify-between rounded-2xl border border-[#D5A7B1]/20 bg-[#1B070D]/75 px-3.5 py-2.5 text-xs text-[#F6ECEE]">
+            <div className="mb-2.5 flex items-center justify-between rounded-[8px] border border-[#D5A7B1]/20 bg-[#1B070D]/75 px-3.5 py-2.5 text-xs text-[#F6ECEE]">
               <span className="flex items-center gap-1.5 font-medium">
                 <Award className="h-3.5 w-3.5 text-[#D5A7B1]" strokeWidth={1.9} />
                 AK3U Kemenaker RI · Mutiara Mutu
@@ -265,7 +265,7 @@ export function Navbar({
                   setMobileOpen(false);
                   onOpenCommand();
                 }}
-                className="btn-bordeaux-pearl flex h-7 items-center gap-1 rounded-full px-2.5 font-mono text-[10px] font-semibold"
+                className="btn-bordeaux-pearl flex h-7 items-center gap-1 rounded-[10px] px-2.5 font-mono text-[10px] font-semibold"
               >
                 <Search className="h-3 w-3" />
                 <span>Cari</span>

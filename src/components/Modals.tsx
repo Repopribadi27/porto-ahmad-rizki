@@ -55,7 +55,7 @@ export function CaseStudyModal({ study, lang, onClose }: CaseModalProps) {
           aria-labelledby="caseModalTitle"
         >
           <motion.div
-            className="glass-obsidian relative w-full max-w-2xl overflow-hidden rounded-t-[28px] text-[#FFF9FA] sm:rounded-[28px]"
+            className="glass-obsidian relative w-full max-w-2xl overflow-hidden rounded-t-[28px] text-[#FFF9FA] sm:rounded-[10px]"
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 16 }}
@@ -64,7 +64,7 @@ export function CaseStudyModal({ study, lang, onClose }: CaseModalProps) {
             <div className="max-h-[88dvh] overflow-y-auto overscroll-contain p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:max-h-[90vh] sm:p-8">
               <div className="flex items-start justify-between gap-4 border-b border-[#D5A7B1]/16 pb-5">
                 <div>
-                  <div className="inline-flex items-center gap-1.5 rounded-full border border-[#D5A7B1]/25 bg-[#59202F]/42 px-3 py-1 font-mono text-[11px] font-medium text-[#F6ECEE]">
+                  <div className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#D5A7B1]/25 bg-[#59202F]/42 px-3 py-1 font-mono text-[11px] font-medium text-[#F6ECEE]">
                     <ShieldCheck className="h-3.5 w-3.5 text-[#D5A7B1]" strokeWidth={1.8} />
                     <span>
                       {study.tag[lang]} · {study.location}
@@ -88,7 +88,7 @@ export function CaseStudyModal({ study, lang, onClose }: CaseModalProps) {
                 </button>
               </div>
 
-              <div className="mt-6 overflow-hidden rounded-2xl border border-[#D5A7B1]/22 bg-[#1B070D]">
+              <div className="mt-6 overflow-hidden rounded-[8px] border border-[#D5A7B1]/22 bg-[#1B070D]">
                 <img
                   src={study.image}
                   alt={study.title[lang]}
@@ -97,7 +97,7 @@ export function CaseStudyModal({ study, lang, onClose }: CaseModalProps) {
                 />
               </div>
 
-              <div className="glass-inner mt-5 grid grid-cols-3 divide-x divide-[#D5A7B1]/16 rounded-2xl p-3.5">
+              <div className="glass-inner mt-5 grid grid-cols-3 divide-x divide-[#D5A7B1]/16 rounded-[8px] p-3.5">
                 {study.metrics.map((m) => (
                   <div key={m.value} className="px-3 first:pl-1 last:pr-1">
                     <div className="text-[11px] text-[#D5A7B1]">{m.label[lang]}</div>
@@ -111,7 +111,7 @@ export function CaseStudyModal({ study, lang, onClose }: CaseModalProps) {
               <p className="mt-5 text-sm leading-relaxed text-[#EAD7DC]">{study.overview[lang]}</p>
 
               <div className="mt-6 grid gap-5 border-t border-[#D5A7B1]/16 pt-5 sm:grid-cols-2">
-                <div className="glass-inner rounded-2xl p-4">
+                <div className="glass-inner rounded-[8px] p-4">
                   <div className="mb-2.5 font-mono text-xs font-semibold text-[#D5A7B1] uppercase">
                     {lang === "id" ? "Potensi Bahaya" : "Identified Hazards"}
                   </div>
@@ -125,7 +125,7 @@ export function CaseStudyModal({ study, lang, onClose }: CaseModalProps) {
                   </ul>
                 </div>
 
-                <div className="glass-inner rounded-2xl p-4">
+                <div className="glass-inner rounded-[8px] p-4">
                   <div className="mb-2.5 font-mono text-xs font-semibold text-[#F6ECEE] uppercase">
                     {lang === "id" ? "Pengendalian K3" : "Safety Controls"}
                   </div>
@@ -140,7 +140,7 @@ export function CaseStudyModal({ study, lang, onClose }: CaseModalProps) {
                 </div>
               </div>
 
-              <div className="glass-inner mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl p-5">
+              <div className="glass-inner mt-6 flex flex-wrap items-center justify-between gap-4 rounded-[8px] p-5">
                 <div className="max-w-md">
                   <div className="font-mono text-[11px] font-semibold text-[#D5A7B1] uppercase">
                     {lang === "id" ? "Hasil Kepatuhan K3" : "Verified Safety Outcome"}
@@ -152,7 +152,7 @@ export function CaseStudyModal({ study, lang, onClose }: CaseModalProps) {
                 <button
                   type="button"
                   onClick={onClose}
-                  className="pressable btn-bordeaux-pearl rounded-full px-6 py-2.5 text-xs font-semibold"
+                  className="pressable btn-bordeaux-pearl rounded-[10px] px-6 py-2.5 text-xs font-semibold"
                 >
                   {lang === "id" ? "Tutup Laporan" : "Close Report"}
                 </button>
@@ -254,7 +254,7 @@ export function ContactModal({ open, lang, onClose, onToast }: ContactModalProps
           aria-labelledby="contactModalTitle"
         >
           <motion.div
-            className="glass-obsidian relative max-h-[88dvh] w-full max-w-xl overflow-y-auto overscroll-contain rounded-t-[28px] p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-[#FFF9FA] sm:max-h-[92vh] sm:rounded-[28px] sm:p-8"
+            className="glass-obsidian relative max-h-[88dvh] w-full max-w-xl overflow-y-auto overscroll-contain rounded-t-[28px] p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-[#FFF9FA] sm:max-h-[92vh] sm:rounded-[10px] sm:p-8"
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 16 }}
@@ -370,14 +370,14 @@ export function ContactModal({ open, lang, onClose, onToast }: ContactModalProps
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <button
                   type="submit"
-                  className="pressable btn-bordeaux-pearl inline-flex min-h-[46px] flex-1 items-center justify-center rounded-full px-6 py-3 text-sm font-semibold"
+                  className="pressable btn-bordeaux-pearl inline-flex min-h-[46px] flex-1 items-center justify-center rounded-[10px] px-6 py-3 text-sm font-semibold"
                 >
                   {lang === "id" ? "Kirim via WhatsApp" : "Send via WhatsApp"}
                 </button>
                 <button
                   type="button"
                   onClick={sendEmail}
-                  className="pressable glass-pill-dark inline-flex min-h-[46px] items-center justify-center rounded-full px-5 py-3 text-sm font-medium"
+                  className="pressable glass-pill-dark inline-flex min-h-[46px] items-center justify-center rounded-[10px] px-5 py-3 text-sm font-medium"
                 >
                   Email
                 </button>
@@ -429,7 +429,7 @@ export function ResumeBriefModal({
           aria-labelledby="resumeModalTitle"
         >
           <motion.div
-            className="glass-obsidian print-white-sheet relative w-full max-w-2xl overflow-hidden rounded-t-[28px] text-[#FFF9FA] sm:rounded-[28px]"
+            className="glass-obsidian print-white-sheet relative w-full max-w-2xl overflow-hidden rounded-t-[28px] text-[#FFF9FA] sm:rounded-[10px]"
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 16 }}
@@ -443,7 +443,7 @@ export function ResumeBriefModal({
                     alt="Ahmad Rizki Syah Putra, S.T."
 width={320}
                     height={400}
-                    className="h-14 w-14 rounded-2xl border border-[#D5A7B1]/35 object-cover object-[50%_15%]"
+                    className="h-14 w-14 rounded-[8px] border border-[#D5A7B1]/35 object-cover object-[50%_15%]"
                   />
                   <div>
                     <h3 id="resumeModalTitle" className="text-xl font-bold tracking-tight text-[#FFF9FA] sm:text-2xl">
@@ -468,7 +468,7 @@ width={320}
               </div>
 
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                <div className="glass-inner rounded-2xl p-4">
+                <div className="glass-inner rounded-[8px] p-4">
                   <div className="flex items-center gap-2 text-xs font-bold text-[#F6ECEE]">
                     <Award className="h-4 w-4 text-[#D5A7B1]" strokeWidth={2} />
                     <span>{lang === "id" ? "Sertifikasi & Regulasi" : "Certification"}</span>
@@ -481,7 +481,7 @@ width={320}
                   </div>
                 </div>
 
-                <div className="glass-inner rounded-2xl p-4">
+                <div className="glass-inner rounded-[8px] p-4">
                   <div className="flex items-center gap-2 text-xs font-bold text-[#F6ECEE]">
                     <GraduationCap className="h-4 w-4 text-[#D5A7B1]" strokeWidth={2} />
                     <span>{lang === "id" ? "Pendidikan & Digital HSE" : "Education & Tooling"}</span>
@@ -495,7 +495,7 @@ width={320}
                 </div>
               </div>
 
-              <div className="glass-inner mt-5 rounded-2xl p-4">
+              <div className="glass-inner mt-5 rounded-[8px] p-4">
                 <div className="flex items-center gap-2 text-xs font-bold text-[#F6ECEE]">
                   <Layers className="h-4 w-4 text-[#D5A7B1]" strokeWidth={2} />
                   <span>
@@ -518,7 +518,7 @@ width={320}
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="pressable glass-pill-dark inline-flex min-h-[42px] items-center gap-2 rounded-full px-4 text-xs font-semibold"
+                  className="pressable glass-pill-dark inline-flex min-h-[42px] items-center gap-2 rounded-[10px] px-4 text-xs font-semibold"
                 >
                   <Printer className="h-3.5 w-3.5 text-[#D5A7B1]" strokeWidth={1.85} />
                   <span>{lang === "id" ? "Cetak Ringkasan" : "Print Brief"}</span>
@@ -530,7 +530,7 @@ width={320}
                     onClose();
                     onOpenContact();
                   }}
-                  className="pressable btn-bordeaux-pearl inline-flex min-h-[42px] items-center gap-2 rounded-full px-5 text-xs font-semibold"
+                  className="pressable btn-bordeaux-pearl inline-flex min-h-[42px] items-center gap-2 rounded-[10px] px-5 text-xs font-semibold"
                 >
                   <span>{lang === "id" ? "Undang Wawancara / Hubungi" : "Invite for Interview"}</span>
                 </button>
@@ -611,7 +611,7 @@ export function CommandPaletteModal({
           aria-label="Quick navigation search"
         >
           <motion.div
-            className="glass-obsidian w-full max-w-lg overflow-hidden rounded-[26px]"
+            className="glass-obsidian w-full max-w-lg overflow-hidden rounded-[10px]"
             initial={{ opacity: 0, scale: 0.97, y: -8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: -6 }}
@@ -656,7 +656,7 @@ export function CommandPaletteModal({
                       <ArrowRight className="h-3.5 w-3.5 text-[#D5A7B1] group-hover:text-[#F6ECEE]" strokeWidth={2} />
                       <span>{item.label}</span>
                     </span>
-                    <span className="rounded-full border border-[#D5A7B1]/20 bg-[#1B070D]/65 px-2 py-0.5 font-mono text-[10px] text-[#D5A7B1]">
+                    <span className="rounded-[10px] border border-[#D5A7B1]/20 bg-[#1B070D]/65 px-2 py-0.5 font-mono text-[10px] text-[#D5A7B1]">
                       {item.tag}
                     </span>
                   </button>
@@ -737,7 +737,7 @@ export function ImageLightbox4KModal({
           <div className="mx-auto flex w-full max-w-[1380px] flex-wrap items-center justify-between gap-2 pb-3 text-[#FFF9FA]">
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <span className="rounded-full bg-[#F6ECEE] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#2A0E16]">
+                <span className="rounded-[10px] bg-[#F6ECEE] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#2A0E16]">
                   {current.badge ?? "4K UHD"}
                 </span>
                 <span className="truncate text-sm font-semibold sm:text-base">{current.title}</span>
@@ -754,7 +754,7 @@ export function ImageLightbox4KModal({
                       setDevice("desktop");
                       setZoomScale(1);
                     }}
-                    className={`rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors sm:px-3 sm:text-xs ${
+                    className={`rounded-[10px] px-2.5 py-1 text-[11px] font-semibold transition-colors sm:px-3 sm:text-xs ${
                       device === "desktop" ? "bg-[#F6ECEE] text-[#2A0E16]" : "text-[#DEBAC2] hover:text-[#F6ECEE]"
                     }`}
                   >
@@ -766,7 +766,7 @@ export function ImageLightbox4KModal({
                       setDevice("mobile");
                       setZoomScale(1);
                     }}
-                    className={`rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors sm:px-3 sm:text-xs ${
+                    className={`rounded-[10px] px-2.5 py-1 text-[11px] font-semibold transition-colors sm:px-3 sm:text-xs ${
                       device === "mobile" ? "bg-[#F6ECEE] text-[#2A0E16]" : "text-[#DEBAC2] hover:text-[#F6ECEE]"
                     }`}
                   >
@@ -781,7 +781,7 @@ export function ImageLightbox4KModal({
                   setZoomScale((z) => (z === 1 ? 1.5 : z === 1.5 ? 2.1 : 1))
                 }
                 aria-label={lang === "id" ? "Ubah pembesaran" : "Toggle zoom"}
-                className="pressable glass-pill-dark inline-flex h-10 items-center gap-1.5 rounded-full px-3.5 font-mono text-xs font-semibold"
+                className="pressable glass-pill-dark inline-flex h-10 items-center gap-1.5 rounded-[10px] px-3.5 font-mono text-xs font-semibold"
               >
                 {zoomScale > 1 ? (
                   <ZoomOut className="h-3.5 w-3.5" />
@@ -803,7 +803,7 @@ aria-label={lang === "id" ? "Tutup pratinjau 4K" : "Close 4K viewer"}
           </div>
 
           <div className="flex min-h-0 w-full flex-1 items-center justify-center">
-            <div className="relative mx-auto max-h-full w-full max-w-[1380px] overflow-auto overscroll-contain rounded-[24px] border border-[#D5A7B1]/22 bg-[#1B070D] p-2 shadow-2xl sm:p-4">
+            <div className="relative mx-auto max-h-full w-full max-w-[1380px] overflow-auto overscroll-contain rounded-[10px] border border-[#D5A7B1]/22 bg-[#1B070D] p-2 shadow-2xl sm:p-4">
               <img
                 src={imgSrc}
                 alt={current.title}
@@ -823,7 +823,7 @@ aria-label={lang === "id" ? "Tutup pratinjau 4K" : "Close 4K viewer"}
             <button
               type="button"
               onClick={() => onChangeIdx((activeIdx - 1 + slides.length) % slides.length)}
-              className="pressable glass-pill-dark flex h-10 shrink-0 items-center gap-1 rounded-full px-3.5 text-xs font-semibold"
+              className="pressable glass-pill-dark flex h-10 shrink-0 items-center gap-1 rounded-[10px] px-3.5 text-xs font-semibold"
             >
               <ChevronLeft className="h-4 w-4" />
               <span className="hidden sm:inline">{lang === "id" ? "Sebelumnya" : "Previous"}</span>
@@ -835,7 +835,7 @@ aria-label={lang === "id" ? "Tutup pratinjau 4K" : "Close 4K viewer"}
                   key={s.id}
                   type="button"
                   onClick={() => onChangeIdx(idx)}
-                  className={`shrink-0 rounded-full px-3 py-1.5 font-mono text-[11px] font-semibold transition-colors ${
+                  className={`shrink-0 rounded-[10px] px-3 py-1.5 font-mono text-[11px] font-semibold transition-colors ${
                     idx === activeIdx
                       ? "bg-[#F6ECEE] text-[#2A0E16]"
                       : "glass-pill-dark"
@@ -849,7 +849,7 @@ aria-label={lang === "id" ? "Tutup pratinjau 4K" : "Close 4K viewer"}
             <button
               type="button"
               onClick={() => onChangeIdx((activeIdx + 1) % slides.length)}
-              className="pressable glass-pill-dark flex h-10 shrink-0 items-center gap-1 rounded-full px-3.5 text-xs font-semibold"
+              className="pressable glass-pill-dark flex h-10 shrink-0 items-center gap-1 rounded-[10px] px-3.5 text-xs font-semibold"
             >
               <span className="hidden sm:inline">{lang === "id" ? "Berikutnya" : "Next"}</span>
               <ChevronRight className="h-4 w-4" />

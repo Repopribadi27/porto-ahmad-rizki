@@ -57,7 +57,7 @@ export function SpotlightInspection({ lang, finePointer }: SpotlightInspectionPr
               {hazard.code}
             </span>
             <span
-              className={`rounded-full border px-2 py-0.5 text-[10px] font-medium tracking-wide uppercase ${
+              className={`rounded-[10px] border px-2 py-0.5 text-[10px] font-medium tracking-wide uppercase ${
                 bright ? "border-white/45 text-white" : "border-white/15 text-[#9A9AA3]"
               }`}
             >
@@ -95,7 +95,7 @@ export function SpotlightInspection({ lang, finePointer }: SpotlightInspectionPr
     <section id="senter" aria-labelledby="senter-heading" className="mt-14 scroll-mt-24 sm:mt-24">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.07] px-3 py-1 font-mono text-[10px] font-semibold tracking-wider text-[#D4D4D8] uppercase">
+          <span className="inline-flex items-center gap-1.5 rounded-[10px] border border-white/15 bg-white/[0.07] px-3 py-1 font-mono text-[10px] font-semibold tracking-wider text-[#D4D4D8] uppercase">
             <Flashlight className="h-3 w-3" strokeWidth={2} aria-hidden="true" />
             {lang === "id" ? "Senter Inspeksi" : "Inspection Torch"}
           </span>
@@ -123,7 +123,7 @@ export function SpotlightInspection({ lang, finePointer }: SpotlightInspectionPr
         ref={panelRef}
         onPointerMove={trackTorch}
         style={{ "--torch-x": "50%", "--torch-y": "50%" } as CSSProperties}
-        className="sentor-panel glass-obsidian relative mt-7 overflow-hidden rounded-[26px] bg-[#07070b]"
+        className="sentor-panel glass-obsidian relative mt-7 overflow-hidden rounded-[10px] bg-[#07070b]"
       >
         <div className="relative p-5 sm:p-8">
           {renderSheet(false)}
@@ -164,7 +164,7 @@ export function SpotlightInspection({ lang, finePointer }: SpotlightInspectionPr
             type="button"
             onClick={() => setRevealed((value) => !value)}
             aria-pressed={revealed}
-            className="pressable glass-pill-dark inline-flex min-h-[40px] shrink-0 items-center gap-2 self-start rounded-full px-4 text-xs font-semibold"
+            className="pressable glass-pill-dark inline-flex min-h-[40px] shrink-0 items-center gap-2 self-start rounded-[10px] px-4 text-xs font-semibold"
           >
             <Flashlight className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
             {revealed

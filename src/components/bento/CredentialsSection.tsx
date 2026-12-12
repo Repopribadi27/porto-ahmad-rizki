@@ -167,10 +167,10 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
       {/* ASYMMETRIC GARNET GLASS CREDENTIALS */}
       <div className="mt-8 space-y-5 md:mt-10">
         {/* FLAGSHIP PANEL: AK3U Kemenaker RI · Mutiara Mutu Sertifikasi + Executive HSE Portrait */}
-        <article className="glass-obsidian bg-silk-sheen-panel hover-lift grid items-stretch gap-6 overflow-hidden rounded-[30px] p-5 sm:p-8 lg:grid-cols-12 lg:gap-8">
+        <article className="glass-obsidian bg-silk-sheen-panel hover-lift grid items-stretch gap-6 overflow-hidden rounded-[10px] p-5 sm:p-8 lg:grid-cols-12 lg:gap-8">
           <div className="flex flex-col justify-between lg:col-span-7">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#D5A7B1]/28 bg-[#59202F]/42 px-3 py-1 text-xs font-medium text-[#F6ECEE] backdrop-blur-md">
+              <div className="inline-flex items-center gap-2 rounded-[10px] border border-[#D5A7B1]/28 bg-[#59202F]/42 px-3 py-1 text-xs font-medium text-[#F6ECEE] backdrop-blur-md">
                 <Award className="h-3.5 w-3.5 text-[#D5A7B1]" strokeWidth={2} />
                 <span>AK3U Kemenaker RI · PJK3 Mutiara Mutu Sertifikasi</span>
               </div>
@@ -210,7 +210,7 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
                 href="https://mutiaramutusertifikasi.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="pressable glass-pill-dark inline-flex min-h-[42px] items-center gap-1.5 rounded-full px-4 text-xs font-medium"
+                className="pressable glass-pill-dark inline-flex min-h-[42px] items-center gap-1.5 rounded-[10px] px-4 text-xs font-medium"
               >
                 <span>mutiaramutusertifikasi.com</span>
                 <ExternalLink className="h-3.5 w-3.5 text-[#D5A7B1]" strokeWidth={1.85} />
@@ -219,7 +219,7 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
               <button
                 type="button"
                 onClick={onOpenResume}
-                className="pressable btn-bordeaux-pearl inline-flex min-h-[42px] items-center gap-1.5 rounded-full px-5 text-xs font-semibold"
+                className="pressable btn-bordeaux-pearl inline-flex min-h-[42px] items-center gap-1.5 rounded-[10px] px-5 text-xs font-semibold"
               >
                 <span>{lang === "id" ? "Ringkasan CV 1 Halaman" : "1-Page HRD Brief"}</span>
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
@@ -228,7 +228,7 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
           </div>
 
           <div className="lg:col-span-5">
-            <div className="glass-inner relative flex h-[350px] flex-col justify-end overflow-hidden rounded-[24px] bg-[#260C14] sm:h-[385px] lg:min-h-[370px]">
+            <div className="glass-inner relative flex h-[350px] flex-col justify-end overflow-hidden rounded-[10px] bg-[#260C14] sm:h-[385px] lg:min-h-[370px]">
               {/* Soft Garnet Studio Silk Vignette Mask so photo merges smoothly */}
               <div
                 aria-hidden="true"
@@ -275,7 +275,7 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
               />
 
               {/* Floating Verified Credential Strip */}
-              <div className="relative z-30 m-3 mt-auto flex items-center justify-between gap-2 rounded-2xl border border-[#D5A7B1]/25 bg-[#240B12]/85 px-3.5 py-2.5 backdrop-blur-md">
+              <div className="relative z-30 m-3 mt-auto flex items-center justify-between gap-2 rounded-[8px] border border-[#D5A7B1]/25 bg-[#240B12]/85 px-3.5 py-2.5 backdrop-blur-md">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#F6ECEE] to-[#D5A7B1] text-[#2A0E16] shadow-xs">
                     <ShieldCheck className="h-4 w-4" strokeWidth={2.1} />
@@ -289,7 +289,7 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
                     </div>
                   </div>
                 </div>
-                <span className="shrink-0 rounded-full bg-[#F6ECEE] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#2A0E16]">
+                <span className="shrink-0 rounded-[10px] bg-[#F6ECEE] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#2A0E16]">
                   VERIFIED
                 </span>
               </div>
@@ -298,7 +298,7 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
         </article>
 
         {/* SECONDARY 2-COL EDITORIAL SPLIT INSIDE ONE GARNET SHEET */}
-        <div className="glass-obsidian grid grid-cols-1 overflow-hidden rounded-[28px] md:grid-cols-2 md:divide-x md:divide-[#D5A7B1]/16">
+        <div className="glass-obsidian grid grid-cols-1 overflow-hidden rounded-[10px] md:grid-cols-2 md:divide-x md:divide-[#D5A7B1]/16">
           <article className="flex flex-col justify-between p-6 sm:p-8">
             <div>
               <div className="flex items-center justify-between">
@@ -363,7 +363,7 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
         </div>
 
         {/* CERTIFICATE GALLERY: AK3U FLAGSHIP + SUPPORTING DOCUMENTS */}
-        <div className="glass-obsidian overflow-hidden rounded-[28px] p-5 sm:p-8">
+        <div className="glass-obsidian overflow-hidden rounded-[10px] p-5 sm:p-8">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <h3 className="text-lg font-semibold tracking-tight text-[#FFF9FA] sm:text-xl">
@@ -375,14 +375,14 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
                   : "Original documents from PT Mutiara Mutu Sertifikasi training — click to enlarge."}
               </p>
             </div>
-            <span className="rounded-full border border-[#D5A7B1]/30 bg-[#59202F]/40 px-3 py-1 font-mono text-[10px] font-semibold tracking-wider text-[#F6ECEE]">
+            <span className="rounded-[10px] border border-[#D5A7B1]/30 bg-[#59202F]/40 px-3 py-1 font-mono text-[10px] font-semibold tracking-wider text-[#F6ECEE]">
               {lang === "id" ? "4 DOKUMEN · DES 2026" : "4 DOCUMENTS · DEC 2026"}
             </span>
           </div>
 
           <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-12">
             {/* AK3U flagship certificate */}
-            <article className="overflow-hidden rounded-[22px] border border-[#D5A7B1]/22 bg-[#1B070D]/60 lg:col-span-5">
+            <article className="overflow-hidden rounded-[10px] border border-[#D5A7B1]/22 bg-[#1B070D]/60 lg:col-span-5">
               <button
                 type="button"
                 onClick={() => setCertIdx(0)}
@@ -398,7 +398,7 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
                   decoding="async"
                   className="aspect-[1700/2200] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
                 />
-                <span className="absolute right-3 bottom-3 rounded-full bg-[#2A0E16]/85 px-3 py-1 text-[11px] font-semibold text-[#F6ECEE] backdrop-blur-md">
+                <span className="absolute right-3 bottom-3 rounded-[10px] bg-[#2A0E16]/85 px-3 py-1 text-[11px] font-semibold text-[#F6ECEE] backdrop-blur-md">
                   {lang === "id" ? "Perbesar" : "Enlarge"}
                 </span>
               </button>
@@ -416,7 +416,7 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
                   {CERTIFICATES[0].chips[lang].map((chip) => (
                     <span
                       key={chip}
-                      className="rounded-full border border-[#D5A7B1]/25 bg-[#59202F]/35 px-2.5 py-0.5 text-[11px] font-medium text-[#F6ECEE]"
+                      className="rounded-[10px] border border-[#D5A7B1]/25 bg-[#59202F]/35 px-2.5 py-0.5 text-[11px] font-medium text-[#F6ECEE]"
                     >
                       {chip}
                     </span>
@@ -432,7 +432,7 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
                 return (
                   <article
                     key={cert.id}
-                    className="flex flex-1 gap-4 overflow-hidden rounded-[22px] border border-[#D5A7B1]/22 bg-[#1B070D]/60 p-4 sm:gap-5 sm:p-5"
+                    className="flex flex-1 gap-4 overflow-hidden rounded-[10px] border border-[#D5A7B1]/22 bg-[#1B070D]/60 p-4 sm:gap-5 sm:p-5"
                   >
                     <button
                       type="button"
@@ -465,7 +465,7 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
                         {cert.chips[lang].map((chip) => (
                           <span
                             key={chip}
-                            className="rounded-full border border-[#D5A7B1]/25 bg-[#59202F]/35 px-2.5 py-0.5 text-[11px] font-medium text-[#F6ECEE]"
+                            className="rounded-[10px] border border-[#D5A7B1]/25 bg-[#59202F]/35 px-2.5 py-0.5 text-[11px] font-medium text-[#F6ECEE]"
                           >
                             {chip}
                           </span>
@@ -481,7 +481,7 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
       </div>
 
       {/* CROSS-SECTOR HRD READINESS */}
-      <div id="sektor" className="glass-obsidian mt-6 scroll-mt-24 overflow-hidden rounded-[28px]">
+      <div id="sektor" className="glass-obsidian mt-6 scroll-mt-24 overflow-hidden rounded-[10px]">
         <div className="flex flex-col justify-between gap-3 border-b border-[#D5A7B1]/16 px-5 py-5 sm:px-8 md:flex-row md:items-center">
           <div>
             <h3 className="text-lg font-semibold tracking-tight text-[#FFF9FA] sm:text-xl">
@@ -562,7 +562,7 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setActiveSectorIdx(idx)}
-                  className={`pressable inline-flex min-h-[40px] shrink-0 snap-start items-center gap-1.5 rounded-full px-3.5 text-xs font-semibold transition-colors ${
+                  className={`pressable inline-flex min-h-[40px] shrink-0 snap-start items-center gap-1.5 rounded-[10px] px-3.5 text-xs font-semibold transition-colors ${
                     isSelected
                       ? "bg-[#F6ECEE] text-[#2A0E16]"
                       : "glass-pill-dark"
@@ -582,7 +582,7 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
               transition={{ duration: 0.16, ease: EASE_OUT }}
-              className="glass-inner mt-3 rounded-2xl p-4"
+              className="glass-inner mt-3 rounded-[8px] p-4"
             >
               <div className="flex items-center gap-2.5">
                 <ActiveSectorIcon className="h-4 w-4 text-[#D5A7B1]" strokeWidth={2} />

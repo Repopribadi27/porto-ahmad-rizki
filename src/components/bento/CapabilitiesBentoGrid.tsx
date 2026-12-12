@@ -67,14 +67,14 @@ export function CapabilitiesBentoGrid({ lang, onContact, onInspectCases }: Props
           <button
             type="button"
             onClick={onContact}
-            className="pressable btn-bordeaux-pearl inline-flex min-h-[42px] shrink-0 items-center gap-1.5 self-start rounded-full px-5 text-xs font-semibold sm:self-auto"
+            className="pressable btn-bordeaux-pearl inline-flex min-h-[42px] shrink-0 items-center gap-1.5 self-start rounded-[10px] px-5 text-xs font-semibold sm:self-auto"
           >
             <span>{lang === "id" ? "Diskusikan Peran HSE" : "Discuss HSE Role"}</span>
             <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.1} />
           </button>
         </div>
 
-        <div className="glass-obsidian mt-7 grid grid-cols-1 divide-y divide-[#D5A7B1]/16 overflow-hidden rounded-[26px] sm:grid-cols-2 sm:divide-x sm:divide-y lg:grid-cols-5">
+        <div className="glass-obsidian mt-7 grid grid-cols-1 divide-y divide-[#D5A7B1]/16 overflow-hidden rounded-[10px] sm:grid-cols-2 sm:divide-x sm:divide-y lg:grid-cols-5">
           {COMPLIANCE_MATRIX.map((cell, idx) => {
             const Icon = MATRIX_ICONS[idx % MATRIX_ICONS.length];
             return (
@@ -119,7 +119,7 @@ export function CapabilitiesBentoGrid({ lang, onContact, onInspectCases }: Props
           <button
             type="button"
             onClick={onInspectCases}
-            className="pressable btn-bordeaux-pearl inline-flex min-h-[42px] shrink-0 items-center gap-1.5 self-start rounded-full px-5 text-xs font-semibold sm:self-auto"
+            className="pressable btn-bordeaux-pearl inline-flex min-h-[42px] shrink-0 items-center gap-1.5 self-start rounded-[10px] px-5 text-xs font-semibold sm:self-auto"
           >
             <span>{lang === "id" ? "Telusuri Bukti Lapangan" : "Explore Field Cases"}</span>
             <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.1} />
@@ -128,10 +128,10 @@ export function CapabilitiesBentoGrid({ lang, onContact, onInspectCases }: Props
 
         <div className="mt-7 grid grid-cols-1 gap-5 lg:grid-cols-6">
           {/* WIDE CARD 1 (Col Span 3): Layered Field Photography Composition */}
-          <div className="glass-obsidian hover-lift spot-glow flex flex-col rounded-[28px] p-4 lg:col-span-3">
-            <div className="bg-silk-sheen-panel relative flex h-52 items-center justify-center overflow-hidden rounded-[20px] border border-[#D5A7B1]/18 px-3 sm:h-60 sm:px-4">
+          <div className="glass-obsidian hover-lift spot-glow flex flex-col rounded-[10px] p-4 lg:col-span-3">
+            <div className="bg-silk-sheen-panel relative flex h-52 items-center justify-center overflow-hidden rounded-[10px] border border-[#D5A7B1]/18 px-3 sm:h-60 sm:px-4">
               <div className="relative z-10 flex items-center justify-center gap-2 sm:gap-3">
-                <div className="-rotate-6 overflow-hidden rounded-2xl border border-[#D5A7B1]/25 bg-[#240B12] p-1 shadow-beautiful-md transition-transform duration-300 hover:rotate-0">
+                <div className="-rotate-6 overflow-hidden rounded-[8px] border border-[#D5A7B1]/25 bg-[#240B12] p-1 shadow-beautiful-md transition-transform duration-300 hover:rotate-0">
                   <img
                     src="/images/hse-excavation.webp"
                     alt={lang === "id" ? "Inspeksi galian dan sheet pile di lapangan" : "Excavation and sheet pile field inspection"}
@@ -146,7 +146,7 @@ export function CapabilitiesBentoGrid({ lang, onContact, onInspectCases }: Props
                   </div>
                 </div>
 
-                <div className="z-20 -translate-y-1.5 overflow-hidden rounded-2xl border border-[#F6ECEE]/30 bg-[#240B12] p-1 shadow-beautiful-lg sm:-translate-y-2">
+                <div className="z-20 -translate-y-1.5 overflow-hidden rounded-[8px] border border-[#F6ECEE]/30 bg-[#240B12] p-1 shadow-beautiful-lg sm:-translate-y-2">
                   <img
                     src="/images/hse-rigging.webp"
                     alt={lang === "id" ? "Pengawasan operasi angkat dan hook crane" : "Lifting operation and crane hook supervision"}
@@ -162,7 +162,7 @@ export function CapabilitiesBentoGrid({ lang, onContact, onInspectCases }: Props
                   </div>
                 </div>
 
-                <div className="rotate-6 overflow-hidden rounded-2xl border border-[#D5A7B1]/25 bg-[#240B12] p-1 shadow-beautiful-md transition-transform duration-300 hover:rotate-0">
+                <div className="rotate-6 overflow-hidden rounded-[8px] border border-[#D5A7B1]/25 bg-[#240B12] p-1 shadow-beautiful-md transition-transform duration-300 hover:rotate-0">
                   <img
                     src="/images/hse-hero.webp"
                     alt={lang === "id" ? "Inspeksi struktur baja dengan tablet digital" : "Steel structure inspection with digital tablet"}
@@ -192,9 +192,9 @@ export function CapabilitiesBentoGrid({ lang, onContact, onInspectCases }: Props
           </div>
 
           {/* WIDE CARD 2 (Col Span 3): Verification Garnet Glass Envelope */}
-          <div className="glass-obsidian hover-lift spot-glow flex flex-col rounded-[28px] p-4 lg:col-span-3">
-            <div className="bg-silk-sheen-panel relative flex h-56 items-center justify-center overflow-hidden rounded-[20px] border border-[#D5A7B1]/18 p-5 sm:h-60">
-              <div className="glass-inner relative z-10 w-full max-w-[300px] rounded-2xl p-5 text-center">
+          <div className="glass-obsidian hover-lift spot-glow flex flex-col rounded-[10px] p-4 lg:col-span-3">
+            <div className="bg-silk-sheen-panel relative flex h-56 items-center justify-center overflow-hidden rounded-[10px] border border-[#D5A7B1]/18 p-5 sm:h-60">
+              <div className="glass-inner relative z-10 w-full max-w-[300px] rounded-[8px] p-5 text-center">
                 <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-[#F6ECEE] to-[#D5A7B1] text-[#2A0E16] shadow-md">
                   <CheckCircle2 className="h-5 w-5" strokeWidth={2.1} />
                 </div>
@@ -206,13 +206,13 @@ export function CapabilitiesBentoGrid({ lang, onContact, onInspectCases }: Props
                 </div>
 
                 <div className="mt-4 flex flex-wrap items-center justify-center gap-1.5">
-                  <span className="rounded-full bg-[#F6ECEE] px-2.5 py-1 font-mono text-[10px] font-bold text-[#2A0E16]">
+                  <span className="rounded-[10px] bg-[#F6ECEE] px-2.5 py-1 font-mono text-[10px] font-bold text-[#2A0E16]">
                     0 Near-Miss
                   </span>
-                  <span className="glass-pill-dark rounded-full px-2.5 py-1 font-mono text-[10px]">
+                  <span className="glass-pill-dark rounded-[10px] px-2.5 py-1 font-mono text-[10px]">
                     PTW Aktif
                   </span>
-                  <span className="glass-pill-dark rounded-full px-2.5 py-1 font-mono text-[10px]">
+                  <span className="glass-pill-dark rounded-[10px] px-2.5 py-1 font-mono text-[10px]">
                     SMKK Ready
                   </span>
                 </div>
@@ -232,8 +232,8 @@ export function CapabilitiesBentoGrid({ lang, onContact, onInspectCases }: Props
           </div>
 
           {/* BOTTOM CARD 3 (Col Span 2): Orbiting Tool & Safety Constellation */}
-          <div className="glass-obsidian hover-lift spot-glow flex flex-col rounded-[28px] p-4 lg:col-span-2">
-            <div className="bg-silk-sheen-panel relative flex h-48 items-center justify-center overflow-hidden rounded-[20px] border border-[#D5A7B1]/18">
+          <div className="glass-obsidian hover-lift spot-glow flex flex-col rounded-[10px] p-4 lg:col-span-2">
+            <div className="bg-silk-sheen-panel relative flex h-48 items-center justify-center overflow-hidden rounded-[10px] border border-[#D5A7B1]/18">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute h-36 w-36 rounded-full border border-dashed border-[#D5A7B1]/30"
@@ -251,7 +251,7 @@ export function CapabilitiesBentoGrid({ lang, onContact, onInspectCases }: Props
                 <span className="glass-inner flex h-10 w-10 items-center justify-center rounded-xl text-[#D5A7B1]">
                   <Compass className="h-4 w-4" strokeWidth={1.75} />
                 </span>
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#F6ECEE] to-[#D5A7B1] font-mono text-xs font-bold text-[#2A0E16] shadow-[0_0_24px_rgba(126,53,70,0.45)]">
+                <span className="flex h-12 w-12 items-center justify-center rounded-[8px] bg-gradient-to-br from-[#F6ECEE] to-[#D5A7B1] font-mono text-xs font-bold text-[#2A0E16] shadow-[0_0_24px_rgba(126,53,70,0.45)]">
                   K3
                 </span>
                 <span className="glass-inner flex h-10 w-10 items-center justify-center rounded-xl text-[#D5A7B1]">
@@ -273,9 +273,9 @@ export function CapabilitiesBentoGrid({ lang, onContact, onInspectCases }: Props
           </div>
 
           {/* BOTTOM CARD 4 (Col Span 2): JSA & Toolbox Briefing System UI */}
-          <div className="glass-obsidian hover-lift spot-glow flex flex-col rounded-[28px] p-4 lg:col-span-2">
-            <div className="bg-silk-sheen-panel relative flex h-48 items-center justify-center overflow-hidden rounded-[20px] border border-[#D5A7B1]/18 p-4">
-              <div className="glass-inner relative z-10 w-full max-w-[235px] rounded-2xl p-4">
+          <div className="glass-obsidian hover-lift spot-glow flex flex-col rounded-[10px] p-4 lg:col-span-2">
+            <div className="bg-silk-sheen-panel relative flex h-48 items-center justify-center overflow-hidden rounded-[10px] border border-[#D5A7B1]/18 p-4">
+              <div className="glass-inner relative z-10 w-full max-w-[235px] rounded-[8px] p-4">
                 <div className="flex items-center justify-between border-b border-[#D5A7B1]/16 pb-2">
                   <span className="font-mono text-[10px] font-semibold text-[#D5A7B1]">
                     JSA BRIEFING SHEET
@@ -287,10 +287,10 @@ export function CapabilitiesBentoGrid({ lang, onContact, onInspectCases }: Props
                   <span className="text-xs font-medium text-[#DEBAC2]">Shift Readiness</span>
                 </div>
                 <div className="mt-3 flex flex-wrap gap-1.5">
-                  <span className="rounded-full bg-[#F6ECEE] px-2.5 py-0.5 font-mono text-[9px] font-bold text-[#2A0E16]">
+                  <span className="rounded-[10px] bg-[#F6ECEE] px-2.5 py-0.5 font-mono text-[9px] font-bold text-[#2A0E16]">
                     APD Check
                   </span>
-                  <span className="glass-pill-dark rounded-full px-2.5 py-0.5 font-mono text-[9px]">
+                  <span className="glass-pill-dark rounded-[10px] px-2.5 py-0.5 font-mono text-[9px]">
                     PTW / LOTO
                   </span>
                 </div>
@@ -310,9 +310,9 @@ export function CapabilitiesBentoGrid({ lang, onContact, onInspectCases }: Props
           </div>
 
           {/* BOTTOM CARD 5 (Col Span 2): Real 4K Dark IBPR Preview Frame */}
-          <div className="glass-obsidian hover-lift spot-glow flex flex-col rounded-[28px] p-4 lg:col-span-2">
-            <div className="bg-silk-sheen-panel relative flex h-48 items-center justify-center overflow-hidden rounded-[20px] border border-[#D5A7B1]/18 p-2.5">
-              <div className="relative h-full w-full overflow-hidden rounded-[14px] border border-[#D5A7B1]/25 bg-[#1B070D] shadow-beautiful-lg">
+          <div className="glass-obsidian hover-lift spot-glow flex flex-col rounded-[10px] p-4 lg:col-span-2">
+            <div className="bg-silk-sheen-panel relative flex h-48 items-center justify-center overflow-hidden rounded-[10px] border border-[#D5A7B1]/18 p-2.5">
+              <div className="relative h-full w-full overflow-hidden rounded-[8px] border border-[#D5A7B1]/25 bg-[#1B070D] shadow-beautiful-lg">
                 <img
                   src="/images/tools-k3/02-ibpr-dark-4k.webp?v=bx2"
                   alt="Matriks IBPR 5x5 — Tools K3 Dark 4K"

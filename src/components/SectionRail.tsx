@@ -79,7 +79,7 @@ export function SectionRail({ sections, ariaLabel }: SectionRailProps) {
                 />
                 <span
                   aria-hidden="true"
-                  className="glass-pill-dark pointer-events-none absolute right-full mr-3 rounded-full px-2.5 py-1 text-[11px] font-medium whitespace-nowrap opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
+                  className="glass-pill-dark pointer-events-none absolute right-full mr-3 rounded-[10px] px-2.5 py-1 text-[11px] font-medium whitespace-nowrap opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
                 >
                   {section.label}
                 </span>

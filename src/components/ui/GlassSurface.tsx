@@ -25,7 +25,7 @@ export function GlassSurface({
     return (
       <div
         id={id}
-        className={`glass-inner rounded-[20px] p-4 sm:p-5 ${className}`}
+        className={`glass-inner rounded-[10px] p-4 sm:p-5 ${className}`}
       >
         {children}
       </div>
@@ -35,7 +35,7 @@ export function GlassSurface({
   return (
     <div
       id={id}
-      className={`glass-obsidian rounded-[30px] p-3 sm:p-4 ${className}`}
+      className={`glass-obsidian rounded-[10px] p-3 sm:p-4 ${className}`}
     >
       {(showHandleDots || statusPill) && (
         <div className="mb-2.5 flex flex-col items-center gap-2 pt-0.5 text-center">
@@ -47,7 +47,7 @@ export function GlassSurface({
             </div>
           )}
           {statusPill && (
-            <span className="inline-flex items-center rounded-full border border-[#D5A7B1]/28 bg-[#7E3546]/42 px-3 py-0.5 text-[11px] font-medium text-[#F6ECEE] backdrop-blur-md">
+            <span className="inline-flex items-center rounded-[10px] border border-[#D5A7B1]/28 bg-[#7E3546]/42 px-3 py-0.5 text-[11px] font-medium text-[#F6ECEE] backdrop-blur-md">
               {statusPill}
             </span>
           )}

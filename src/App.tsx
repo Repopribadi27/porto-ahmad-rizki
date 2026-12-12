@@ -19,7 +19,6 @@ import {
 import { Marquee } from "@/components/ui/marquee";
 import { BlurFade } from "@/components/ui/blur-fade";
 import { NumberTicker } from "@/components/ui/number-ticker";
-import { BorderBeam } from "@/components/ui/border-beam";
 import { GlassSurface } from "@/components/ui/GlassSurface";
 import Magnet from "@/components/reactbits/Magnet/Magnet";
 import { Navbar, type NavItem } from "@/components/Navbar";
@@ -378,7 +377,7 @@ export default function App() {
 
         <a
           href="#main"
-          className="pressable sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:inline-flex focus:min-h-[40px] focus:items-center focus:rounded-full focus:bg-white focus:px-4 focus:text-sm focus:font-semibold focus:text-[#09090B]"
+          className="pressable sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:inline-flex focus:min-h-[40px] focus:items-center focus:rounded-[10px] focus:bg-white focus:px-4 focus:text-sm focus:font-semibold focus:text-[#09090B]"
         >
           {lang === "id" ? "Lewati ke konten utama" : "Skip to main content"}
         </a>
@@ -406,7 +405,7 @@ export default function App() {
               {/* Left Editorial Copy (7 Cols) */}
               <div className="min-w-0 lg:col-span-7">
                 <BlurFade delay={0.05} offset={10}>
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#D5A7B1]/28 bg-[#59202F]/40 px-3 py-1 text-[11px] font-medium text-[#F6ECEE] backdrop-blur-md sm:px-3.5 sm:py-1.5 sm:text-xs">
+                <div className="inline-flex items-center gap-2 rounded-[10px] border border-[#D5A7B1]/28 bg-[#59202F]/40 px-3 py-1 text-[11px] font-medium text-[#F6ECEE] backdrop-blur-md sm:px-3.5 sm:py-1.5 sm:text-xs">
                   <Award className="h-3.5 w-3.5 shrink-0 text-[#D5A7B1]" strokeWidth={2} />
                   <span>
                     {lang === "id"
@@ -426,7 +425,7 @@ export default function App() {
                       <strong className="font-bold text-[#FFF9FA]">Keselamatan Kerja</strong> Terukur.{" "}
                       <span
                         aria-hidden="true"
-                        className="mx-1 inline-flex h-9 w-9 -translate-y-0.5 -rotate-3 items-center justify-center rounded-xl border border-[#FFF9FA]/45 bg-[#F6ECEE] text-[#7E3546] shadow-beautiful-md align-middle sm:h-11 sm:w-11 sm:-translate-y-1 sm:rounded-2xl"
+                        className="mx-1 inline-flex h-9 w-9 -translate-y-0.5 -rotate-3 items-center justify-center rounded-xl border border-[#FFF9FA]/45 bg-[#F6ECEE] text-[#7E3546] shadow-beautiful-md align-middle sm:h-11 sm:w-11 sm:-translate-y-1 sm:rounded-[8px]"
                       >
                         <ShieldCheck className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={2.2} />
                       </span>{" "}
@@ -437,7 +436,7 @@ export default function App() {
                       <strong className="font-bold text-[#FFF9FA]">Measurable</strong> Workplace Safety.{" "}
                       <span
                         aria-hidden="true"
-                        className="mx-1 inline-flex h-9 w-9 -translate-y-0.5 -rotate-3 items-center justify-center rounded-xl border border-[#FFF9FA]/45 bg-[#F6ECEE] text-[#7E3546] shadow-beautiful-md align-middle sm:h-11 sm:w-11 sm:-translate-y-1 sm:rounded-2xl"
+                        className="mx-1 inline-flex h-9 w-9 -translate-y-0.5 -rotate-3 items-center justify-center rounded-xl border border-[#FFF9FA]/45 bg-[#F6ECEE] text-[#7E3546] shadow-beautiful-md align-middle sm:h-11 sm:w-11 sm:-translate-y-1 sm:rounded-[8px]"
                       >
                         <ShieldCheck className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={2.2} />
                       </span>{" "}
@@ -462,7 +461,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => setContactOpen(true)}
-                      className="pressable btn-bordeaux-pearl inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold sm:w-auto"
+                      className="pressable btn-bordeaux-pearl inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-[10px] px-6 text-sm font-semibold sm:w-auto"
                     >
                       <span>{lang === "id" ? "Jadwalkan Wawancara" : "Schedule Interview"}</span>
                       <ArrowUpRight className="h-4 w-4" strokeWidth={2.1} />
@@ -476,7 +475,7 @@ export default function App() {
                         e.preventDefault();
                         scrollToSection("tools-k3");
                       }}
-                      className="pressable glass-pill-dark btn-shine inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full px-3 text-xs font-medium sm:min-h-[46px] sm:px-5 sm:text-sm"
+                      className="pressable glass-pill-dark btn-shine inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[10px] px-3 text-xs font-medium sm:min-h-[46px] sm:px-5 sm:text-sm"
                     >
                       <Layers className="h-4 w-4 shrink-0 text-[#D5A7B1]" strokeWidth={1.85} />
                       <span className="truncate">{lang === "id" ? "Galeri 4K" : "4K Screens"}</span>
@@ -485,7 +484,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => setResumeOpen(true)}
-                      className="pressable glass-pill-dark btn-shine inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full px-3 text-xs font-medium sm:min-h-[46px] sm:px-5 sm:text-sm"
+                      className="pressable glass-pill-dark btn-shine inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[10px] px-3 text-xs font-medium sm:min-h-[46px] sm:px-5 sm:text-sm"
                     >
                       <FileText className="h-4 w-4 shrink-0 text-[#D5A7B1]" strokeWidth={1.85} />
                       <span className="truncate">{lang === "id" ? "Ringkas CV" : "HRD Brief"}</span>
@@ -540,7 +539,7 @@ export default function App() {
                 >
                   {/* Profile Header Strip seamlessly anchored at top */}
                   <div className="mb-3 flex items-center gap-3 px-2 pt-0.5">
-                    <div className="h-12 w-12 shrink-0 overflow-hidden rounded-2xl border border-[#D5A7B1]/35 bg-[#260C14] shadow-sm">
+                    <div className="h-12 w-12 shrink-0 overflow-hidden rounded-[8px] border border-[#D5A7B1]/35 bg-[#260C14] shadow-sm">
                       <img
                         src="/images/ahmad-hse-front.webp"
                         alt="Ahmad Rizki Syah Putra, S.T."
@@ -565,7 +564,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => setHeroMode((m) => (m === "hse" ? "tools" : "hse"))}
-                      className="pressable btn-bordeaux-pearl inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-xs font-semibold"
+                      className="pressable btn-bordeaux-pearl inline-flex h-9 items-center gap-1.5 rounded-[10px] px-4 text-xs font-semibold"
                     >
                       <span>{heroMode === "hse" ? "Kompetensi K3" : "Modul Tools K3"}</span>
                       <ChevronUp
@@ -590,7 +589,7 @@ export default function App() {
                   {/* Concentric Inner Dark Recessed Glass Panel */}
                   <GlassSurface variant="inner" className="p-3.5 sm:p-4">
                     {/* Recessed Dark Search Field */}
-                    <div className="flex items-center gap-2 rounded-full border border-[#D5A7B1]/20 bg-[#1B070D]/75 px-3.5 py-2 shadow-inner">
+                    <div className="flex items-center gap-2 rounded-[10px] border border-[#D5A7B1]/20 bg-[#1B070D]/75 px-3.5 py-2 shadow-inner">
                       <input
                         type="text"
                         value={heroFilter}
@@ -675,8 +674,7 @@ export default function App() {
           </div>
 
           {/* CONTINUOUS REGULATORY STANDARDS MARQUEE RIBBON */}
-          <div className="glass-obsidian relative mt-14 overflow-hidden rounded-2xl py-3 md:mt-16">
-            <BorderBeam size={90} duration={9} colorFrom="rgba(255,255,255,0.95)" colorTo="rgba(255,255,255,0.05)" />
+          <div className="glass-obsidian relative mt-14 overflow-hidden rounded-[8px] py-3 md:mt-16">
             <Marquee pauseOnHover className="[--duration:38s] [--gap:2.25rem]">
               {MARQUEE_SAFETY_STANDARDS.map((item) => (
                 <div
@@ -792,7 +790,7 @@ export default function App() {
               </h2>
             </div>
 
-            <div className="glass-obsidian mt-8 divide-y divide-[#D5A7B1]/16 overflow-hidden rounded-[26px] px-5 sm:px-7">
+            <div className="glass-obsidian mt-8 divide-y divide-[#D5A7B1]/16 overflow-hidden rounded-[10px] px-5 sm:px-7">
               {FAQ_ITEMS.map((item, idx) => {
                 const isOpen = openFaq === idx;
                 return (
@@ -865,7 +863,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setContactOpen(true)}
-                  className="pressable btn-bordeaux-pearl inline-flex min-h-[46px] items-center gap-2 rounded-full px-6 text-sm font-semibold"
+                  className="pressable btn-bordeaux-pearl inline-flex min-h-[46px] items-center gap-2 rounded-[10px] px-6 text-sm font-semibold"
                 >
                   <span>{lang === "id" ? "Hubungi Ahmad Rizki" : "Book a Strategy Call"}</span>
                   <ArrowUpRight className="h-4 w-4" strokeWidth={2.1} />
@@ -873,7 +871,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setResumeOpen(true)}
-                  className="pressable glass-pill-dark btn-shine inline-flex min-h-[46px] items-center gap-1.5 rounded-full px-5 text-sm font-medium"
+                  className="pressable glass-pill-dark btn-shine inline-flex min-h-[46px] items-center gap-1.5 rounded-[10px] px-5 text-sm font-medium"
                 >
                   <FileText className="h-4 w-4 text-[#D5A7B1]" strokeWidth={1.85} />
                   <span>{lang === "id" ? "Ringkas CV HRD" : "HRD Brief"}</span>
@@ -882,7 +880,7 @@ export default function App() {
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="pressable glass-pill-dark btn-shine inline-flex min-h-[46px] items-center rounded-full px-5 text-sm font-medium"
+                  className="pressable glass-pill-dark btn-shine inline-flex min-h-[46px] items-center rounded-[10px] px-5 text-sm font-medium"
                 >
                   WhatsApp
                 </a>
@@ -906,7 +904,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="pressable glass-pill-dark inline-flex min-h-[34px] items-center gap-1.5 rounded-full px-3 font-mono text-[11px] font-medium"
+                    className="pressable glass-pill-dark inline-flex min-h-[34px] items-center gap-1.5 rounded-[10px] px-3 font-mono text-[11px] font-medium"
                   >
                     {copiedEmail ? (
                       <Check className="h-3.5 w-3.5 text-[#F6ECEE]" />
@@ -1007,11 +1005,11 @@ export default function App() {
               transition={{ duration: 0.22, ease: EASE_EXPO }}
               className="fixed inset-x-0 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 flex justify-center px-4 lg:hidden"
             >
-              <div className="glass-obsidian flex items-center gap-1.5 rounded-full p-1.5 shadow-beautiful-lg">
+              <div className="glass-obsidian flex items-center gap-1.5 rounded-[12px] p-1.5 shadow-beautiful-lg">
                 <button
                   type="button"
                   onClick={() => setContactOpen(true)}
-                  className="pressable inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-white px-4 text-[13px] font-semibold whitespace-nowrap text-[#09090B] shadow-sm hover:bg-[#E4E4E7]"
+                  className="pressable inline-flex min-h-[42px] items-center gap-1.5 rounded-[10px] bg-white px-4 text-[13px] font-semibold whitespace-nowrap text-[#09090B] shadow-sm hover:bg-[#E4E4E7]"
                 >
                   <span>{lang === "id" ? "Wawancara" : "Interview"}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.2} />
@@ -1019,7 +1017,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setResumeOpen(true)}
-                  className="pressable glass-pill-dark inline-flex min-h-[42px] items-center gap-1.5 rounded-full px-3.5 text-[13px] font-medium whitespace-nowrap"
+                  className="pressable glass-pill-dark inline-flex min-h-[42px] items-center gap-1.5 rounded-[10px] px-3.5 text-[13px] font-medium whitespace-nowrap"
                 >
                   <FileText className="h-3.5 w-3.5" strokeWidth={1.85} />
                   <span>CV</span>
@@ -1028,7 +1026,7 @@ export default function App() {
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="pressable glass-pill-dark inline-flex min-h-[42px] items-center rounded-full px-3.5 text-[13px] font-medium whitespace-nowrap"
+                  className="pressable glass-pill-dark inline-flex min-h-[42px] items-center rounded-[10px] px-3.5 text-[13px] font-medium whitespace-nowrap"
                 >
                   WhatsApp
                 </a>
@@ -1047,7 +1045,7 @@ export default function App() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 8 }}
               transition={{ duration: 0.2, ease: EASE_EXPO }}
-              className="glass-obsidian fixed right-4 bottom-20 z-50 rounded-full px-4 py-2.5 font-mono text-xs font-medium text-[#F6ECEE] sm:right-6"
+              className="glass-obsidian fixed right-4 bottom-20 z-50 rounded-[10px] px-4 py-2.5 font-mono text-xs font-medium text-[#F6ECEE] sm:right-6"
             >
               {toastMsg}
             </motion.div>
