@@ -63,7 +63,7 @@ export function CaseStudiesSection({ lang, finePointer, onOpenStudy }: CaseStudi
                       type="button"
                       onClick={() => setFilterCat(tab.key)}
                       aria-pressed={active}
-                      className={`relative pressable min-h-[38px] rounded-[10px] px-4 text-xs font-semibold ${
+                      className={`relative pressable min-h-[38px] rounded-[20px] px-4 text-xs font-semibold ${
                         active ? "text-[#09090B]" : "glass-pill-dark"
                       }`}
                     >
@@ -90,7 +90,7 @@ export function CaseStudiesSection({ lang, finePointer, onOpenStudy }: CaseStudi
                   intensity={0.14}
                   borderGlow={0.4}
                   spotlightSize={320}
-                  className="glass-obsidian !p-4 flex h-full flex-col justify-between rounded-[10px]"
+                  className="glass-obsidian !p-4 flex h-full flex-col justify-between rounded-[20px]"
                   style={
                     {
                       "--spotlight-card-surface": "rgba(18, 18, 22, 0.58)",
@@ -99,7 +99,7 @@ export function CaseStudiesSection({ lang, finePointer, onOpenStudy }: CaseStudi
                   }
                 >
                   <div>
-                    <div className="bg-silk-sheen-panel overflow-hidden rounded-[10px] border border-white/10 p-2.5">
+                    <div className="bg-silk-sheen-panel overflow-hidden rounded-[20px] border border-white/10 p-2.5">
                       {finePointer ? (
                         <Lens zoomFactor={1.45} lensSize={145} ariaLabel={study.title[lang]}>
                           <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[8px] bg-[#09090B] shadow-beautiful-sm">

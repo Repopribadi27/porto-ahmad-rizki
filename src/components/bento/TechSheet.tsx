@@ -20,7 +20,7 @@ export function TechSheet({ lang }: TechSheetProps) {
     <section id="lembar" aria-labelledby="lembar-heading" className="mt-14 scroll-mt-24 sm:mt-24">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-[10px] border border-white/15 bg-white/[0.07] px-3 py-1 font-mono text-[10px] font-semibold tracking-wider text-[#D4D4D8] uppercase">
+          <span className="inline-flex items-center gap-1.5 rounded-[20px] border border-white/15 bg-white/[0.07] px-3 py-1 font-mono text-[10px] font-semibold tracking-wider text-[#D4D4D8] uppercase">
             <FileText className="h-3 w-3" strokeWidth={2} aria-hidden="true" />
             {lang === "id" ? "Lembar Teknis" : "Technical Sheet"}
           </span>

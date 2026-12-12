@@ -39,7 +39,7 @@ export function MetricsBand({ lang }: MetricsBandProps) {
     <section id="angka" aria-labelledby="angka-heading" className="mt-16 scroll-mt-24 md:mt-24">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div className="min-w-0">
-          <span className="inline-flex items-center gap-1.5 rounded-[10px] border border-white/15 bg-white/[0.07] px-3 py-1 font-mono text-[10px] font-semibold tracking-wider text-[#D4D4D8] uppercase">
+          <span className="inline-flex items-center gap-1.5 rounded-[20px] border border-white/15 bg-white/[0.07] px-3 py-1 font-mono text-[10px] font-semibold tracking-wider text-[#D4D4D8] uppercase">
             <Activity className="h-3 w-3" strokeWidth={2} aria-hidden="true" />
             {lang === "id" ? "Rekam Jejak Angka" : "Track Record in Numbers"}
           </span>
@@ -74,7 +74,7 @@ export function MetricsBand({ lang }: MetricsBandProps) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.5, ease: EASE_OUT, delay: idx * 0.06 }}
-              className="glass-inner hover-lift flex flex-col justify-between rounded-[10px] p-4"
+              className="glass-inner hover-lift flex flex-col justify-between rounded-[20px] p-4"
             >
               <span
                 aria-hidden="true"

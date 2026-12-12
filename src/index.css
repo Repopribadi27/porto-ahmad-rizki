@@ -2,8 +2,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Bricolage Grotesque", "Manrope", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   --animate-marquee: marquee var(--duration) infinite linear;
@@ -730,3 +730,46 @@ p {
     -webkit-backdrop-filter: blur(18px) saturate(130%);
   }
 }
+
+/* === DNA UI K3Tools (12 Des 2026): command center Operate ===
+   Panel solid graphite rounded besar, chip ikon, pill status, tombol pill,
+   tipografi Bricolage + Manrope + JetBrains Mono, dekorasi seminimal K3Tools. */
+.glass-obsidian {
+  background: linear-gradient(180deg, #14171E 0%, #0E1015 100%);
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  border-radius: 24px;
+  box-shadow:
+    0 18px 44px -20px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(230, 231, 233, 0.10);
+}
+.glass-obsidian::before {
+  background: linear-gradient(160deg, rgba(230,231,233,0.20) 0%, rgba(133,138,146,0.10) 55%, rgba(230,231,233,0.05) 100%);
+}
+.glass-inner {
+  background: #171A21;
+  border: 1px solid rgba(230, 231, 233, 0.09);
+  border-radius: 16px;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: inset 0 1px 0 rgba(230, 231, 233, 0.06);
+}
+.bg-silk-sheen-panel {
+  background-color: #10131A;
+  background-image: linear-gradient(180deg, rgba(230,231,233,0.045) 0%, rgba(23,26,33,0.0) 42%);
+}
+h1, h2, h3, .font-display {
+  letter-spacing: -0.02em;
+}
+button, a[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+button:active, a:active {
+  transform: scale(0.98);
+}
+@media (prefers-reduced-motion: reduce) {
+  button:active, a:active { transform: none; }
+}
+/* Beam & sheen dimatikan: dekorasi adalah data, seperti K3Tools */
+.beam-border::after, .sheen-auto::before { display: none; }
+.aurora-blob { opacity: 0.55; }

@@ -41,11 +41,11 @@ export function FieldGallery({ lang }: FieldGalleryProps) {
     <section
       id="lapangan"
       aria-labelledby="lapangan-heading"
-      className="glass-obsidian bg-silk-sheen-panel mt-14 scroll-mt-24 overflow-hidden rounded-[10px] p-4 sm:mt-24 sm:rounded-[10px] sm:p-8 lg:p-10"
+      className="glass-obsidian bg-silk-sheen-panel mt-14 scroll-mt-24 overflow-hidden rounded-[20px] p-4 sm:mt-24 sm:rounded-[20px] sm:p-8 lg:p-10"
     >
       <div className="flex flex-col justify-between gap-5 border-b border-white/10 pb-6 lg:flex-row lg:items-end">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-[10px] border border-white/15 bg-white/[0.07] px-3 py-1 font-mono text-[10px] font-semibold tracking-wider text-[#D4D4D8] uppercase">
+          <span className="inline-flex items-center gap-1.5 rounded-[20px] border border-white/15 bg-white/[0.07] px-3 py-1 font-mono text-[10px] font-semibold tracking-wider text-[#D4D4D8] uppercase">
             <Camera className="h-3 w-3" strokeWidth={2} />
             {lang === "id" ? "Dokumentasi Lapangan" : "Field Documentation"}
           </span>
@@ -88,7 +88,7 @@ export function FieldGallery({ lang }: FieldGalleryProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.55, ease: EASE_OUT, delay: idx * 0.09 }}
-            className={`group relative block overflow-hidden rounded-[10px] border border-white/12 bg-[#0B0B0E] text-left shadow-beautiful-md transition-colors duration-300 hover:border-white/25 ${
+            className={`group relative block overflow-hidden rounded-[20px] border border-white/12 bg-[#0B0B0E] text-left shadow-beautiful-md transition-colors duration-300 hover:border-white/25 ${
               idx === 1 ? "lg:mt-8" : idx === 2 ? "col-span-2 sm:col-span-1 lg:mt-16" : ""
             }`}
           >
@@ -125,7 +125,7 @@ export function FieldGallery({ lang }: FieldGalleryProps) {
               />
             </div>
 
-            <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-[10px] border border-white/15 bg-black/55 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wide text-white backdrop-blur-md">
+            <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-[20px] border border-white/15 bg-black/55 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wide text-white backdrop-blur-md">
               <span className="h-1.5 w-1.5 rounded-full bg-white" aria-hidden="true" />
               {photo.chip[lang]}
             </span>
