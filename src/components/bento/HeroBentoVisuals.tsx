@@ -24,23 +24,23 @@ export function HeroBentoVisuals({ lang, onSelectScenario }: Props) {
         onClick={() => onSelectScenario?.(0)}
         className="group glass-obsidian hover-lift pressable flex w-[84vw] max-w-[340px] shrink-0 snap-start flex-col rounded-[10px] p-3.5 text-left md:w-auto md:max-w-none"
       >
-        <div className="bg-silk-sheen-panel relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-[10px] border border-[#D5A7B1]/18 p-4">
+        <div className="bg-silk-sheen-panel relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-[10px] border border-[#A8ADB6]/18 p-4">
           <div className="relative z-10 w-full max-w-[245px] space-y-2.5 transition-transform duration-500 group-hover:scale-[1.03]">
             <div className="glass-inner flex items-center justify-between rounded-xl px-3 py-2.5">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#D5A7B1]/25 bg-[#59202F]/55 text-[#F6ECEE]">
-                  <HardHat className="h-4 w-4 text-[#D5A7B1]" strokeWidth={1.75} />
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#A8ADB6]/25 bg-[#333943]/55 text-[#E6E7E9]">
+                  <HardHat className="h-4 w-4 text-[#A8ADB6]" strokeWidth={1.75} />
                 </span>
                 <div>
-                  <div className="font-mono text-[10px] font-medium text-[#D5A7B1]">
+                  <div className="font-mono text-[10px] font-medium text-[#A8ADB6]">
                     PTW &amp; HIRADC
                   </div>
-                  <div className="text-xs font-semibold text-[#FFF9FA]">
+                  <div className="text-xs font-semibold text-[#F4F5F6]">
                     {lang === "id" ? "Kendali Area Kritis" : "Critical Zone Control"}
                   </div>
                 </div>
               </div>
-              <span className="rounded-[10px] bg-[#F6ECEE] px-2 py-0.5 font-mono text-[10px] font-bold text-[#2A0E16]">
+              <span className="rounded-[10px] bg-[#E6E7E9] px-2 py-0.5 font-mono text-[10px] font-bold text-[#171A21]">
                 PASS
               </span>
             </div>
@@ -55,8 +55,8 @@ export function HeroBentoVisuals({ lang, onSelectScenario }: Props) {
                   key={item.label}
                   className="glass-inner flex flex-col items-center justify-center gap-1 rounded-xl py-2"
                 >
-                  <item.icon className="h-3.5 w-3.5 text-[#D5A7B1]" strokeWidth={1.75} />
-                  <span className="font-mono text-[9px] font-medium text-[#F6ECEE]">
+                  <item.icon className="h-3.5 w-3.5 text-[#A8ADB6]" strokeWidth={1.75} />
+                  <span className="font-mono text-[9px] font-medium text-[#E6E7E9]">
                     {item.label}
                   </span>
                 </div>
@@ -67,10 +67,10 @@ export function HeroBentoVisuals({ lang, onSelectScenario }: Props) {
 
         <div className="flex items-start justify-between gap-2 px-2 pt-4 pb-1.5">
           <div>
-            <h3 className="text-base font-semibold tracking-tight text-[#FFF9FA]">
+            <h3 className="text-base font-semibold tracking-tight text-[#F4F5F6]">
               {lang === "id" ? "Pengawasan K3 & Izin Kerja" : "Site Safety & PTW Control"}
             </h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-[#DEBAC2]">
+            <p className="mt-1.5 text-xs leading-relaxed text-[#B9BEC6]">
               {lang === "id"
                 ? "Pengendalian pekerjaan berisiko tinggi berbasis HIRADC, otorisasi PTW, inspeksi APD wajib, dan kepatuhan UU No. 1/1970."
                 : "High-risk task governance via HIRADC matrices, Work Permits, PPE compliance, and statutory inspection checks."}
@@ -88,28 +88,28 @@ export function HeroBentoVisuals({ lang, onSelectScenario }: Props) {
         onClick={() => onSelectScenario?.(1)}
         className="group glass-obsidian hover-lift pressable flex w-[84vw] max-w-[340px] shrink-0 snap-start flex-col rounded-[10px] p-3.5 text-left md:w-auto md:max-w-none"
       >
-        <div className="bg-silk-sheen-panel relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-[10px] border border-[#D5A7B1]/18 p-4">
+        <div className="bg-silk-sheen-panel relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-[10px] border border-[#A8ADB6]/18 p-4">
           <div className="relative z-10 w-full max-w-[245px] transition-transform duration-500 group-hover:scale-[1.03]">
             <div className="glass-inner rounded-xl p-3">
-              <div className="flex items-center justify-between border-b border-[#D5A7B1]/18 pb-2">
-                <span className="text-[11px] font-semibold text-[#FFF9FA]">
+              <div className="flex items-center justify-between border-b border-[#A8ADB6]/18 pb-2">
+                <span className="text-[11px] font-semibold text-[#F4F5F6]">
                   {lang === "id" ? "Protokol Alat Berat & Angkat" : "Fleet P2H & Rigging Gate"}
                 </span>
-                <CheckCircle2 className="h-4 w-4 text-[#D5A7B1]" strokeWidth={1.85} />
+                <CheckCircle2 className="h-4 w-4 text-[#A8ADB6]" strokeWidth={1.85} />
               </div>
 
               <div className="mt-2.5 flex items-center justify-between text-[11px]">
-                <span className="text-[#DEBAC2]">
+                <span className="text-[#B9BEC6]">
                   {lang === "id" ? "Zona Eksklusi Kru" : "Exclusion Perimeter"}
                 </span>
-                <span className="font-mono font-semibold text-[#F6ECEE]">100% STERIL</span>
+                <span className="font-mono font-semibold text-[#E6E7E9]">100% STERIL</span>
               </div>
 
               <div className="mt-2 grid grid-cols-4 gap-1">
                 {["P2H", "JSA", "SLING", "LOTO"].map((tag) => (
                   <div
                     key={tag}
-                    className="flex h-6 items-center justify-center rounded-md border border-[#D5A7B1]/22 bg-[#59202F]/35 font-mono text-[9px] font-semibold text-[#F6ECEE]"
+                    className="flex h-6 items-center justify-center rounded-md border border-[#A8ADB6]/22 bg-[#333943]/35 font-mono text-[9px] font-semibold text-[#E6E7E9]"
                   >
                     {tag}
                   </div>
@@ -117,19 +117,19 @@ export function HeroBentoVisuals({ lang, onSelectScenario }: Props) {
               </div>
             </div>
 
-            <div className="mx-auto -mt-1.5 flex w-[88%] items-center justify-between rounded-b-xl border border-t-0 border-[#D5A7B1]/20 bg-[#2A0E16]/75 px-3 py-1.5 text-[10px] font-medium text-[#EAD7DC] backdrop-blur-md">
+            <div className="mx-auto -mt-1.5 flex w-[88%] items-center justify-between rounded-b-xl border border-t-0 border-[#A8ADB6]/20 bg-[#171A21]/75 px-3 py-1.5 text-[10px] font-medium text-[#D8DBDF] backdrop-blur-md">
               <span>Pinch-Point Free</span>
-              <span className="font-mono font-semibold text-[#F6ECEE]">0 Near-Miss</span>
+              <span className="font-mono font-semibold text-[#E6E7E9]">0 Near-Miss</span>
             </div>
           </div>
         </div>
 
         <div className="flex items-start justify-between gap-2 px-2 pt-4 pb-1.5">
           <div>
-            <h3 className="text-base font-semibold tracking-tight text-[#FFF9FA]">
+            <h3 className="text-base font-semibold tracking-tight text-[#F4F5F6]">
               {lang === "id" ? "Keselamatan Alat & Zona Eksklusi" : "Equipment P2H & Exclusion Zone"}
             </h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-[#DEBAC2]">
+            <p className="mt-1.5 text-xs leading-relaxed text-[#B9BEC6]">
               {lang === "id"
                 ? "Verifikasi metode kerja pra-operasi, log P2H alat berat & lifting gear, serta sterilisasi lintasan kru bebas beban menggantung."
                 : "Pre-lift engineering verification, daily heavy equipment P2H checks, and strict crew exclusion around suspended loads."}
@@ -147,8 +147,8 @@ export function HeroBentoVisuals({ lang, onSelectScenario }: Props) {
         onClick={() => onSelectScenario?.(2)}
         className="group glass-obsidian hover-lift pressable flex w-[84vw] max-w-[340px] shrink-0 snap-start flex-col rounded-[10px] p-3.5 text-left md:w-auto md:max-w-none"
       >
-        <div className="bg-silk-sheen-panel relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-[10px] border border-[#D5A7B1]/18 p-2.5">
-          <div className="relative h-full w-full overflow-hidden rounded-[8px] border border-[#D5A7B1]/25 bg-[#1B070D] shadow-beautiful-md">
+        <div className="bg-silk-sheen-panel relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden rounded-[10px] border border-[#A8ADB6]/18 p-2.5">
+          <div className="relative h-full w-full overflow-hidden rounded-[8px] border border-[#A8ADB6]/25 bg-[#0B0D11] shadow-beautiful-md">
             <img
               src="/images/tools-k3/01-dashboard-dark-4k.webp?v=bx2"
               alt="Tools K3 — Platform 18 Modul HSE"
@@ -158,13 +158,13 @@ export function HeroBentoVisuals({ lang, onSelectScenario }: Props) {
               loading="lazy"
               decoding="async"
             />
-            <div className="absolute right-2 bottom-2 left-2 flex items-center justify-between rounded-xl border border-[#D5A7B1]/25 bg-[#1B070D]/88 px-2.5 py-1.5 backdrop-blur-md">
-              <span className="flex items-center gap-1.5 text-[10px] font-semibold text-[#FFF9FA]">
-                <Layers className="h-3 w-3 text-[#D5A7B1]" strokeWidth={2} />
+            <div className="absolute right-2 bottom-2 left-2 flex items-center justify-between rounded-xl border border-[#A8ADB6]/25 bg-[#0B0D11]/88 px-2.5 py-1.5 backdrop-blur-md">
+              <span className="flex items-center gap-1.5 text-[10px] font-semibold text-[#F4F5F6]">
+                <Layers className="h-3 w-3 text-[#A8ADB6]" strokeWidth={2} />
                 <span>Tools K3 Suite</span>
               </span>
-              <span className="flex items-center gap-1 font-mono text-[9px] font-semibold text-[#F6ECEE]">
-                <Activity className="h-3 w-3 text-[#D5A7B1]" />
+              <span className="flex items-center gap-1 font-mono text-[9px] font-semibold text-[#E6E7E9]">
+                <Activity className="h-3 w-3 text-[#A8ADB6]" />
                 18 MODUL
               </span>
             </div>
@@ -173,10 +173,10 @@ export function HeroBentoVisuals({ lang, onSelectScenario }: Props) {
 
         <div className="flex items-start justify-between gap-2 px-2 pt-4 pb-1.5">
           <div>
-            <h3 className="text-base font-semibold tracking-tight text-[#FFF9FA]">
+            <h3 className="text-base font-semibold tracking-tight text-[#F4F5F6]">
               {lang === "id" ? "Platform Tools K3 & AI Audit" : "Tools K3 Suite & AI Automation"}
             </h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-[#DEBAC2]">
+            <p className="mt-1.5 text-xs leading-relaxed text-[#B9BEC6]">
               {lang === "id"
                 ? "Sistem web HSE buatan sendiri berisi 18 modul operasional plus otomatisasi Python & LLM untuk menyusun JSA/HIRADC cepat."
                 : "Self-built 18-module HSE platform paired with Python & LLM pipelines translating specs into structured JSA checklists."}

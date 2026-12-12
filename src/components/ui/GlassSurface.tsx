@@ -41,13 +41,13 @@ export function GlassSurface({
         <div className="mb-2.5 flex flex-col items-center gap-2 pt-0.5 text-center">
           {showHandleDots && (
             <div aria-hidden="true" className="flex items-center gap-1">
-              <span className="h-1 w-1 rounded-full bg-[#D5A7B1]/65" />
-              <span className="h-1 w-1 rounded-full bg-[#F6ECEE]/85" />
-              <span className="h-1 w-1 rounded-full bg-[#D5A7B1]/65" />
+              <span className="h-1 w-1 rounded-full bg-[#A8ADB6]/65" />
+              <span className="h-1 w-1 rounded-full bg-[#E6E7E9]/85" />
+              <span className="h-1 w-1 rounded-full bg-[#A8ADB6]/65" />
             </div>
           )}
           {statusPill && (
-            <span className="inline-flex items-center rounded-[10px] border border-[#D5A7B1]/28 bg-[#7E3546]/42 px-3 py-0.5 text-[11px] font-medium text-[#F6ECEE] backdrop-blur-md">
+            <span className="inline-flex items-center rounded-[10px] border border-[#A8ADB6]/28 bg-[#454B55]/42 px-3 py-0.5 text-[11px] font-medium text-[#E6E7E9] backdrop-blur-md">
               {statusPill}
             </span>
           )}

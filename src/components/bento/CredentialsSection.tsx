@@ -146,19 +146,19 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
       <Parallax speed={0.03} max={8} mobileMax={0} className="mx-auto max-w-2xl text-center">
         <h2
           id="credentials-heading"
-          className="text-2xl font-normal leading-tight tracking-[-0.03em] text-[#E2C2CA] [text-wrap:balance] sm:text-3xl lg:text-4xl"
+          className="text-2xl font-normal leading-tight tracking-[-0.03em] text-[#C4C9D1] [text-wrap:balance] sm:text-3xl lg:text-4xl"
         >
           {lang === "id" ? (
             <>
-              Sertifikasi <strong className="font-semibold text-[#FFF9FA]">AK3U Kemenaker RI,</strong> Teknik Sipil &amp; Ekosistem Digital K3
+              Sertifikasi <strong className="font-semibold text-[#F4F5F6]">AK3U Kemenaker RI,</strong> Teknik Sipil &amp; Ekosistem Digital K3
             </>
           ) : (
             <>
-              Accredited <strong className="font-semibold text-[#FFF9FA]">AK3U Kemenaker RI,</strong> Civil Engineering &amp; HSE Tooling
+              Accredited <strong className="font-semibold text-[#F4F5F6]">AK3U Kemenaker RI,</strong> Civil Engineering &amp; HSE Tooling
             </>
           )}
         </h2>
-        <p className="mt-3 text-sm leading-relaxed text-[#DEBAC2] [text-wrap:pretty] sm:text-base">
+        <p className="mt-3 text-sm leading-relaxed text-[#B9BEC6] [text-wrap:pretty] sm:text-base">
           {lang === "id"
             ? "Memadukan landasan hukum keselamatan kerja resmi, logika analisis bahaya fisik di lapangan, dan platform Tools K3 buatan sendiri."
             : "Uniting certified Indonesian OHS statutory governance, civil engineering hazard rigor, and bespoke operational safety software."}
@@ -171,18 +171,18 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
         <article className="glass-obsidian bg-silk-sheen-panel hover-lift grid items-stretch gap-6 overflow-hidden rounded-[10px] p-5 sm:p-8 lg:grid-cols-12 lg:gap-8">
           <div className="flex flex-col justify-between lg:col-span-7">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-[10px] border border-[#D5A7B1]/28 bg-[#59202F]/42 px-3 py-1 text-xs font-medium text-[#F6ECEE] backdrop-blur-md">
-                <Award className="h-3.5 w-3.5 text-[#D5A7B1]" strokeWidth={2} />
+              <div className="inline-flex items-center gap-2 rounded-[10px] border border-[#A8ADB6]/28 bg-[#333943]/42 px-3 py-1 text-xs font-medium text-[#E6E7E9] backdrop-blur-md">
+                <Award className="h-3.5 w-3.5 text-[#A8ADB6]" strokeWidth={2} />
                 <span>AK3U Kemenaker RI · PJK3 Mutiara Mutu Sertifikasi</span>
               </div>
 
-              <h3 className="mt-4 text-xl font-semibold tracking-[-0.02em] text-[#FFF9FA] sm:text-2xl lg:text-[1.75rem]">
+              <h3 className="mt-4 text-xl font-semibold tracking-[-0.02em] text-[#F4F5F6] sm:text-2xl lg:text-[1.75rem]">
                 {lang === "id"
                   ? "Kompetensi Ahli K3 Umum Resmi Lintas Industri"
                   : "Certified General OHS Expert Governance"}
               </h3>
 
-              <p className="mt-2.5 max-w-[60ch] text-sm leading-relaxed text-[#EAD7DC]">
+              <p className="mt-2.5 max-w-[60ch] text-sm leading-relaxed text-[#D8DBDF]">
                 {lang === "id"
                   ? "Lulusan pembinaan dan sertifikasi resmi Ahli K3 Umum Kementerian Ketenagakerjaan RI bersama PJK3 Mutiara Mutu Sertifikasi. Mengawal penerapan UU No. 1/1970, audit SMK3 PP No. 50/2012, kelembagaan P2K3, hingga pengawasan K3 mekanik, listrik, kebakaran, dan konstruksi."
                   : "Graduate of the Ministry of Manpower (Kemenaker RI) AK3U certification at accredited PJK3 Mutiara Mutu Sertifikasi—enforcing Law No. 1/1970, SMK3 PP 50/2012 audits, P2K3 governance, and multi-sector workplace controls."}
@@ -197,10 +197,10 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
                 ].map((law) => (
                   <div
                     key={law.code}
-                    className="rounded-xl border border-[#D5A7B1]/18 bg-[#1B070D]/60 px-3 py-2"
+                    className="rounded-xl border border-[#A8ADB6]/18 bg-[#0B0D11]/60 px-3 py-2"
                   >
-                    <div className="font-mono text-[10px] font-semibold text-[#F6ECEE]">{law.code}</div>
-                    <div className="mt-0.5 text-[11px] text-[#DEBAC2]">{law.desc}</div>
+                    <div className="font-mono text-[10px] font-semibold text-[#E6E7E9]">{law.code}</div>
+                    <div className="mt-0.5 text-[11px] text-[#B9BEC6]">{law.desc}</div>
                   </div>
                 ))}
               </div>
@@ -214,7 +214,7 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
                 className="pressable glass-pill-dark inline-flex min-h-[42px] items-center gap-1.5 rounded-[10px] px-4 text-xs font-medium"
               >
                 <span>mutiaramutusertifikasi.com</span>
-                <ExternalLink className="h-3.5 w-3.5 text-[#D5A7B1]" strokeWidth={1.85} />
+                <ExternalLink className="h-3.5 w-3.5 text-[#A8ADB6]" strokeWidth={1.85} />
               </a>
 
               <button
@@ -229,14 +229,14 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
           </div>
 
           <div className="lg:col-span-5">
-            <div className="glass-inner relative flex h-[350px] flex-col justify-end overflow-hidden rounded-[10px] bg-[#260C14] sm:h-[385px] lg:min-h-[370px]">
+            <div className="glass-inner relative flex h-[350px] flex-col justify-end overflow-hidden rounded-[10px] bg-[#12151C] sm:h-[385px] lg:min-h-[370px]">
               {/* Soft Garnet Studio Silk Vignette Mask so photo merges smoothly */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0"
                 style={{
                   background:
-                    "radial-gradient(ellipse 80% 72% at 50% 38%, rgba(126, 53, 70, 0.25) 0%, rgba(42, 14, 22, 0.72) 64%, #1B070D 100%)",
+                    "radial-gradient(ellipse 80% 72% at 50% 38%, rgba(69, 75, 85, 0.25) 0%, rgba(23, 26, 33, 0.72) 64%, #0B0D11 100%)",
                 }}
               />
 
@@ -265,32 +265,32 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
                 className="pointer-events-none absolute inset-0 z-15"
                 style={{
                   background:
-                    "radial-gradient(ellipse 76% 74% at 50% 42%, transparent 48%, rgba(42, 14, 22, 0.52) 82%, rgba(27, 7, 13, 0.92) 100%)",
+                    "radial-gradient(ellipse 76% 74% at 50% 42%, transparent 48%, rgba(23, 26, 33, 0.52) 82%, rgba(11, 13, 17, 0.92) 100%)",
                 }}
               />
 
               {/* Smooth Velvet Scrim Anchoring the Verified Card */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-32 bg-gradient-to-t from-[#1B070D] via-[#1B070D]/75 to-transparent"
+                className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-32 bg-gradient-to-t from-[#0B0D11] via-[#0B0D11]/75 to-transparent"
               />
 
               {/* Floating Verified Credential Strip */}
-              <div className="relative z-30 m-3 mt-auto flex items-center justify-between gap-2 rounded-[8px] border border-[#D5A7B1]/25 bg-[#240B12]/85 px-3.5 py-2.5 backdrop-blur-md">
+              <div className="relative z-30 m-3 mt-auto flex items-center justify-between gap-2 rounded-[8px] border border-[#A8ADB6]/25 bg-[#10131A]/85 px-3.5 py-2.5 backdrop-blur-md">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#F6ECEE] to-[#D5A7B1] text-[#2A0E16] shadow-xs">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#E6E7E9] to-[#A8ADB6] text-[#171A21] shadow-xs">
                     <ShieldCheck className="h-4 w-4" strokeWidth={2.1} />
                   </span>
                   <div className="min-w-0">
-                    <div className="truncate text-xs font-semibold text-[#FFF9FA]">
+                    <div className="truncate text-xs font-semibold text-[#F4F5F6]">
                       Ahmad Rizki Syah Putra, S.T.
                     </div>
-                    <div className="truncate text-[10px] text-[#D5A7B1]">
+                    <div className="truncate text-[10px] text-[#A8ADB6]">
                       AK3U Kemenaker RI · HSE Officer
                     </div>
                   </div>
                 </div>
-                <span className="shrink-0 rounded-[10px] bg-[#F6ECEE] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#2A0E16]">
+                <span className="shrink-0 rounded-[10px] bg-[#E6E7E9] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#171A21]">
                   VERIFIED
                 </span>
               </div>
@@ -299,63 +299,63 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
         </article>
 
         {/* SECONDARY 2-COL EDITORIAL SPLIT INSIDE ONE GARNET SHEET */}
-        <div className="glass-obsidian grid grid-cols-1 overflow-hidden rounded-[10px] md:grid-cols-2 md:divide-x md:divide-[#D5A7B1]/16">
+        <div className="glass-obsidian grid grid-cols-1 overflow-hidden rounded-[10px] md:grid-cols-2 md:divide-x md:divide-[#A8ADB6]/16">
           <article className="flex flex-col justify-between p-6 sm:p-8">
             <div>
               <div className="flex items-center justify-between">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#D5A7B1]/25 bg-[#59202F]/40 text-[#F6ECEE]">
-                  <GraduationCap className="h-5 w-5 text-[#D5A7B1]" strokeWidth={1.85} />
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#A8ADB6]/25 bg-[#333943]/40 text-[#E6E7E9]">
+                  <GraduationCap className="h-5 w-5 text-[#A8ADB6]" strokeWidth={1.85} />
                 </span>
-                <span className="font-mono text-xs font-medium text-[#D5A7B1]">OKT 2026</span>
+                <span className="font-mono text-xs font-medium text-[#A8ADB6]">OKT 2026</span>
               </div>
 
-              <h3 className="mt-5 text-lg font-semibold tracking-tight text-[#FFF9FA]">
+              <h3 className="mt-5 text-lg font-semibold tracking-tight text-[#F4F5F6]">
                 {lang === "id" ? "S1 Teknik Sipil & Kontrol Fisik Lapangan" : "B.Eng. Civil Engineering Rigor"}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#DEBAC2]">
+              <p className="mt-2 text-sm leading-relaxed text-[#B9BEC6]">
                 {lang === "id"
                   ? "Latar belakang rekayasa Teknik Sipil mempertajam inspeksi di titik sumber bahaya—validasi metode pengangkatan berat, stabilitas area kerja, izin PTW, serta zona eksklusi kru."
                   : "Civil engineering discipline elevates physical hazard inspection across heavy lifting plans, structural zone safety, PTW clearance, and zero-incident site execution."}
               </p>
             </div>
 
-            <div className="mt-5 flex items-center justify-between border-t border-[#D5A7B1]/16 pt-4 text-xs">
-              <span className="text-[#BA8693]">Tuban &amp; Surabaya · All Indonesia</span>
+            <div className="mt-5 flex items-center justify-between border-t border-[#A8ADB6]/16 pt-4 text-xs">
+              <span className="text-[#8E939C]">Tuban &amp; Surabaya · All Indonesia</span>
               <button
                 type="button"
                 onClick={onOpenResume}
-                className="font-semibold text-[#F6ECEE] hover:text-white"
+                className="font-semibold text-[#E6E7E9] hover:text-white"
               >
                 {lang === "id" ? "Lihat Kualifikasi →" : "View Credentials →"}
               </button>
             </div>
           </article>
 
-          <article className="flex flex-col justify-between border-t border-[#D5A7B1]/16 p-6 sm:p-8 md:border-t-0">
+          <article className="flex flex-col justify-between border-t border-[#A8ADB6]/16 p-6 sm:p-8 md:border-t-0">
             <div>
               <div className="flex items-center justify-between">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#D5A7B1]/25 bg-[#59202F]/40 text-[#F6ECEE]">
-                  <Layers className="h-5 w-5 text-[#D5A7B1]" strokeWidth={1.85} />
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#A8ADB6]/25 bg-[#333943]/40 text-[#E6E7E9]">
+                  <Layers className="h-5 w-5 text-[#A8ADB6]" strokeWidth={1.85} />
                 </span>
-                <span className="font-mono text-xs font-semibold text-[#F6ECEE]">18 MODUL HSE</span>
+                <span className="font-mono text-xs font-semibold text-[#E6E7E9]">18 MODUL HSE</span>
               </div>
 
-              <h3 className="mt-5 text-lg font-semibold tracking-tight text-[#FFF9FA]">
+              <h3 className="mt-5 text-lg font-semibold tracking-tight text-[#F4F5F6]">
                 {lang === "id" ? "Arsitek Platform Web Tools K3" : "Creator of Tools K3 Platform"}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#DEBAC2]">
+              <p className="mt-2 text-sm leading-relaxed text-[#B9BEC6]">
                 {lang === "id"
                   ? "Merancang aplikasi operasional Tools K3 (18 modul) bersama skrip Python/AI untuk memangkas kerja administratif Safety Man—dari IBPR 5×5, patroli 17 titik, PTW hingga laporan P2K3."
                   : "Built the 18-module Tools K3 workspace and Python/AI pipelines automating daily shift patrols, IBPR matrices, Work Permits, PER.03/MEN/1998 metrics, and P2K3 exports."}
               </p>
             </div>
 
-            <div className="mt-5 flex items-center justify-between border-t border-[#D5A7B1]/16 pt-4 text-xs">
-              <span className="text-[#BA8693]">Offline-First + Cloud Sync</span>
+            <div className="mt-5 flex items-center justify-between border-t border-[#A8ADB6]/16 pt-4 text-xs">
+              <span className="text-[#8E939C]">Offline-First + Cloud Sync</span>
               <button
                 type="button"
                 onClick={onExploreTools}
-                className="font-semibold text-[#F6ECEE] hover:text-white"
+                className="font-semibold text-[#E6E7E9] hover:text-white"
               >
                 {lang === "id" ? "Lihat Galeri 4K →" : "Inspect 4K Gallery →"}
               </button>
@@ -367,23 +367,23 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
         <div className="glass-obsidian overflow-hidden rounded-[10px] p-5 sm:p-8">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <h3 className="text-lg font-semibold tracking-tight text-[#FFF9FA] sm:text-xl">
+              <h3 className="text-lg font-semibold tracking-tight text-[#F4F5F6] sm:text-xl">
                 {lang === "id" ? "Sertifikat & Bukti Pembinaan Resmi" : "Certificates & Official Training Proof"}
               </h3>
-              <p className="mt-0.5 text-xs text-[#DEBAC2]">
+              <p className="mt-0.5 text-xs text-[#B9BEC6]">
                 {lang === "id"
                   ? "Dokumen asli hasil pembinaan di PT Mutiara Mutu Sertifikasi — klik untuk memperbesar."
                   : "Original documents from PT Mutiara Mutu Sertifikasi training — click to enlarge."}
               </p>
             </div>
-            <span className="rounded-[10px] border border-[#D5A7B1]/30 bg-[#59202F]/40 px-3 py-1 font-mono text-[10px] font-semibold tracking-wider text-[#F6ECEE]">
+            <span className="rounded-[10px] border border-[#A8ADB6]/30 bg-[#333943]/40 px-3 py-1 font-mono text-[10px] font-semibold tracking-wider text-[#E6E7E9]">
               {lang === "id" ? "4 DOKUMEN · DES 2026" : "4 DOCUMENTS · DEC 2026"}
             </span>
           </div>
 
           <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-12">
             {/* AK3U flagship certificate */}
-            <article className="overflow-hidden rounded-[10px] border border-[#D5A7B1]/22 bg-[#1B070D]/60 lg:col-span-5">
+            <article className="overflow-hidden rounded-[10px] border border-[#A8ADB6]/22 bg-[#0B0D11]/60 lg:col-span-5">
               <button
                 type="button"
                 onClick={() => setCertIdx(0)}
@@ -401,25 +401,25 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
                   className="aspect-[1700/2200] w-full scale-[1.05] object-cover object-top transition-transform duration-500 group-hover:scale-[1.07]"
                 />
                 </Parallax>
-                <span className="absolute right-3 bottom-3 rounded-[10px] bg-[#2A0E16]/85 px-3 py-1 text-[11px] font-semibold text-[#F6ECEE] backdrop-blur-md">
+                <span className="absolute right-3 bottom-3 rounded-[10px] bg-[#171A21]/85 px-3 py-1 text-[11px] font-semibold text-[#E6E7E9] backdrop-blur-md">
                   {lang === "id" ? "Perbesar" : "Enlarge"}
                 </span>
               </button>
               <div className="p-5">
                 <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                  <span className="font-mono text-[11px] font-semibold whitespace-nowrap text-[#D5A7B1]">{CERTIFICATES[0].number}</span>
-                  <span className="font-mono text-[11px] whitespace-nowrap text-[#BA8693]">{CERTIFICATES[0].date[lang]}</span>
+                  <span className="font-mono text-[11px] font-semibold whitespace-nowrap text-[#A8ADB6]">{CERTIFICATES[0].number}</span>
+                  <span className="font-mono text-[11px] whitespace-nowrap text-[#8E939C]">{CERTIFICATES[0].date[lang]}</span>
                 </div>
-                <h4 className="mt-2 text-base font-semibold leading-snug text-[#FFF9FA]">
+                <h4 className="mt-2 text-base font-semibold leading-snug text-[#F4F5F6]">
                   {CERTIFICATES[0].title[lang]}
                 </h4>
-                <p className="mt-1 text-xs font-medium text-[#D5A7B1]">{CERTIFICATES[0].issuer[lang]}</p>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#DEBAC2]">{CERTIFICATES[0].desc[lang]}</p>
+                <p className="mt-1 text-xs font-medium text-[#A8ADB6]">{CERTIFICATES[0].issuer[lang]}</p>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#B9BEC6]">{CERTIFICATES[0].desc[lang]}</p>
                 <div className="mt-3.5 flex flex-wrap gap-1.5">
                   {CERTIFICATES[0].chips[lang].map((chip) => (
                     <span
                       key={chip}
-                      className="rounded-[10px] border border-[#D5A7B1]/25 bg-[#59202F]/35 px-2.5 py-0.5 text-[11px] font-medium text-[#F6ECEE]"
+                      className="rounded-[10px] border border-[#A8ADB6]/25 bg-[#333943]/35 px-2.5 py-0.5 text-[11px] font-medium text-[#E6E7E9]"
                     >
                       {chip}
                     </span>
@@ -435,7 +435,7 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
                 return (
                   <article
                     key={cert.id}
-                    className="flex flex-1 gap-4 overflow-hidden rounded-[10px] border border-[#D5A7B1]/22 bg-[#1B070D]/60 p-4 sm:gap-5 sm:p-5"
+                    className="flex flex-1 gap-4 overflow-hidden rounded-[10px] border border-[#A8ADB6]/22 bg-[#0B0D11]/60 p-4 sm:gap-5 sm:p-5"
                   >
                     <button
                       type="button"
@@ -455,20 +455,20 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
                     </button>
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#D5A7B1]/25 bg-[#59202F]/40">
-                          <CertIcon className="h-4 w-4 text-[#D5A7B1]" strokeWidth={1.85} />
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#A8ADB6]/25 bg-[#333943]/40">
+                          <CertIcon className="h-4 w-4 text-[#A8ADB6]" strokeWidth={1.85} />
                         </span>
-                        <span className="font-mono text-[11px] font-semibold whitespace-nowrap text-[#D5A7B1]">{cert.number}</span>
-                        <span className="font-mono text-[11px] whitespace-nowrap text-[#BA8693]">{cert.date[lang]}</span>
+                        <span className="font-mono text-[11px] font-semibold whitespace-nowrap text-[#A8ADB6]">{cert.number}</span>
+                        <span className="font-mono text-[11px] whitespace-nowrap text-[#8E939C]">{cert.date[lang]}</span>
                       </div>
-                      <h4 className="mt-2 text-base font-semibold leading-snug text-[#FFF9FA]">{cert.title[lang]}</h4>
-                      <p className="mt-0.5 text-xs font-medium text-[#D5A7B1]">{cert.issuer[lang]}</p>
-                      <p className="mt-2 text-sm leading-relaxed text-[#DEBAC2]">{cert.desc[lang]}</p>
+                      <h4 className="mt-2 text-base font-semibold leading-snug text-[#F4F5F6]">{cert.title[lang]}</h4>
+                      <p className="mt-0.5 text-xs font-medium text-[#A8ADB6]">{cert.issuer[lang]}</p>
+                      <p className="mt-2 text-sm leading-relaxed text-[#B9BEC6]">{cert.desc[lang]}</p>
                       <div className="mt-3 flex flex-wrap gap-1.5">
                         {cert.chips[lang].map((chip) => (
                           <span
                             key={chip}
-                            className="rounded-[10px] border border-[#D5A7B1]/25 bg-[#59202F]/35 px-2.5 py-0.5 text-[11px] font-medium text-[#F6ECEE]"
+                            className="rounded-[10px] border border-[#A8ADB6]/25 bg-[#333943]/35 px-2.5 py-0.5 text-[11px] font-medium text-[#E6E7E9]"
                           >
                             {chip}
                           </span>
@@ -485,32 +485,32 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
 
       {/* CROSS-SECTOR HRD READINESS */}
       <div id="sektor" className="glass-obsidian mt-6 scroll-mt-24 overflow-hidden rounded-[10px]">
-        <div className="flex flex-col justify-between gap-3 border-b border-[#D5A7B1]/16 px-5 py-5 sm:px-8 md:flex-row md:items-center">
+        <div className="flex flex-col justify-between gap-3 border-b border-[#A8ADB6]/16 px-5 py-5 sm:px-8 md:flex-row md:items-center">
           <div>
-            <h3 className="text-lg font-semibold tracking-tight text-[#FFF9FA] sm:text-xl">
+            <h3 className="text-lg font-semibold tracking-tight text-[#F4F5F6] sm:text-xl">
               {lang === "id"
                 ? "Kesiapan Penempatan Lintas Sektor Industri"
                 : "Cross-Industry Deployment Readiness"}
             </h3>
-            <p className="mt-0.5 text-xs text-[#DEBAC2]">
+            <p className="mt-0.5 text-xs text-[#B9BEC6]">
               {lang === "id"
                 ? "Adaptif untuk peran HSE Officer, Safety Supervisor, SMK3 Compliance, dan Digital HSE."
                 : "Ready for HSE Officer, Safety Supervisor, SMK3 Compliance, and Digital HSE placements."}
             </p>
           </div>
-          <div className="hidden items-center gap-2 text-xs font-medium text-[#EAD7DC] lg:flex">
+          <div className="hidden items-center gap-2 text-xs font-medium text-[#D8DBDF] lg:flex">
             <span>Konstruksi</span>
-            <span className="text-[#D5A7B1]/45">·</span>
+            <span className="text-[#A8ADB6]/45">·</span>
             <span>Manufaktur</span>
-            <span className="text-[#D5A7B1]/45">·</span>
+            <span className="text-[#A8ADB6]/45">·</span>
             <span>Energi &amp; B3</span>
-            <span className="text-[#D5A7B1]/45">·</span>
+            <span className="text-[#A8ADB6]/45">·</span>
             <span>Logistik</span>
           </div>
         </div>
 
         {/* Desktop 4-Column Hairline Matrix */}
-        <div className="hidden lg:grid lg:grid-cols-4 lg:divide-x lg:divide-[#D5A7B1]/16">
+        <div className="hidden lg:grid lg:grid-cols-4 lg:divide-x lg:divide-[#A8ADB6]/16">
           {HRD_SECTOR_READINESS.map((sec, idx) => {
             const Icon = SECTOR_ICONS[idx % SECTOR_ICONS.length];
             const isActive = activeSectorIdx === idx;
@@ -522,8 +522,8 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
                 onClick={() => setActiveSectorIdx(idx)}
                 className={`flex flex-col justify-between p-6 text-left transition-colors ${
                   isActive
-                    ? "bg-gradient-to-b from-[#7E3546]/22 to-[#59202F]/12"
-                    : "hover:bg-[#59202F]/18"
+                    ? "bg-gradient-to-b from-[#454B55]/22 to-[#333943]/12"
+                    : "hover:bg-[#333943]/18"
                 }`}
               >
                 <div>
@@ -531,20 +531,20 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
                     <span
                       className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors ${
                         isActive
-                          ? "bg-gradient-to-br from-[#F6ECEE] to-[#D5A7B1] text-[#2A0E16] shadow-xs"
-                          : "border border-[#D5A7B1]/22 bg-[#59202F]/35 text-[#F6ECEE]"
+                          ? "bg-gradient-to-br from-[#E6E7E9] to-[#A8ADB6] text-[#171A21] shadow-xs"
+                          : "border border-[#A8ADB6]/22 bg-[#333943]/35 text-[#E6E7E9]"
                       }`}
                     >
                       <Icon className="h-4 w-4" strokeWidth={1.85} />
                     </span>
-                    <div className="text-sm font-semibold leading-snug text-[#FFF9FA]">
+                    <div className="text-sm font-semibold leading-snug text-[#F4F5F6]">
                       {sec.title[lang]}
                     </div>
                   </div>
-                  <p className="mt-3 text-xs leading-relaxed text-[#DEBAC2]">{sec.focus[lang]}</p>
+                  <p className="mt-3 text-xs leading-relaxed text-[#B9BEC6]">{sec.focus[lang]}</p>
                 </div>
 
-                <div className="mt-5 font-mono text-[10px] font-medium text-[#D5A7B1]">
+                <div className="mt-5 font-mono text-[10px] font-medium text-[#A8ADB6]">
                   {sec.standards}
                 </div>
               </button>
@@ -567,7 +567,7 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
                   onClick={() => setActiveSectorIdx(idx)}
                   className={`pressable inline-flex min-h-[40px] shrink-0 snap-start items-center gap-1.5 rounded-[10px] px-3.5 text-xs font-semibold transition-colors ${
                     isSelected
-                      ? "bg-[#F6ECEE] text-[#2A0E16]"
+                      ? "bg-[#E6E7E9] text-[#171A21]"
                       : "glass-pill-dark"
                   }`}
                 >
@@ -588,13 +588,13 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
               className="glass-inner mt-3 rounded-[8px] p-4"
             >
               <div className="flex items-center gap-2.5">
-                <ActiveSectorIcon className="h-4 w-4 text-[#D5A7B1]" strokeWidth={2} />
-                <div className="text-sm font-semibold text-[#FFF9FA]">{activeSector.title[lang]}</div>
+                <ActiveSectorIcon className="h-4 w-4 text-[#A8ADB6]" strokeWidth={2} />
+                <div className="text-sm font-semibold text-[#F4F5F6]">{activeSector.title[lang]}</div>
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-[#EAD7DC]">
+              <p className="mt-2 text-xs leading-relaxed text-[#D8DBDF]">
                 {activeSector.focus[lang]}
               </p>
-              <div className="mt-3 font-mono text-[10px] font-medium text-[#D5A7B1]">
+              <div className="mt-3 font-mono text-[10px] font-medium text-[#A8ADB6]">
                 {activeSector.standards}
               </div>
             </motion.div>

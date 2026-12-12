@@ -42,7 +42,7 @@ export function CaseStudyModal({ study, lang, onClose }: CaseModalProps) {
     <AnimatePresence>
       {study && (
         <motion.div
-          className="fixed inset-0 z-[100] flex items-end justify-center bg-[#17060B]/80 p-0 backdrop-blur-md sm:items-center sm:p-4"
+          className="fixed inset-0 z-[100] flex items-end justify-center bg-[#08090C]/80 p-0 backdrop-blur-md sm:items-center sm:p-4"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -55,28 +55,28 @@ export function CaseStudyModal({ study, lang, onClose }: CaseModalProps) {
           aria-labelledby="caseModalTitle"
         >
           <motion.div
-            className="glass-obsidian relative w-full max-w-2xl overflow-hidden rounded-t-[28px] text-[#FFF9FA] sm:rounded-[10px]"
+            className="glass-obsidian relative w-full max-w-2xl overflow-hidden rounded-t-[28px] text-[#F4F5F6] sm:rounded-[10px]"
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 16 }}
             transition={{ duration: 0.24, ease: [0.32, 0.72, 0, 1] }}
           >
             <div className="max-h-[88dvh] overflow-y-auto overscroll-contain p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:max-h-[90vh] sm:p-8">
-              <div className="flex items-start justify-between gap-4 border-b border-[#D5A7B1]/16 pb-5">
+              <div className="flex items-start justify-between gap-4 border-b border-[#A8ADB6]/16 pb-5">
                 <div>
-                  <div className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#D5A7B1]/25 bg-[#59202F]/42 px-3 py-1 font-mono text-[11px] font-medium text-[#F6ECEE]">
-                    <ShieldCheck className="h-3.5 w-3.5 text-[#D5A7B1]" strokeWidth={1.8} />
+                  <div className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#A8ADB6]/25 bg-[#333943]/42 px-3 py-1 font-mono text-[11px] font-medium text-[#E6E7E9]">
+                    <ShieldCheck className="h-3.5 w-3.5 text-[#A8ADB6]" strokeWidth={1.8} />
                     <span>
                       {study.tag[lang]} · {study.location}
                     </span>
                   </div>
                   <h3
                     id="caseModalTitle"
-                    className="mt-3 text-2xl font-bold tracking-[-0.025em] text-[#FFF9FA] sm:text-3xl"
+                    className="mt-3 text-2xl font-bold tracking-[-0.025em] text-[#F4F5F6] sm:text-3xl"
                   >
                     {study.title[lang]}
                   </h3>
-                  <p className="mt-1 text-sm text-[#DEBAC2]">{study.subtitle[lang]}</p>
+                  <p className="mt-1 text-sm text-[#B9BEC6]">{study.subtitle[lang]}</p>
                 </div>
                 <button
                   type="button"
@@ -88,7 +88,7 @@ export function CaseStudyModal({ study, lang, onClose }: CaseModalProps) {
                 </button>
               </div>
 
-              <div className="mt-6 overflow-hidden rounded-[8px] border border-[#D5A7B1]/22 bg-[#1B070D]">
+              <div className="mt-6 overflow-hidden rounded-[8px] border border-[#A8ADB6]/22 bg-[#0B0D11]">
                 <img
                   src={study.image}
                   alt={study.title[lang]}
@@ -97,28 +97,28 @@ export function CaseStudyModal({ study, lang, onClose }: CaseModalProps) {
                 />
               </div>
 
-              <div className="glass-inner mt-5 grid grid-cols-3 divide-x divide-[#D5A7B1]/16 rounded-[8px] p-3.5">
+              <div className="glass-inner mt-5 grid grid-cols-3 divide-x divide-[#A8ADB6]/16 rounded-[8px] p-3.5">
                 {study.metrics.map((m) => (
                   <div key={m.value} className="px-3 first:pl-1 last:pr-1">
-                    <div className="text-[11px] text-[#D5A7B1]">{m.label[lang]}</div>
-                    <div className="mt-0.5 font-mono text-xs font-semibold tabular-nums text-[#FFF9FA] sm:text-sm">
+                    <div className="text-[11px] text-[#A8ADB6]">{m.label[lang]}</div>
+                    <div className="mt-0.5 font-mono text-xs font-semibold tabular-nums text-[#F4F5F6] sm:text-sm">
                       {m.value}
                     </div>
                   </div>
                 ))}
               </div>
 
-              <p className="mt-5 text-sm leading-relaxed text-[#EAD7DC]">{study.overview[lang]}</p>
+              <p className="mt-5 text-sm leading-relaxed text-[#D8DBDF]">{study.overview[lang]}</p>
 
-              <div className="mt-6 grid gap-5 border-t border-[#D5A7B1]/16 pt-5 sm:grid-cols-2">
+              <div className="mt-6 grid gap-5 border-t border-[#A8ADB6]/16 pt-5 sm:grid-cols-2">
                 <div className="glass-inner rounded-[8px] p-4">
-                  <div className="mb-2.5 font-mono text-xs font-semibold text-[#D5A7B1] uppercase">
+                  <div className="mb-2.5 font-mono text-xs font-semibold text-[#A8ADB6] uppercase">
                     {lang === "id" ? "Potensi Bahaya" : "Identified Hazards"}
                   </div>
-                  <ul className="space-y-2 text-xs leading-relaxed text-[#EAD7DC]">
+                  <ul className="space-y-2 text-xs leading-relaxed text-[#D8DBDF]">
                     {study.hazards[lang].map((h, i) => (
                       <li key={h} className="flex gap-2.5">
-                        <span className="font-mono text-[11px] font-medium text-[#BA8693]">0{i + 1}</span>
+                        <span className="font-mono text-[11px] font-medium text-[#8E939C]">0{i + 1}</span>
                         <span>{h}</span>
                       </li>
                     ))}
@@ -126,13 +126,13 @@ export function CaseStudyModal({ study, lang, onClose }: CaseModalProps) {
                 </div>
 
                 <div className="glass-inner rounded-[8px] p-4">
-                  <div className="mb-2.5 font-mono text-xs font-semibold text-[#F6ECEE] uppercase">
+                  <div className="mb-2.5 font-mono text-xs font-semibold text-[#E6E7E9] uppercase">
                     {lang === "id" ? "Pengendalian K3" : "Safety Controls"}
                   </div>
-                  <ul className="space-y-2 text-xs leading-relaxed text-[#FFF9FA]">
+                  <ul className="space-y-2 text-xs leading-relaxed text-[#F4F5F6]">
                     {study.controls[lang].map((c, i) => (
                       <li key={c} className="flex gap-2.5">
-                        <span className="font-mono text-[11px] font-semibold text-[#D5A7B1]">0{i + 1}</span>
+                        <span className="font-mono text-[11px] font-semibold text-[#A8ADB6]">0{i + 1}</span>
                         <span>{c}</span>
                       </li>
                     ))}
@@ -142,10 +142,10 @@ export function CaseStudyModal({ study, lang, onClose }: CaseModalProps) {
 
               <div className="glass-inner mt-6 flex flex-wrap items-center justify-between gap-4 rounded-[8px] p-5">
                 <div className="max-w-md">
-                  <div className="font-mono text-[11px] font-semibold text-[#D5A7B1] uppercase">
+                  <div className="font-mono text-[11px] font-semibold text-[#A8ADB6] uppercase">
                     {lang === "id" ? "Hasil Kepatuhan K3" : "Verified Safety Outcome"}
                   </div>
-                  <div className="mt-1 text-sm font-medium leading-relaxed text-[#FFF9FA]">
+                  <div className="mt-1 text-sm font-medium leading-relaxed text-[#F4F5F6]">
                     {study.outcome[lang]}
                   </div>
                 </div>
@@ -241,7 +241,7 @@ export function ContactModal({ open, lang, onClose, onToast }: ContactModalProps
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-[100] flex items-end justify-center bg-[#17060B]/80 p-0 backdrop-blur-md sm:items-center sm:p-4"
+          className="fixed inset-0 z-[100] flex items-end justify-center bg-[#08090C]/80 p-0 backdrop-blur-md sm:items-center sm:p-4"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -254,18 +254,18 @@ export function ContactModal({ open, lang, onClose, onToast }: ContactModalProps
           aria-labelledby="contactModalTitle"
         >
           <motion.div
-            className="glass-obsidian relative max-h-[88dvh] w-full max-w-xl overflow-y-auto overscroll-contain rounded-t-[28px] p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-[#FFF9FA] sm:max-h-[92vh] sm:rounded-[10px] sm:p-8"
+            className="glass-obsidian relative max-h-[88dvh] w-full max-w-xl overflow-y-auto overscroll-contain rounded-t-[28px] p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-[#F4F5F6] sm:max-h-[92vh] sm:rounded-[10px] sm:p-8"
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 16 }}
             transition={{ duration: 0.24, ease: [0.32, 0.72, 0, 1] }}
           >
-            <div className="flex items-start justify-between gap-4 border-b border-[#D5A7B1]/16 pb-4">
+            <div className="flex items-start justify-between gap-4 border-b border-[#A8ADB6]/16 pb-4">
               <div>
-                <h3 id="contactModalTitle" className="text-2xl font-bold tracking-[-0.025em] text-[#FFF9FA]">
+                <h3 id="contactModalTitle" className="text-2xl font-bold tracking-[-0.025em] text-[#F4F5F6]">
                   {lang === "id" ? "Hubungi Ahmad Rizki" : "Contact Ahmad Rizki"}
                 </h3>
-                <p className="mt-1 text-sm text-[#DEBAC2]">
+                <p className="mt-1 text-sm text-[#B9BEC6]">
                   {lang === "id"
                     ? "Tuban & Surabaya, Jawa Timur · Siap penempatan tim K3 / HSE"
                     : "Tuban & Surabaya, East Java · Ready for HSE / Safety placement"}
@@ -285,19 +285,19 @@ export function ContactModal({ open, lang, onClose, onToast }: ContactModalProps
               <button
                 type="button"
                 onClick={copyEmail}
-                className="pressable glass-inner flex items-center justify-between rounded-xl px-4 py-3 text-left hover:border-[#D5A7B1]/40"
+                className="pressable glass-inner flex items-center justify-between rounded-xl px-4 py-3 text-left hover:border-[#A8ADB6]/40"
               >
                 <div className="min-w-0 pr-2">
-                  <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#D5A7B1]">
-                    <Mail className="h-3 w-3 text-[#F6ECEE]" strokeWidth={1.8} />
+                  <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#A8ADB6]">
+                    <Mail className="h-3 w-3 text-[#E6E7E9]" strokeWidth={1.8} />
                     <span>Email</span>
                   </div>
-                  <div className="mt-0.5 truncate text-xs font-medium text-[#FFF9FA]">{email}</div>
+                  <div className="mt-0.5 truncate text-xs font-medium text-[#F4F5F6]">{email}</div>
                 </div>
                 {copied ? (
-                  <Check className="h-4 w-4 shrink-0 text-[#F6ECEE]" strokeWidth={2} />
+                  <Check className="h-4 w-4 shrink-0 text-[#E6E7E9]" strokeWidth={2} />
                 ) : (
-                  <Copy className="h-4 w-4 shrink-0 text-[#D5A7B1]" strokeWidth={1.65} />
+                  <Copy className="h-4 w-4 shrink-0 text-[#A8ADB6]" strokeWidth={1.65} />
                 )}
               </button>
 
@@ -305,23 +305,23 @@ export function ContactModal({ open, lang, onClose, onToast }: ContactModalProps
                 href="https://wa.me/6289523651632"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="pressable glass-inner flex items-center justify-between rounded-xl px-4 py-3 hover:border-[#D5A7B1]/40"
+                className="pressable glass-inner flex items-center justify-between rounded-xl px-4 py-3 hover:border-[#A8ADB6]/40"
               >
                 <div>
-                  <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#D5A7B1]">
-                    <PhoneCall className="h-3 w-3 text-[#F6ECEE]" strokeWidth={1.8} />
+                  <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#A8ADB6]">
+                    <PhoneCall className="h-3 w-3 text-[#E6E7E9]" strokeWidth={1.8} />
                     <span>WhatsApp</span>
                   </div>
-                  <div className="mt-0.5 text-xs font-medium text-[#FFF9FA]">+62 895-2365-1632</div>
+                  <div className="mt-0.5 text-xs font-medium text-[#F4F5F6]">+62 895-2365-1632</div>
                 </div>
-                <span className="font-mono text-xs font-semibold text-[#F6ECEE]">Chat</span>
+                <span className="font-mono text-xs font-semibold text-[#E6E7E9]">Chat</span>
               </a>
             </div>
 
             <form onSubmit={sendWhatsApp} className="mt-6 space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="c-name" className="mb-1.5 block text-xs font-semibold text-[#F6ECEE]">
+                  <label htmlFor="c-name" className="mb-1.5 block text-xs font-semibold text-[#E6E7E9]">
                     {lang === "id" ? "Nama / Perusahaan" : "Name / Company"}
                   </label>
                   <input
@@ -331,18 +331,18 @@ export function ContactModal({ open, lang, onClose, onToast }: ContactModalProps
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder={lang === "id" ? "cth. PT Konstruksi Aman" : "e.g. PT Konstruksi Aman"}
-                    className="w-full rounded-xl border border-[#D5A7B1]/22 bg-[#1B070D]/75 px-3.5 py-2.5 text-base text-[#FFF9FA] placeholder-[#BA8693] focus:border-[#F6ECEE] focus:outline-none sm:text-sm"
+                    className="w-full rounded-xl border border-[#A8ADB6]/22 bg-[#0B0D11]/75 px-3.5 py-2.5 text-base text-[#F4F5F6] placeholder-[#8E939C] focus:border-[#E6E7E9] focus:outline-none sm:text-sm"
                   />
                 </div>
                 <div>
-                  <label htmlFor="c-topic" className="mb-1.5 block text-xs font-semibold text-[#F6ECEE]">
+                  <label htmlFor="c-topic" className="mb-1.5 block text-xs font-semibold text-[#E6E7E9]">
                     {lang === "id" ? "Posisi / Kebutuhan" : "Role / Inquiry"}
                   </label>
                   <select
                     id="c-topic"
                     value={topic}
                     onChange={(e) => setTopic(e.target.value)}
-                    className="w-full rounded-xl border border-[#D5A7B1]/22 bg-[#1B070D] px-3.5 py-2.5 text-base text-[#FFF9FA] focus:border-[#F6ECEE] focus:outline-none sm:text-sm"
+                    className="w-full rounded-xl border border-[#A8ADB6]/22 bg-[#0B0D11] px-3.5 py-2.5 text-base text-[#F4F5F6] focus:border-[#E6E7E9] focus:outline-none sm:text-sm"
                   >
                     <option value="HSE / K3 Officer">HSE / K3 Officer</option>
                     <option value="Safety Supervisor">Safety Supervisor</option>
@@ -353,7 +353,7 @@ export function ContactModal({ open, lang, onClose, onToast }: ContactModalProps
               </div>
 
               <div>
-                <label htmlFor="c-msg" className="mb-1.5 block text-xs font-semibold text-[#F6ECEE]">
+                <label htmlFor="c-msg" className="mb-1.5 block text-xs font-semibold text-[#E6E7E9]">
                   {lang === "id" ? "Pesan" : "Message"}
                 </label>
                 <textarea
@@ -363,7 +363,7 @@ export function ContactModal({ open, lang, onClose, onToast }: ContactModalProps
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder={lang === "id" ? "Tulis detail posisi K3 atau jadwal wawancara..." : "Share HSE role or interview details..."}
-                  className="w-full resize-none rounded-xl border border-[#D5A7B1]/22 bg-[#1B070D]/75 px-3.5 py-2.5 text-base text-[#FFF9FA] placeholder-[#BA8693] focus:border-[#F6ECEE] focus:outline-none sm:text-sm"
+                  className="w-full resize-none rounded-xl border border-[#A8ADB6]/22 bg-[#0B0D11]/75 px-3.5 py-2.5 text-base text-[#F4F5F6] placeholder-[#8E939C] focus:border-[#E6E7E9] focus:outline-none sm:text-sm"
                 />
               </div>
 
@@ -416,7 +416,7 @@ export function ResumeBriefModal({
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-[100] flex items-end justify-center bg-[#17060B]/80 p-0 backdrop-blur-md sm:items-center sm:p-4"
+          className="fixed inset-0 z-[100] flex items-end justify-center bg-[#08090C]/80 p-0 backdrop-blur-md sm:items-center sm:p-4"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -429,30 +429,30 @@ export function ResumeBriefModal({
           aria-labelledby="resumeModalTitle"
         >
           <motion.div
-            className="glass-obsidian print-white-sheet relative w-full max-w-2xl overflow-hidden rounded-t-[28px] text-[#FFF9FA] sm:rounded-[10px]"
+            className="glass-obsidian print-white-sheet relative w-full max-w-2xl overflow-hidden rounded-t-[28px] text-[#F4F5F6] sm:rounded-[10px]"
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 16 }}
             transition={{ duration: 0.24, ease: [0.32, 0.72, 0, 1] }}
           >
             <div className="max-h-[88dvh] overflow-y-auto overscroll-contain p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:max-h-[90vh] sm:p-8">
-              <div className="flex items-start justify-between gap-4 border-b border-[#D5A7B1]/16 pb-5">
+              <div className="flex items-start justify-between gap-4 border-b border-[#A8ADB6]/16 pb-5">
                 <div className="flex items-center gap-4">
                   <img
                     src="/images/ahmad-hse-front.webp?v=studio2"
                     alt="Ahmad Rizki Syah Putra, S.T."
 width={320}
                     height={400}
-                    className="h-14 w-14 rounded-[8px] border border-[#D5A7B1]/35 object-cover object-[50%_15%]"
+                    className="h-14 w-14 rounded-[8px] border border-[#A8ADB6]/35 object-cover object-[50%_15%]"
                   />
                   <div>
-                    <h3 id="resumeModalTitle" className="text-xl font-bold tracking-tight text-[#FFF9FA] sm:text-2xl">
+                    <h3 id="resumeModalTitle" className="text-xl font-bold tracking-tight text-[#F4F5F6] sm:text-2xl">
                       Ahmad Rizki Syah Putra, S.T.
                     </h3>
-                    <p className="mt-0.5 text-xs font-medium text-[#EAD7DC]">
+                    <p className="mt-0.5 text-xs font-medium text-[#D8DBDF]">
                       Ahli K3 Umum (AK3U) Kemenaker RI · HSE Officer &amp; Safety Systems
                     </p>
-                    <p className="mt-0.5 font-mono text-[11px] text-[#D5A7B1]">
+                    <p className="mt-0.5 font-mono text-[11px] text-[#A8ADB6]">
                       Tuban &amp; Surabaya · +62 895-2365-1632 · ahmadrizkisyahputra1209@gmail.com
                     </p>
                   </div>
@@ -469,42 +469,42 @@ width={320}
 
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
                 <div className="glass-inner rounded-[8px] p-4">
-                  <div className="flex items-center gap-2 text-xs font-bold text-[#F6ECEE]">
-                    <Award className="h-4 w-4 text-[#D5A7B1]" strokeWidth={2} />
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#E6E7E9]">
+                    <Award className="h-4 w-4 text-[#A8ADB6]" strokeWidth={2} />
                     <span>{lang === "id" ? "Sertifikasi & Regulasi" : "Certification"}</span>
                   </div>
-                  <div className="mt-2 text-sm font-semibold text-[#FFF9FA]">
+                  <div className="mt-2 text-sm font-semibold text-[#F4F5F6]">
                     Ahli K3 Umum (AK3U) Kemenaker RI
                   </div>
-                  <div className="mt-0.5 text-xs text-[#DEBAC2]">
+                  <div className="mt-0.5 text-xs text-[#B9BEC6]">
                     Lulusan PJK3 Mutiara Mutu Sertifikasi · UU No. 1/1970, SMK3 PP No. 50/2012, P2K3, K3 Konstruksi, Listrik, Kebakaran &amp; Lingkungan Kerja.
                   </div>
                 </div>
 
                 <div className="glass-inner rounded-[8px] p-4">
-                  <div className="flex items-center gap-2 text-xs font-bold text-[#F6ECEE]">
-                    <GraduationCap className="h-4 w-4 text-[#D5A7B1]" strokeWidth={2} />
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#E6E7E9]">
+                    <GraduationCap className="h-4 w-4 text-[#A8ADB6]" strokeWidth={2} />
                     <span>{lang === "id" ? "Pendidikan & Digital HSE" : "Education & Tooling"}</span>
                   </div>
-                  <div className="mt-2 text-sm font-semibold text-[#FFF9FA]">
+                  <div className="mt-2 text-sm font-semibold text-[#F4F5F6]">
                     S1 Teknik Sipil (Lulusan Okt 2026)
                   </div>
-                  <div className="mt-0.5 text-xs text-[#DEBAC2]">
+                  <div className="mt-0.5 text-xs text-[#B9BEC6]">
                     Memadukan ketajaman metode rekayasa dengan pengembangan aplikasi web <strong>Tools K3 (18 Modul)</strong> + skrip Python/AI audit SMK3.
                   </div>
                 </div>
               </div>
 
               <div className="glass-inner mt-5 rounded-[8px] p-4">
-                <div className="flex items-center gap-2 text-xs font-bold text-[#F6ECEE]">
-                  <Layers className="h-4 w-4 text-[#D5A7B1]" strokeWidth={2} />
+                <div className="flex items-center gap-2 text-xs font-bold text-[#E6E7E9]">
+                  <Layers className="h-4 w-4 text-[#A8ADB6]" strokeWidth={2} />
                   <span>
                     {lang === "id"
                       ? "Kompetensi Inti Lintas Sektor (Konstruksi, Manufaktur, Energi & Logistik)"
                       : "Cross-Industry HSE Capabilities"}
                   </span>
                 </div>
-                <div className="mt-3 grid gap-2 text-xs text-[#EAD7DC] sm:grid-cols-2">
+                <div className="mt-3 grid gap-2 text-xs text-[#D8DBDF] sm:grid-cols-2">
                   <div>• IBPR / HIRADC 5×5 &amp; Job Safety Analysis (JSA)</div>
                   <div>• Permit to Work (PTW) &amp; Zona Eksklusi Alat Berat</div>
                   <div>• Inspeksi Shift 17 Titik, LOTO, APAR (PER.04/MEN/1980)</div>
@@ -514,13 +514,13 @@ width={320}
                 </div>
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#D5A7B1]/16 pt-5 print:hidden">
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#A8ADB6]/16 pt-5 print:hidden">
                 <button
                   type="button"
                   onClick={() => window.print()}
                   className="pressable glass-pill-dark inline-flex min-h-[42px] items-center gap-2 rounded-[10px] px-4 text-xs font-semibold"
                 >
-                  <Printer className="h-3.5 w-3.5 text-[#D5A7B1]" strokeWidth={1.85} />
+                  <Printer className="h-3.5 w-3.5 text-[#A8ADB6]" strokeWidth={1.85} />
                   <span>{lang === "id" ? "Cetak Ringkasan" : "Print Brief"}</span>
                 </button>
 
@@ -598,7 +598,7 @@ export function CommandPaletteModal({
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-[100] flex items-start justify-center bg-[#17060B]/80 p-4 pt-20 backdrop-blur-md"
+          className="fixed inset-0 z-[100] flex items-start justify-center bg-[#08090C]/80 p-4 pt-20 backdrop-blur-md"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -617,20 +617,20 @@ export function CommandPaletteModal({
             exit={{ opacity: 0, scale: 0.97, y: -6 }}
             transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
           >
-            <div className="flex items-center gap-3 border-b border-[#D5A7B1]/16 px-4 py-3.5">
-              <Search className="h-4 w-4 text-[#D5A7B1]" strokeWidth={2} />
+            <div className="flex items-center gap-3 border-b border-[#A8ADB6]/16 px-4 py-3.5">
+              <Search className="h-4 w-4 text-[#A8ADB6]" strokeWidth={2} />
               <input
                 type="text"
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={lang === "id" ? "Cari modul Tools K3, sertifikasi, atau kontak..." : "Search Tools K3, credentials, or contact..."}
-                className="w-full bg-transparent text-base text-[#FFF9FA] placeholder-[#BA8693] focus:outline-none sm:text-sm"
+                className="w-full bg-transparent text-base text-[#F4F5F6] placeholder-[#8E939C] focus:outline-none sm:text-sm"
               />
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-md border border-[#D5A7B1]/25 bg-[#59202F]/45 px-2 py-0.5 font-mono text-[10px] text-[#F6ECEE]"
+                className="rounded-md border border-[#A8ADB6]/25 bg-[#333943]/45 px-2 py-0.5 font-mono text-[10px] text-[#E6E7E9]"
               >
                 ESC
               </button>
@@ -638,7 +638,7 @@ export function CommandPaletteModal({
 
             <div className="max-h-72 overflow-y-auto p-2">
               {filtered.length === 0 ? (
-                <div className="px-4 py-6 text-center text-xs text-[#DEBAC2]">
+                <div className="px-4 py-6 text-center text-xs text-[#B9BEC6]">
                   {lang === "id" ? "Tidak ada bagian yang cocok." : "No matching quick action."}
                 </div>
               ) : (
@@ -650,13 +650,13 @@ export function CommandPaletteModal({
                       onClose();
                       item.run();
                     }}
-                    className="pressable group flex min-h-[44px] w-full items-center justify-between rounded-xl px-3.5 text-left text-xs font-medium text-[#EAD7DC] hover:bg-[#59202F]/40 hover:text-[#FFF9FA]"
+                    className="pressable group flex min-h-[44px] w-full items-center justify-between rounded-xl px-3.5 text-left text-xs font-medium text-[#D8DBDF] hover:bg-[#333943]/40 hover:text-[#F4F5F6]"
                   >
                     <span className="flex items-center gap-2.5">
-                      <ArrowRight className="h-3.5 w-3.5 text-[#D5A7B1] group-hover:text-[#F6ECEE]" strokeWidth={2} />
+                      <ArrowRight className="h-3.5 w-3.5 text-[#A8ADB6] group-hover:text-[#E6E7E9]" strokeWidth={2} />
                       <span>{item.label}</span>
                     </span>
-                    <span className="rounded-[10px] border border-[#D5A7B1]/20 bg-[#1B070D]/65 px-2 py-0.5 font-mono text-[10px] text-[#D5A7B1]">
+                    <span className="rounded-[10px] border border-[#A8ADB6]/20 bg-[#0B0D11]/65 px-2 py-0.5 font-mono text-[10px] text-[#A8ADB6]">
                       {item.tag}
                     </span>
                   </button>
@@ -722,7 +722,7 @@ export function ImageLightbox4KModal({
     <AnimatePresence>
       {open && current && (
         <motion.div
-          className="fixed inset-0 z-[100] flex flex-col bg-[#17060B]/96 p-2 backdrop-blur-xl sm:p-5"
+          className="fixed inset-0 z-[100] flex flex-col bg-[#08090C]/96 p-2 backdrop-blur-xl sm:p-5"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -734,20 +734,20 @@ export function ImageLightbox4KModal({
           aria-modal="true"
           aria-label={current.title}
         >
-          <div className="mx-auto flex w-full max-w-[1380px] flex-wrap items-center justify-between gap-2 pb-3 text-[#FFF9FA]">
+          <div className="mx-auto flex w-full max-w-[1380px] flex-wrap items-center justify-between gap-2 pb-3 text-[#F4F5F6]">
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <span className="rounded-[10px] bg-[#F6ECEE] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#2A0E16]">
+                <span className="rounded-[10px] bg-[#E6E7E9] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#171A21]">
                   {current.badge ?? "4K UHD"}
                 </span>
                 <span className="truncate text-sm font-semibold sm:text-base">{current.title}</span>
               </div>
-              <p className="mt-0.5 truncate text-xs text-[#DEBAC2]">{current.subtitle}</p>
+              <p className="mt-0.5 truncate text-xs text-[#B9BEC6]">{current.subtitle}</p>
             </div>
 
             <div className="flex items-center gap-1.5 sm:gap-2">
               {current.imageMobile && (
-                <div className="inline-flex rounded-full border border-[#D5A7B1]/22 bg-[#1B070D]/80 p-0.5">
+                <div className="inline-flex rounded-full border border-[#A8ADB6]/22 bg-[#0B0D11]/80 p-0.5">
                   <button
                     type="button"
                     onClick={() => {
@@ -755,7 +755,7 @@ export function ImageLightbox4KModal({
                       setZoomScale(1);
                     }}
                     className={`rounded-[10px] px-2.5 py-1 text-[11px] font-semibold transition-colors sm:px-3 sm:text-xs ${
-                      device === "desktop" ? "bg-[#F6ECEE] text-[#2A0E16]" : "text-[#DEBAC2] hover:text-[#F6ECEE]"
+                      device === "desktop" ? "bg-[#E6E7E9] text-[#171A21]" : "text-[#B9BEC6] hover:text-[#E6E7E9]"
                     }`}
                   >
                     Desktop
@@ -767,7 +767,7 @@ export function ImageLightbox4KModal({
                       setZoomScale(1);
                     }}
                     className={`rounded-[10px] px-2.5 py-1 text-[11px] font-semibold transition-colors sm:px-3 sm:text-xs ${
-                      device === "mobile" ? "bg-[#F6ECEE] text-[#2A0E16]" : "text-[#DEBAC2] hover:text-[#F6ECEE]"
+                      device === "mobile" ? "bg-[#E6E7E9] text-[#171A21]" : "text-[#B9BEC6] hover:text-[#E6E7E9]"
                     }`}
                   >
                     Mobile
@@ -803,7 +803,7 @@ aria-label={lang === "id" ? "Tutup pratinjau 4K" : "Close 4K viewer"}
           </div>
 
           <div className="flex min-h-0 w-full flex-1 items-center justify-center">
-            <div className="relative mx-auto max-h-full w-full max-w-[1380px] overflow-auto overscroll-contain rounded-[10px] border border-[#D5A7B1]/22 bg-[#1B070D] p-2 shadow-2xl sm:p-4">
+            <div className="relative mx-auto max-h-full w-full max-w-[1380px] overflow-auto overscroll-contain rounded-[10px] border border-[#A8ADB6]/22 bg-[#0B0D11] p-2 shadow-2xl sm:p-4">
               <img
                 src={imgSrc}
                 alt={current.title}
@@ -837,7 +837,7 @@ aria-label={lang === "id" ? "Tutup pratinjau 4K" : "Close 4K viewer"}
                   onClick={() => onChangeIdx(idx)}
                   className={`shrink-0 rounded-[10px] px-3 py-1.5 font-mono text-[11px] font-semibold transition-colors ${
                     idx === activeIdx
-                      ? "bg-[#F6ECEE] text-[#2A0E16]"
+                      ? "bg-[#E6E7E9] text-[#171A21]"
                       : "glass-pill-dark"
                   }`}
                 >
