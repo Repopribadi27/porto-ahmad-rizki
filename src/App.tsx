@@ -16,7 +16,6 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
-import { Marquee } from "@/components/ui/marquee";
 import { BlurFade } from "@/components/ui/blur-fade";
 import { NumberTicker } from "@/components/ui/number-ticker";
 import { GlassSurface } from "@/components/ui/GlassSurface";
@@ -37,7 +36,6 @@ import { EndorsementCarousel } from "@/components/bento/EndorsementCarousel";
 import { CaseStudiesSection } from "@/components/bento/CaseStudiesSection";
 import { MetricsBand } from "@/components/bento/MetricsBand";
 import { SectionRail, type RailSection } from "@/components/SectionRail";
-import { BorderBeam } from "@/components/ui/border-beam";
 import { Parallax } from "@/components/Parallax";
 
 const QueryConsole = lazy(() =>
@@ -71,7 +69,6 @@ const CommandPaletteModal = lazy(() =>
 );
 import {
   FAQ_ITEMS,
-  MARQUEE_SAFETY_STANDARDS,
   SHOWCASE_SCENARIOS,
   type CaseStudy,
   type Lang,
@@ -681,38 +678,17 @@ export default function App() {
             </BlurFade>
           </section>
 
-          {/* PITA TIPOGRAFI BESAR — identitas K3 */}
-          <div aria-hidden="true" className="mt-12 overflow-hidden border-y border-white/8 py-5 md:mt-16">
-            <Marquee className="[--duration:24s] [--gap:2.75rem]">
-              {["Zero Harm", "Safety First", "IBPR · HIRADC", "SMK3 PP 50/2012", "Zero Accident"].map(
-                (w, i) => (
-                  <span
-                    key={w}
-                    className={`font-sans text-5xl font-bold tracking-[-0.02em] uppercase sm:text-6xl lg:text-7xl ${
-                      i % 2 ? "text-outline" : "text-white/90"
-                    }`}
-                  >
-                    {w}
-                  </span>
-                ),
-              )}
-            </Marquee>
-          </div>
-
-          {/* CONTINUOUS REGULATORY STANDARDS MARQUEE RIBBON */}
-          <div className="glass-obsidian relative mt-14 overflow-hidden rounded-[8px] py-3 md:mt-16">
-            <BorderBeam size={90} duration={9} colorFrom="rgba(255,255,255,0.95)" colorTo="rgba(255,255,255,0.05)" />
-            <Marquee pauseOnHover className="[--duration:38s] [--gap:2.25rem]">
-              {MARQUEE_SAFETY_STANDARDS.map((item) => (
-                <div
-                  key={item}
-                  className="flex items-center gap-5 font-mono text-xs font-medium tracking-wide text-[#D8DBDF] uppercase"
-                >
-                  <span>{item}</span>
-                  <span aria-hidden="true" className="h-1 w-1 rounded-full bg-[#A8ADB6]" />
-                </div>
-              ))}
-            </Marquee>
+          {/* Strip status ala command center K3Tools — data, bukan dekorasi */}
+          <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-2 border-y border-white/10 py-3.5 font-mono text-[11px] tracking-wide text-[#A8ADB6] md:mt-16">
+            <span className="flex items-center gap-2 text-[#E6E7E9]">
+              <span aria-hidden className="pulse-dot inline-block h-2 w-2 rounded-full bg-emerald-400" />
+              {lang === "id" ? "Siap kerja HSE" : "Ready for HSE work"}
+            </span>
+            <span>AK3U Kemnaker RI</span>
+            <span>Tuban &amp; Surabaya</span>
+            <span>Tools K3 · 18 modul live</span>
+            <span>6 prototipe demo</span>
+            <span className="ml-auto hidden sm:inline">Zero Harm</span>
           </div>
 
           {/* SECTION 1B: KEAHLIAN MENONJOL — PEMBUATAN TOOLS K3 */}

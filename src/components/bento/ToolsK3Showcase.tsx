@@ -217,9 +217,9 @@ export function ToolsK3Showcase({ lang }: Props) {
       return (
         <div className="space-y-4">
           <div className="grid gap-4 md:grid-cols-12">
-            <div className="bg-silk-sheen-panel flex flex-col justify-between rounded-[8px] border border-[#A8ADB6]/20 p-4 md:col-span-7">
+            <div className="flex flex-col justify-between rounded-[8px] border border-[#A8ADB6]/20 p-4 md:col-span-7">
               <div>
-                <span className="inline-flex items-center gap-1.5 rounded-[20px] border border-[#A8ADB6]/28 bg-[#333943]/45 px-2.5 py-0.5 font-mono text-[10px] font-medium text-[#E6E7E9]">
+                <span className="inline-flex items-center gap-1.5 rounded-[12px] border border-[#A8ADB6]/28 bg-[#333943]/45 px-2.5 py-0.5 font-mono text-[10px] font-medium text-[#E6E7E9]">
                   Live Simulasi K3
                 </span>
                 <div className="mt-2.5 text-lg font-semibold tracking-tight text-[#F4F5F6]">
@@ -247,13 +247,13 @@ export function ToolsK3Showcase({ lang }: Props) {
               </div>
             </div>
 
-            <div className="glass-inner flex flex-col justify-between rounded-[8px] p-4 md:col-span-5">
+            <div className="flex flex-col justify-between rounded-[8px] p-4 md:col-span-5">
               <div className="flex items-center justify-between">
                 <span className="font-mono text-[10px] font-medium text-[#A8ADB6] uppercase">
                   Skor Kesiapan K3
                 </span>
                 <span
-                  className={`rounded-[20px] px-2.5 py-0.5 font-mono text-[10px] font-bold ${
+                  className={`rounded-[12px] px-2.5 py-0.5 font-mono text-[10px] font-bold ${
                     currentScore >= 95
                       ? "bg-[#E6E7E9] text-[#171A21]"
                       : "border border-[#A8ADB6]/35 bg-[#333943]/45 text-[#E6E7E9]"
@@ -332,13 +332,13 @@ export function ToolsK3Showcase({ lang }: Props) {
     if (active.id === "ibpr") {
       return (
         <div className="space-y-4">
-          <div className="glass-inner flex flex-wrap items-center justify-between gap-2 rounded-xl px-3.5 py-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl px-3.5 py-2.5">
             <div className="text-xs font-medium text-[#D8DBDF]">
               {lang === "id"
                 ? "Ketuk sel 5×5 untuk memfilter bahaya:"
                 : "Click a 5×5 matrix cell to filter hazards:"}
             </div>
-            <span className="rounded-[20px] bg-[#E6E7E9] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#171A21]">
+            <span className="rounded-[12px] bg-[#E6E7E9] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#171A21]">
               {freqLabels[selectedCell.f]} × {sevLabels[selectedCell.s]}
             </span>
           </div>
@@ -380,7 +380,7 @@ export function ToolsK3Showcase({ lang }: Props) {
             </div>
           </div>
 
-          <div className="glass-inner space-y-2 rounded-xl p-3.5">
+          <div className="space-y-2 rounded-xl p-3.5">
             {(matchedIbpr.hazards ?? IBPR_MATRIX_DATA[0].hazards).map((h) => (
               <div
                 key={h.title}
@@ -390,7 +390,7 @@ export function ToolsK3Showcase({ lang }: Props) {
                   <div className="text-xs font-semibold text-[#F4F5F6]">{h.title}</div>
                   <div className="mt-0.5 text-[11px] text-[#B9BEC6]">Kendali: {h.control}</div>
                 </div>
-                <span className="shrink-0 self-start rounded-[20px] bg-[#E6E7E9] px-2.5 py-0.5 font-mono text-[9px] font-bold text-[#171A21] sm:self-center">
+                <span className="shrink-0 self-start rounded-[12px] bg-[#E6E7E9] px-2.5 py-0.5 font-mono text-[9px] font-bold text-[#171A21] sm:self-center">
                   {h.tier}
                 </span>
               </div>
@@ -422,7 +422,7 @@ export function ToolsK3Showcase({ lang }: Props) {
                     setLostDays(preset.ld);
                     setWorkers(preset.wk);
                   }}
-                  className="pressable glass-pill-dark rounded-[20px] px-2.5 py-1 font-mono text-[10px] font-medium"
+                  className="pressable glass-pill-dark rounded-[12px] px-2.5 py-1 font-mono text-[10px] font-medium"
                 >
                   {preset.label}
                 </button>
@@ -430,7 +430,7 @@ export function ToolsK3Showcase({ lang }: Props) {
             </div>
           </div>
 
-          <div className="glass-inner grid grid-cols-2 gap-3 rounded-xl p-3.5 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 rounded-xl p-3.5 sm:grid-cols-4">
             <label className="block">
               <span className="text-[10px] font-medium text-[#A8ADB6]">Jam Kerja</span>
               <input
@@ -483,7 +483,7 @@ export function ToolsK3Showcase({ lang }: Props) {
               { label: "ALTR (SR / FR)", value: altr },
               { label: "INCIDENCE RATE", value: `${incRate}%` },
             ].map((stat) => (
-              <div key={stat.label} className="glass-inner rounded-xl p-3.5">
+              <div key={stat.label} className="rounded-xl p-3.5">
                 <div className="font-mono text-[9px] font-medium text-[#A8ADB6]">{stat.label}</div>
                 <div className="mt-1 text-2xl font-bold tabular-nums text-[#F4F5F6]">
                   {stat.value}
@@ -504,7 +504,7 @@ export function ToolsK3Showcase({ lang }: Props) {
       ];
       return (
         <div className="grid gap-4 md:grid-cols-2">
-          <div className="glass-inner rounded-xl p-3.5">
+          <div className="rounded-xl p-3.5">
             <div className="flex items-center justify-between border-b border-[#A8ADB6]/16 pb-2">
               <span className="text-xs font-semibold text-[#F4F5F6]">Patroli 1-Tangan (QR)</span>
               <div className="flex gap-1">
@@ -547,7 +547,7 @@ export function ToolsK3Showcase({ lang }: Props) {
             </div>
           </div>
 
-          <div className="glass-inner rounded-xl p-3.5">
+          <div className="rounded-xl p-3.5">
             <div className="flex items-center justify-between border-b border-[#A8ADB6]/16 pb-2">
               <span className="text-xs font-semibold text-[#F4F5F6]">Kanban Tindak Lanjut</span>
               <span className="font-mono text-[10px] text-[#A8ADB6]">Ketuk ubah</span>
@@ -574,7 +574,7 @@ export function ToolsK3Showcase({ lang }: Props) {
                       </div>
                     </div>
                     <span
-                      className={`shrink-0 rounded-[20px] px-2.5 py-0.5 font-mono text-[10px] font-bold ${
+                      className={`shrink-0 rounded-[12px] px-2.5 py-0.5 font-mono text-[10px] font-bold ${
                         st === "Close"
                           ? "bg-[#E6E7E9] text-[#171A21]"
                           : st === "Proses"
@@ -620,7 +620,7 @@ export function ToolsK3Showcase({ lang }: Props) {
                 key={t}
                 type="button"
                 onClick={() => setPtwType(t)}
-                className={`pressable rounded-[20px] px-3.5 py-1.5 text-xs font-semibold ${
+                className={`pressable rounded-[12px] px-3.5 py-1.5 text-xs font-semibold ${
                   ptwType === t ? "bg-[#E6E7E9] text-[#171A21]" : "glass-pill-dark"
                 }`}
               >
@@ -629,7 +629,7 @@ export function ToolsK3Showcase({ lang }: Props) {
             ))}
           </div>
           <div className="grid gap-4 sm:grid-cols-12">
-            <div className="glass-inner rounded-xl p-4 sm:col-span-7">
+            <div className="rounded-xl p-4 sm:col-span-7">
               <div className="font-mono text-xs font-bold text-[#E6E7E9]">{ptwMap.code}</div>
               <div className="mt-1 text-[11px] text-[#A8ADB6]">PIC: {ptwMap.pic}</div>
               <div className="mt-3 space-y-1.5 border-t border-[#A8ADB6]/16 pt-3">
@@ -641,7 +641,7 @@ export function ToolsK3Showcase({ lang }: Props) {
                 ))}
               </div>
             </div>
-            <div className="glass-inner rounded-xl p-4 sm:col-span-5">
+            <div className="rounded-xl p-4 sm:col-span-5">
               <div className="font-mono text-[10px] font-semibold text-[#A8ADB6]">
                 REGISTER APAR · PER.04/MEN/1980
               </div>
@@ -678,7 +678,7 @@ export function ToolsK3Showcase({ lang }: Props) {
 
     return (
       <div className="space-y-4">
-        <div className="glass-inner rounded-xl p-3.5">
+        <div className="rounded-xl p-3.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-semibold text-[#F4F5F6]">
               Rasio Kendali Proaktif ({quarter})
@@ -711,7 +711,7 @@ export function ToolsK3Showcase({ lang }: Props) {
           </div>
         </div>
 
-        <div className="glass-inner rounded-xl p-3.5">
+        <div className="rounded-xl p-3.5">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-2">
             <span className="text-xs font-semibold text-[#F4F5F6]">Cuplikan 27 Regulasi RI</span>
             <div className="flex gap-1">
@@ -757,7 +757,7 @@ export function ToolsK3Showcase({ lang }: Props) {
     <section
       id="tools-k3"
       aria-labelledby="tools-k3-heading"
-      className="glass-obsidian bg-silk-sheen-panel mt-14 scroll-mt-24 overflow-hidden rounded-[20px] p-4 sm:mt-24 sm:rounded-[20px] sm:p-8 lg:p-10"
+      className="mt-14 scroll-mt-24 sm:mt-24"
     >
       {/* Header Row */}
       <div className="flex flex-col justify-between gap-5 border-b border-[#A8ADB6]/16 pb-6 lg:flex-row lg:items-end">
@@ -797,7 +797,7 @@ export function ToolsK3Showcase({ lang }: Props) {
                   type="button"
                   onClick={() => setViewMode(mode.key)}
                   aria-pressed={isAct}
-                  className={`relative pressable inline-flex min-h-[36px] items-center gap-1.5 rounded-[20px] px-3.5 text-xs font-semibold transition-colors ${
+                  className={`relative pressable inline-flex min-h-[36px] items-center gap-1.5 rounded-[12px] px-3.5 text-xs font-semibold transition-colors ${
                     isAct ? "text-[#171A21]" : "text-[#B9BEC6] hover:text-[#E6E7E9]"
                   }`}
                 >
@@ -805,7 +805,7 @@ export function ToolsK3Showcase({ lang }: Props) {
                     <motion.span
                       layoutId="toolsViewMode"
                       transition={{ type: "spring", stiffness: 360, damping: 32 }}
-                      className="absolute inset-0 -z-0 rounded-full bg-[#E6E7E9] shadow-xs"
+                      className="absolute inset-0 -z-0 rounded-full bg-[#E6E7E9]"
                     />
                   )}
                   <mode.icon className="relative z-10 h-3.5 w-3.5 shrink-0" strokeWidth={1.9} />
@@ -819,7 +819,7 @@ export function ToolsK3Showcase({ lang }: Props) {
             type="button"
             onClick={() => setAutoPlay((v) => !v)}
             aria-pressed={autoPlay}
-            className="pressable glass-pill-dark inline-flex min-h-[40px] items-center gap-1.5 rounded-[20px] px-3.5 text-xs font-medium"
+            className="pressable glass-pill-dark inline-flex min-h-[40px] items-center gap-1.5 rounded-[12px] px-3.5 text-xs font-medium"
           >
             {autoPlay ? <Pause className="h-3.5 w-3.5 text-[#A8ADB6]" /> : <Play className="h-3.5 w-3.5 text-[#A8ADB6]" />}
             <span className="whitespace-nowrap">
@@ -848,9 +848,9 @@ export function ToolsK3Showcase({ lang }: Props) {
                 setActiveIdx(idx);
                 setAutoPlay(false);
               }}
-              className={`relative pressable inline-flex min-h-[40px] shrink-0 snap-start items-center gap-2 rounded-[20px] px-3.5 text-xs font-semibold transition-colors ${
+              className={`relative pressable inline-flex min-h-[40px] shrink-0 snap-start items-center gap-2 rounded-[12px] px-3.5 text-xs font-semibold transition-colors ${
                 isSelected
-                  ? "bg-[#E6E7E9] text-[#171A21] shadow-xs"
+                  ? "bg-[#E6E7E9] text-[#171A21]"
                   : "glass-pill-dark"
               }`}
             >
@@ -864,11 +864,11 @@ export function ToolsK3Showcase({ lang }: Props) {
       {/* Main Split Stage */}
       <div className="mt-5 grid items-start gap-6 lg:grid-cols-12">
         <div className="min-w-0 lg:col-span-8">
-          <div className="glass-inner relative overflow-hidden rounded-[20px] p-3 sm:p-5">
+          <div className="relative">
             {/* Dual-Theme + Desktop/Mobile + 4K Inspect Bar */}
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2 px-0.5">
               <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                <span className="rounded-[20px] border border-[#A8ADB6]/25 bg-[#333943]/45 px-2.5 py-0.5 font-mono text-[10px] font-medium text-[#E6E7E9]">
+                <span className="rounded-[12px] border border-[#A8ADB6]/25 bg-[#333943]/45 px-2.5 py-0.5 font-mono text-[10px] font-medium text-[#E6E7E9]">
                   {viewMode === "real-4k"
                     ? deviceView === "mobile" && hasMobileCapture
                       ? "1170×2532"
@@ -881,7 +881,7 @@ export function ToolsK3Showcase({ lang }: Props) {
                     <button
                       type="button"
                       onClick={() => setCaptureTheme("dark")}
-                      className={`inline-flex items-center gap-1 rounded-[20px] px-2.5 py-1 text-[10px] font-semibold transition-colors ${
+                      className={`inline-flex items-center gap-1 rounded-[12px] px-2.5 py-1 text-[10px] font-semibold transition-colors ${
                         captureTheme === "dark" ? "bg-[#E6E7E9] text-[#171A21]" : "text-[#B9BEC6] hover:text-[#E6E7E9]"
                       }`}
                     >
@@ -891,7 +891,7 @@ export function ToolsK3Showcase({ lang }: Props) {
                     <button
                       type="button"
                       onClick={() => setCaptureTheme("light")}
-                      className={`inline-flex items-center gap-1 rounded-[20px] px-2.5 py-1 text-[10px] font-semibold transition-colors ${
+                      className={`inline-flex items-center gap-1 rounded-[12px] px-2.5 py-1 text-[10px] font-semibold transition-colors ${
                         captureTheme === "light" ? "bg-[#E6E7E9] text-[#171A21]" : "text-[#B9BEC6] hover:text-[#E6E7E9]"
                       }`}
                     >
@@ -909,7 +909,7 @@ export function ToolsK3Showcase({ lang }: Props) {
                       type="button"
                       onClick={() => setDeviceView("desktop")}
                       aria-label="Desktop 4K preview"
-                      className={`inline-flex items-center gap-1 rounded-[20px] px-2 py-1 text-[10px] font-semibold sm:px-2.5 ${
+                      className={`inline-flex items-center gap-1 rounded-[12px] px-2 py-1 text-[10px] font-semibold sm:px-2.5 ${
                         deviceView === "desktop" ? "bg-[#E6E7E9] text-[#171A21]" : "text-[#B9BEC6]"
                       }`}
                     >
@@ -920,7 +920,7 @@ export function ToolsK3Showcase({ lang }: Props) {
                       type="button"
                       onClick={() => setDeviceView("mobile")}
                       aria-label="Mobile HD preview"
-                      className={`inline-flex items-center gap-1 rounded-[20px] px-2 py-1 text-[10px] font-semibold sm:px-2.5 ${
+                      className={`inline-flex items-center gap-1 rounded-[12px] px-2 py-1 text-[10px] font-semibold sm:px-2.5 ${
                         deviceView === "mobile" ? "bg-[#E6E7E9] text-[#171A21]" : "text-[#B9BEC6]"
                       }`}
                     >
@@ -934,7 +934,7 @@ export function ToolsK3Showcase({ lang }: Props) {
                   <button
                     type="button"
                     onClick={() => setLightboxOpen(true)}
-                    className="pressable btn-bordeaux-pearl inline-flex min-h-[34px] items-center gap-1.5 rounded-[20px] px-3 text-[11px] font-semibold"
+                    className="pressable btn-bordeaux-pearl inline-flex min-h-[34px] items-center gap-1.5 rounded-[12px] px-3 text-[11px] font-semibold"
                   >
                     <Maximize2 className="h-3 w-3" strokeWidth={2.1} />
                     <span>{lang === "id" ? "Perbesar 4K" : "Inspect 4K"}</span>
@@ -970,9 +970,9 @@ export function ToolsK3Showcase({ lang }: Props) {
                       type="button"
                       onClick={() => setLightboxOpen(true)}
                       aria-label={active.title[lang]}
-className="w-[min(228px,68vw)] shrink-0 overflow-hidden rounded-[20px] border-4 border-[#A8ADB6]/35 bg-[#0B0D11] shadow-beautiful-lg"
+className="w-[min(228px,68vw)] shrink-0 overflow-hidden rounded-[12px] border border-[rgba(230,231,233,0.10)] bg-[#0B0D11]"
                     >
-                      <span className="block overflow-hidden rounded-[20px]">
+                      <span className="block overflow-hidden rounded-[12px]">
                         <img
                           src={currentMobileSrc}
                           alt={active.title[lang]}
@@ -988,7 +988,7 @@ className="w-[min(228px,68vw)] shrink-0 overflow-hidden rounded-[20px] border-4 
                     <Lens zoomFactor={1.65} lensSize={170} ariaLabel={active.title[lang]}>
                       <div
                         onClick={() => setLightboxOpen(true)}
-                        className="group relative aspect-[16/10] w-full cursor-zoom-in overflow-hidden rounded-[20px] border border-[#A8ADB6]/22 bg-[#0B0D11] shadow-beautiful-lg"
+                        className="group relative aspect-[16/10] w-full cursor-zoom-in overflow-hidden rounded-[12px] border border-[rgba(230,231,233,0.10)] bg-[#0B0D11]"
                       >
                         <img
                           src={stageDesktopSrc}
@@ -1006,7 +1006,7 @@ className="w-[min(228px,68vw)] shrink-0 overflow-hidden rounded-[20px] border-4 
                       type="button"
                       onClick={() => setLightboxOpen(true)}
                       aria-label={active.title[lang]}
-                      className="relative aspect-[16/10] w-full overflow-hidden rounded-[20px] border border-[#A8ADB6]/22 bg-[#0B0D11] shadow-beautiful-lg"
+                      className="relative aspect-[16/10] w-full overflow-hidden rounded-[12px] border border-[rgba(230,231,233,0.10)] bg-[#0B0D11]"
                     >
                       <img
                         src={stageDesktopSrc}
@@ -1027,7 +1027,7 @@ className="w-[min(228px,68vw)] shrink-0 overflow-hidden rounded-[20px] border-4 
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -4 }}
                   transition={{ duration: 0.2, ease: EASE_OUT }}
-                  className="rounded-[20px] bg-[#0B0D11]/85 p-3.5 sm:p-5"
+                  className="border border-[rgba(230,231,233,0.10)] rounded-[12px] p-3.5 sm:p-5"
                 >
                   {renderSimulatorStage()}
                 </motion.div>
@@ -1050,10 +1050,10 @@ className="w-[min(228px,68vw)] shrink-0 overflow-hidden rounded-[20px] border-4 
                         setActiveIdx(idx);
                         setAutoPlay(false);
                       }}
-                      className={`pressable relative aspect-[16/10] w-24 shrink-0 snap-start overflow-hidden rounded-xl border-2 bg-[#0B0D11] transition-all sm:w-28 ${
+                      className={`pressable relative aspect-[16/10] w-24 shrink-0 snap-start overflow-hidden rounded-[8px] border bg-[#0B0D11] transition-all sm:w-28 ${
                         isSel
-                          ? "border-[#A8ADB6] shadow-[0_0_16px_rgba(126,53,70,0.45)]"
-                          : "border-[#A8ADB6]/18 opacity-65 hover:opacity-100"
+                          ? "border-[#E6E7E9]"
+                          : "border-[rgba(230,231,233,0.10)] opacity-60 hover:opacity-100"
                       }`}
                     >
                       <img
@@ -1078,7 +1078,7 @@ className="w-[min(228px,68vw)] shrink-0 overflow-hidden rounded-[20px] border-4 
 
         {/* Right Details Column */}
         <div className="lg:col-span-4">
-          <div className="glass-inner rounded-[20px] p-5 sm:p-6">
+          <div className="border-t border-[rgba(230,231,233,0.10)] pt-5 lg:border-t-0 lg:pt-0">
             <div className="font-mono text-[11px] font-medium text-[#A8ADB6]">
               {active.modCode}
             </div>
@@ -1089,7 +1089,7 @@ className="w-[min(228px,68vw)] shrink-0 overflow-hidden rounded-[20px] border-4 
               {active.summary[lang]}
             </p>
 
-            <div className="mt-4 grid grid-cols-3 gap-2 rounded-[8px] border border-[#A8ADB6]/18 bg-[#0B0D11]/70 p-3">
+            <div className="mt-4 grid grid-cols-3 gap-3 border-y border-[rgba(230,231,233,0.10)] py-3">
               {active.metrics.map((m) => (
                 <div key={m.label}>
                   <div className="text-[10px] font-medium text-[#8E939C]">{m.label}</div>
@@ -1113,7 +1113,7 @@ className="w-[min(228px,68vw)] shrink-0 overflow-hidden rounded-[20px] border-4 
               <button
                 type="button"
                 onClick={() => setLightboxOpen(true)}
-                className="pressable btn-bordeaux-pearl mt-5 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[20px] px-4 text-xs font-semibold"
+                className="pressable btn-bordeaux-pearl mt-5 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[12px] px-4 text-xs font-semibold"
               >
                 <Maximize2 className="h-3.5 w-3.5" />
                 <span>{lang === "id" ? "Buka Resolusi 4K Penuh" : "Open Full 4K View"}</span>
@@ -1122,7 +1122,7 @@ className="w-[min(228px,68vw)] shrink-0 overflow-hidden rounded-[20px] border-4 
               <button
                 type="button"
                 onClick={() => setViewMode("real-4k")}
-                className="pressable glass-pill-dark mt-5 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[20px] px-4 text-xs font-semibold"
+                className="pressable glass-pill-dark mt-5 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[12px] px-4 text-xs font-semibold"
               >
                 <Sparkles className="h-3.5 w-3.5 text-[#A8ADB6]" />
                 <span>{lang === "id" ? "Kembali ke Galeri 4K" : "View 4K Screens"}</span>
@@ -1158,7 +1158,7 @@ className="w-[min(228px,68vw)] shrink-0 overflow-hidden rounded-[20px] border-4 
                   role="tab"
                   aria-selected={activeGrp}
                   onClick={() => setActiveGroupId(grp.id)}
-                  className={`relative pressable inline-flex min-h-[36px] shrink-0 snap-start items-center gap-1.5 rounded-[20px] px-3.5 text-xs font-semibold transition-colors ${
+                  className={`relative pressable inline-flex min-h-[36px] shrink-0 snap-start items-center gap-1.5 rounded-[12px] px-3.5 text-xs font-semibold transition-colors ${
                     activeGrp ? "text-[#171A21]" : "glass-pill-dark"
                   }`}
                 >
@@ -1171,7 +1171,7 @@ className="w-[min(228px,68vw)] shrink-0 overflow-hidden rounded-[20px] border-4 
                   )}
                   <span className="relative z-10 whitespace-nowrap">{grp.label[lang]}</span>
                   <span
-                    className={`relative z-10 rounded-[20px] px-1.5 font-mono text-[10px] ${
+                    className={`relative z-10 rounded-[12px] px-1.5 font-mono text-[10px] ${
                       activeGrp ? "bg-[#171A21]/12 text-[#171A21]" : "bg-[#333943]/60 text-[#E6E7E9]"
                     }`}
                   >
@@ -1190,14 +1190,14 @@ className="w-[min(228px,68vw)] shrink-0 overflow-hidden rounded-[20px] border-4 
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.18, ease: EASE_OUT }}
-            className="glass-inner mt-4 divide-y divide-[#A8ADB6]/14 rounded-[8px] p-1 sm:grid sm:grid-cols-2 sm:gap-3 sm:divide-y-0 sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none lg:grid-cols-3"
+            className="mt-4 divide-y divide-[rgba(230,231,233,0.08)] sm:grid sm:grid-cols-2 sm:gap-x-8 sm:divide-y-0 lg:grid-cols-3"
           >
             {activeGroup.modules.map((mod) => (
               <div
                 key={mod.code}
-                className="flex items-start gap-3 p-3.5 transition-colors sm:rounded-[8px] sm:border sm:border-[#A8ADB6]/16 sm:bg-[#10131A]/65 sm:p-4 sm:hover:border-[#A8ADB6]/35 sm:hover:bg-[#333943]/28"
+                className="flex items-start gap-3 border-t border-[rgba(230,231,233,0.08)] py-3.5 first:border-t-0 sm:first:border-t"
               >
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#E6E7E9] to-[#A8ADB6] font-mono text-xs font-bold text-[#171A21]">
+                <span className="w-8 shrink-0 pt-0.5 font-mono text-xs font-semibold text-[#A8ADB6]">
                   {mod.code}
                 </span>
                 <div className="min-w-0">

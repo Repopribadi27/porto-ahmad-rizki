@@ -275,11 +275,11 @@ export function PrototipeSection({ lang }: { lang: "id" | "en" }) {
     <section
       id="prototipe"
       aria-labelledby="prototipe-heading"
-      className="glass-obsidian bg-silk-sheen-panel beam-border mt-14 scroll-mt-24 overflow-hidden rounded-[20px] p-4 sm:mt-24 sm:p-8 lg:p-10"
+      className="mt-14 scroll-mt-24 sm:mt-24"
     >
       <div className="flex flex-col justify-between gap-5 border-b border-[#A8ADB6]/16 pb-6 lg:flex-row lg:items-end">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#A8ADB6]/80">
+          <p className="text-xs font-medium text-[#A8ADB6]/80">
             {lang === "id" ? "Enam prototipe · Enam tema · Satu keluarga Carbon Graphite" : "Six prototypes · Six themes · One Carbon Graphite family"}
           </p>
           <h2
@@ -302,7 +302,7 @@ export function PrototipeSection({ lang }: { lang: "id" | "en" }) {
               : "Six interactive prototypes I designed and built as a fullstack developer with an HSE background. Each is explained in full: the problem, how it works, its features, and the ease it brings to HSE. Click an image for the 4K capture, or try the live demo."}
           </p>
         </div>
-        <p className="shrink-0 font-mono text-[11px] uppercase tracking-[0.18em] text-[#A8ADB6]/70">
+        <p className="shrink-0 text-xs font-medium text-[#A8ADB6]/70">
           React · Tailwind · 3840×2400
         </p>
       </div>
@@ -313,21 +313,14 @@ export function PrototipeSection({ lang }: { lang: "id" | "en" }) {
           const buka = terbuka === p.slug;
           return (
             <BlurFade key={p.slug} inView offset={22}>
-              <article className="group relative">
-                <span
-                  aria-hidden
-                  className="pointer-events-none absolute -top-8 select-none font-mono text-[88px] font-bold leading-none text-[#A8ADB6]/10 transition duration-500 group-hover:text-[#A8ADB6]/18 sm:text-[120px]"
-                  style={genap ? { right: 0 } : { left: 0 }}
-                >
-                  {p.no}
-                </span>
+              <article className="group relative border-t border-[rgba(230,231,233,0.10)] pt-10 first:border-t-0 first:pt-0">
                 <div className={`relative grid items-start gap-6 lg:grid-cols-12 lg:gap-10 ${genap ? "" : ""}`}>
                   {/* Gambar */}
                   <div className={`lg:col-span-7 ${genap ? "lg:order-2" : ""}`}>
                     <button
                       type="button"
                       onClick={() => setAktif(p)}
-                      className="relative block w-full cursor-zoom-in overflow-hidden rounded-[20px] border border-[#A8ADB6]/18 text-left shadow-[inset_0_1px_0_rgba(246,236,238,.06),0_32px_70px_-28px_rgba(0,0,0,.85)] transition duration-500 hover:-translate-y-1.5 hover:border-[#A8ADB6]/38"
+                      className="relative block w-full cursor-zoom-in overflow-hidden rounded-[12px] border border-[rgba(230,231,233,0.10)] text-left transition duration-300 hover:border-[rgba(230,231,233,0.28)]"
                       aria-label={`${lang === "id" ? "Perbesar tangkapan" : "Enlarge capture"} ${p.nama[lang]}`}
                     >
                       <Parallax speed={0.035} max={12} mobileMax={5} className="will-change-transform">
@@ -337,53 +330,48 @@ export function PrototipeSection({ lang }: { lang: "id" | "en" }) {
                           sizes="(max-width: 1024px) 100vw, 58vw"
                           alt={`${p.nama[lang]} — ${p.tema[lang]}`}
                           loading="lazy"
-                          className="aspect-[16/10] w-full scale-[1.05] object-cover object-top transition duration-700 group-hover:scale-[1.09]"
+                          className="aspect-[16/10] w-full object-cover object-top"
                         />
                       </Parallax>
                       <span className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0B0D11]/88 to-transparent" />
-                      <span
-                        className="absolute left-3 top-3 rounded-[6px] border px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] backdrop-blur-sm"
-                        style={{ color: p.sinyal, borderColor: `${p.sinyal}66`, background: "rgba(20,6,11,.78)" }}
-                      >
-                        {p.no} · {p.tema[lang]}
-                      </span>
-                      <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-[6px] bg-[#0B0D11]/80 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#E6E7E9] opacity-0 backdrop-blur-sm transition duration-300 group-hover:opacity-100">
+                      <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-[6px] bg-[#0B0D11]/80 px-2 py-1 text-[11px] font-medium text-[#E6E7E9] opacity-0 backdrop-blur-sm transition duration-300 group-hover:opacity-100">
                         <Expand className="h-3 w-3" aria-hidden />
                         {lang === "id" ? "Perbesar 4K" : "Enlarge 4K"}
                       </span>
-                      <span
-                        aria-hidden
-                        className="absolute bottom-0 left-0 h-[3px] w-0 transition-all duration-700 group-hover:w-full"
-                        style={{ background: `linear-gradient(90deg, transparent, ${p.sinyal}, transparent)` }}
-                      />
                     </button>
+                    <p className="mt-2.5 flex flex-wrap items-baseline gap-x-2 font-mono text-[11px] text-[#A8ADB6]">
+                      <span style={{ color: p.sinyal }}>{p.no}</span>
+                      <span>{p.tema[lang]}</span>
+                      <span aria-hidden>·</span>
+                      <span>{lang === "id" ? "klik untuk 4K" : "click for 4K"}</span>
+                    </p>
                   </div>
 
                   {/* Teks */}
                   <div className={`lg:col-span-5 ${genap ? "lg:order-1" : ""}`}>
-                    <p className="font-mono text-[11px] uppercase tracking-[0.2em]" style={{ color: p.sinyal }}>
-                      {lang === "id" ? "Prototipe" : "Prototype"} {p.no} — {p.tema[lang]}
+                    <p className="text-xs font-medium text-[#A8ADB6]">
+                      <span style={{ color: p.sinyal }}>{p.no}</span> — {p.tema[lang]}
                     </p>
-                    <h3 className="mt-2 text-2xl font-semibold leading-tight text-[#F4F5F6] [font-family:Fraunces,Georgia,serif] sm:text-3xl">
+                    <h3 className="mt-2 text-2xl font-semibold leading-tight text-[#F4F5F6] [font-family:'Bricolage_Grotesque',Manrope,sans-serif] tracking-[-0.02em] sm:text-3xl">
                       {p.nama[lang]}
                     </h3>
                     <p className="mt-2 text-base font-medium leading-relaxed text-[#E6E7E9]">{p.ringkas[lang]}</p>
                     <p className="mt-3 text-sm leading-relaxed text-[#B9BEC6]">{p.masalah[lang]}</p>
 
                     <div
-                      className="mt-5 overflow-hidden rounded-[20px] border border-[#A8ADB6]/14 bg-[#0B0D11]/55 transition-all duration-500"
-                      style={{ maxHeight: buka ? 1400 : 0, opacity: buka ? 1 : 0, borderWidth: buka ? 1 : 0 }}
+                      className="mt-5 overflow-hidden border-t border-[rgba(230,231,233,0.10)] transition-all duration-500"
+                      style={{ maxHeight: buka ? 1400 : 0, opacity: buka ? 1 : 0 }}
                     >
-                      <div className="p-5">
-                        <h4 className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#A8ADB6]/85">
+                      <div className="py-5">
+                        <h4 className="text-[11px] font-medium text-[#A8ADB6]/85">
                           {lang === "id" ? "Cara Kerja" : "How It Works"}
                         </h4>
                         <ol className="mt-2.5 flex flex-col gap-2">
                           {p.caraKerja[lang].map((langkah, j) => (
                             <li key={j} className="flex gap-2.5 text-sm leading-relaxed text-[#D8DBDF]">
                               <span
-                                className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border font-mono text-[10px] font-bold"
-                                style={{ color: p.sinyal, borderColor: `${p.sinyal}77` }}
+                                className="mt-0.5 w-5 shrink-0 font-mono text-[11px] font-semibold"
+                                style={{ color: p.sinyal }}
                               >
                                 {j + 1}
                               </span>
@@ -391,7 +379,7 @@ export function PrototipeSection({ lang }: { lang: "id" | "en" }) {
                             </li>
                           ))}
                         </ol>
-                        <h4 className="mt-5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#A8ADB6]/85">
+                        <h4 className="mt-5 text-[11px] font-medium text-[#A8ADB6]/85">
                           {lang === "id" ? "Fitur Lengkap" : "Full Features"}
                         </h4>
                         <ul className="mt-2.5 grid gap-1.5 sm:grid-cols-2">
@@ -402,7 +390,7 @@ export function PrototipeSection({ lang }: { lang: "id" | "en" }) {
                             </li>
                           ))}
                         </ul>
-                        <h4 className="mt-5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#A8ADB6]/85">
+                        <h4 className="mt-5 text-[11px] font-medium text-[#A8ADB6]/85">
                           {lang === "id" ? "Kemudahan bagi HSE" : "Ease for HSE"}
                         </h4>
                         <p className="mt-2 text-sm leading-relaxed text-[#D8DBDF]">{p.kemudahan[lang]}</p>
@@ -414,8 +402,7 @@ export function PrototipeSection({ lang }: { lang: "id" | "en" }) {
                         href={`https://prototipe-hse-rizki.vercel.app/${p.slug}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-[8px] px-4 py-2.5 text-sm font-semibold text-[#0B0D11] shadow-[0_12px_28px_-10px_rgba(213,167,177,.55)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_34px_-10px_rgba(213,167,177,.7)]"
-                        style={{ background: `linear-gradient(135deg, #E6E7E9, ${p.sinyal})` }}
+                        className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#E6E7E9] px-4 py-2.5 text-sm font-semibold text-[#0B0D11] transition duration-200 hover:bg-white"
                       >
                         <Play className="h-4 w-4" strokeWidth={2.4} aria-hidden />
                         {lang === "id" ? "Coba Demo Live" : "Try Live Demo"}
@@ -424,7 +411,7 @@ export function PrototipeSection({ lang }: { lang: "id" | "en" }) {
                         type="button"
                         onClick={() => setTerbuka(buka ? null : p.slug)}
                         aria-expanded={buka}
-                        className="inline-flex items-center gap-1.5 rounded-[8px] border border-[#A8ADB6]/28 bg-[#333943]/35 px-4 py-2.5 text-sm font-medium text-[#E6E7E9] transition duration-300 hover:-translate-y-0.5 hover:border-[#A8ADB6]/50"
+                        className="inline-flex items-center gap-1.5 rounded-[10px] border border-[rgba(230,231,233,0.16)] px-4 py-2.5 text-sm font-medium text-[#E6E7E9] transition duration-200 hover:border-[rgba(230,231,233,0.36)]"
                       >
                         {buka
                           ? lang === "id" ? "Tutup Penjelasan" : "Close Explanation"
@@ -432,7 +419,7 @@ export function PrototipeSection({ lang }: { lang: "id" | "en" }) {
                         <ChevronDown className={`h-4 w-4 transition duration-300 ${buka ? "rotate-180" : ""}`} aria-hidden />
                       </button>
                     </div>
-                    <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.16em] text-[#A8ADB6]/70">
+                    <p className="mt-4 text-[11px] font-medium text-[#A8ADB6]/70">
                       {lang === "id" ? "Dasar" : "Basis"} · {p.dasar} · React · Tailwind
                     </p>
                   </div>
@@ -443,7 +430,7 @@ export function PrototipeSection({ lang }: { lang: "id" | "en" }) {
         })}
       </div>
 
-      <p className="mt-12 text-center font-mono text-[11px] uppercase tracking-[0.18em] text-[#A8ADB6]/65">
+      <p className="mt-12 border-t border-[rgba(230,231,233,0.10)] pt-4 text-xs text-[#A8ADB6]">
         {lang === "id"
           ? "Prototipe portofolio — demo interaktif, bukan pengganti penilaian Ahli K3"
           : "Portfolio prototypes — interactive demos, not a substitute for HSE professional judgement"}
@@ -460,7 +447,7 @@ export function PrototipeSection({ lang }: { lang: "id" | "en" }) {
           <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 pb-3">
             <p className="min-w-0 truncate text-sm font-semibold text-[#F4F5F6] sm:text-base">
               {aktif.no} · {aktif.nama[lang]}
-              <span className="ml-2 font-mono text-[10px] font-normal uppercase tracking-[0.16em]" style={{ color: aktif.sinyal }}>
+              <span className="ml-2 font-mono text-[10px] font-normal " style={{ color: aktif.sinyal }}>
                 {aktif.tema[lang]}
               </span>
             </p>

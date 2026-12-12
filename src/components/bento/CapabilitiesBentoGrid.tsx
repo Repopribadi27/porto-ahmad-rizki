@@ -1,19 +1,4 @@
-import {
-  Activity,
-  ArrowUpRight,
-  Award,
-  CheckCircle2,
-  ClipboardCheck,
-  Compass,
-  Cpu,
-  FileCheck2,
-  HardHat,
-  Layers,
-  Lock,
-  Radar,
-  ShieldCheck,
-  Terminal,
-} from "lucide-react";
+import { ArrowUpRight, ClipboardCheck, ShieldCheck } from "lucide-react";
 import { COMPLIANCE_MATRIX, type Lang } from "@/data/portfolioData";
 
 interface Props {
@@ -21,20 +6,6 @@ interface Props {
   onContact: () => void;
   onInspectCases: () => void;
 }
-
-const MATRIX_ICONS = [
-  Award,
-  Layers,
-  ShieldCheck,
-  Radar,
-  FileCheck2,
-  HardHat,
-  Lock,
-  Activity,
-  ClipboardCheck,
-  Terminal,
-  Cpu,
-];
 
 export function CapabilitiesBentoGrid({ lang, onContact, onInspectCases }: Props) {
   return (
@@ -74,29 +45,21 @@ export function CapabilitiesBentoGrid({ lang, onContact, onInspectCases }: Props
           </button>
         </div>
 
-        <div className="glass-obsidian mt-7 grid grid-cols-1 divide-y divide-[#A8ADB6]/16 overflow-hidden rounded-[20px] sm:grid-cols-2 sm:divide-x sm:divide-y lg:grid-cols-5">
-          {COMPLIANCE_MATRIX.map((cell, idx) => {
-            const Icon = MATRIX_ICONS[idx % MATRIX_ICONS.length];
-            return (
-              <div
-                key={cell.id}
-                className="group flex flex-row items-center justify-between gap-3 p-4 transition-colors hover:bg-[#333943]/22 sm:flex-col sm:items-start sm:p-5"
-              >
-                <div className="flex items-center gap-2.5">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#A8ADB6]/22 bg-[#333943]/38 text-[#E6E7E9] transition-colors group-hover:border-[#E6E7E9]/45 group-hover:bg-[#454B55] group-hover:text-white">
-                    <Icon className="h-4 w-4" strokeWidth={1.75} />
-                  </span>
-                  <span className="text-sm font-semibold tracking-tight text-[#F4F5F6]">
-                    {cell.label}
-                  </span>
-                </div>
-                <div className="text-right text-xs text-[#B9BEC6] sm:mt-2 sm:text-left">
-                  {cell.sub[lang]}
-                </div>
-              </div>
-            );
-          })}
-        </div>
+        <dl className="mt-8 grid gap-x-10 sm:grid-cols-2">
+          {COMPLIANCE_MATRIX.map((cell) => (
+            <div
+              key={cell.id}
+              className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-baseline gap-4 border-t border-[rgba(230,231,233,0.10)] py-3.5"
+            >
+              <dt className="min-w-0 text-[15px] font-semibold tracking-tight text-[#E6E7E9] break-words">
+                {cell.label}
+              </dt>
+              <dd className="text-right text-[13px] text-[#858A92] break-words">
+                {cell.sub[lang]}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
 
       {/* ASYMMETRIC 2 + 3 GARNET GLASS STUDIO BENTO GRID */}
@@ -126,60 +89,60 @@ export function CapabilitiesBentoGrid({ lang, onContact, onInspectCases }: Props
           </button>
         </div>
 
-        <div className="mt-7 grid grid-cols-1 gap-5 lg:grid-cols-6">
+        <div className="mt-8 grid grid-cols-1 gap-x-10 gap-y-12 lg:grid-cols-6">
           {/* WIDE CARD 1 (Col Span 3): Layered Field Photography Composition */}
-          <div className="glass-obsidian hover-lift spot-glow flex flex-col rounded-[20px] p-4 lg:col-span-3">
-            <div className="bg-silk-sheen-panel relative flex h-52 items-center justify-center overflow-hidden rounded-[20px] border border-[#A8ADB6]/18 px-3 sm:h-60 sm:px-4">
-              <div className="relative z-10 flex items-center justify-center gap-2 sm:gap-3">
-                <div className="-rotate-6 overflow-hidden rounded-[8px] border border-[#A8ADB6]/25 bg-[#10131A] p-1 shadow-beautiful-md transition-transform duration-300 hover:rotate-0">
+          <div className="flex min-w-0 flex-col border-t border-[rgba(230,231,233,0.10)] pt-6 lg:col-span-3">
+            <div className="relative flex items-end justify-start">
+              <div className="relative z-10 flex flex-wrap items-end gap-3 sm:gap-4">
+                <div className="min-w-0">
                   <img
                     src="/images/hse-excavation.webp"
                     alt={lang === "id" ? "Inspeksi galian dan sheet pile di lapangan" : "Excavation and sheet pile field inspection"}
                     width={1600}
                     height={900}
-                    className="h-24 w-20 rounded-xl object-cover object-[30%_50%] grayscale-[15%] sm:h-36 sm:w-28"
+                    className="h-36 w-28 object-cover object-[30%_50%] sm:h-44 sm:w-36"
                     loading="lazy"
                     decoding="async"
                   />
-                  <div className="py-1 text-center font-mono text-[8px] font-medium text-[#E6E7E9] sm:text-[9px]">
+                  <div className="pt-2 text-[11px] font-medium tracking-wide text-[#858A92]">
                     PTW &amp; SITE
                   </div>
                 </div>
 
-                <div className="z-20 -translate-y-1.5 overflow-hidden rounded-[8px] border border-[#E6E7E9]/30 bg-[#10131A] p-1 shadow-beautiful-lg sm:-translate-y-2">
+                <div className="min-w-0">
                   <img
                     src="/images/hse-rigging.webp"
                     alt={lang === "id" ? "Pengawasan operasi angkat dan hook crane" : "Lifting operation and crane hook supervision"}
                     width={1600}
                     height={900}
-                    className="h-28 w-24 rounded-xl object-cover object-[48%_50%] sm:h-40 sm:w-32"
+                    className="h-44 w-36 object-cover object-[48%_50%] sm:h-52 sm:w-44"
                     loading="lazy"
                     decoding="async"
                   />
-                  <div className="flex items-center justify-center gap-1 rounded-b-xl bg-[#E6E7E9] py-1 font-mono text-[8px] font-bold text-[#171A21] sm:text-[9px]">
-                    <ShieldCheck className="h-3 w-3 text-[#454B55]" strokeWidth={2.2} />
+                  <div className="flex items-center gap-1.5 pt-2 text-[11px] font-semibold tracking-wide text-[#E6E7E9]">
+                    <ShieldCheck className="h-3.5 w-3.5 text-[#A8ADB6]" strokeWidth={2} />
                     <span>RIGGING P2H</span>
                   </div>
                 </div>
 
-                <div className="rotate-6 overflow-hidden rounded-[8px] border border-[#A8ADB6]/25 bg-[#10131A] p-1 shadow-beautiful-md transition-transform duration-300 hover:rotate-0">
+                <div className="min-w-0">
                   <img
                     src="/images/hse-hero.webp"
                     alt={lang === "id" ? "Inspeksi struktur baja dengan tablet digital" : "Steel structure inspection with digital tablet"}
                     width={1376}
                     height={768}
-                    className="h-24 w-20 rounded-xl object-cover object-[38%_50%] grayscale-[15%] sm:h-36 sm:w-28"
+                    className="h-36 w-28 object-cover object-[38%_50%] sm:h-44 sm:w-36"
                     loading="lazy"
                     decoding="async"
                   />
-                  <div className="py-1 text-center font-mono text-[8px] font-medium text-[#E6E7E9] sm:text-[9px]">
+                  <div className="pt-2 text-[11px] font-medium tracking-wide text-[#858A92]">
                     APD 100%
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="px-2 pt-5 pb-2">
+            <div className="pt-5">
               <h3 className="text-lg font-semibold text-[#F4F5F6]">
                 {lang === "id" ? "Mitigasi Bahaya di Titik Kerja" : "Hazard Mitigation at the Source"}
               </h3>
@@ -192,34 +155,26 @@ export function CapabilitiesBentoGrid({ lang, onContact, onInspectCases }: Props
           </div>
 
           {/* WIDE CARD 2 (Col Span 3): Verification Garnet Glass Envelope */}
-          <div className="glass-obsidian hover-lift spot-glow flex flex-col rounded-[20px] p-4 lg:col-span-3">
-            <div className="bg-silk-sheen-panel relative flex h-56 items-center justify-center overflow-hidden rounded-[20px] border border-[#A8ADB6]/18 p-5 sm:h-60">
-              <div className="glass-inner relative z-10 w-full max-w-[300px] rounded-[8px] p-5 text-center">
-                <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-[#E6E7E9] to-[#A8ADB6] text-[#171A21] shadow-md">
-                  <CheckCircle2 className="h-5 w-5" strokeWidth={2.1} />
-                </div>
-                <div className="mt-3 text-sm font-semibold text-[#F4F5F6]">
+          <div className="flex min-w-0 flex-col border-t border-[rgba(230,231,233,0.10)] pt-6 lg:col-span-3">
+            <div className="relative flex items-start justify-start">
+              <div className="relative z-10 w-full min-w-0">
+                <div className="font-mono text-4xl font-semibold tabular-nums text-[#E6E7E9]">0</div>
+                <div className="mt-2 text-[15px] font-semibold text-[#E6E7E9]">
                   {lang === "id" ? "Rekap Kepatuhan & Audit K3" : "HSE Compliance & Audit Log"}
                 </div>
-                <div className="mt-1 text-xs text-[#A8ADB6]">
+                <div className="mt-1 text-[13px] text-[#858A92]">
                   SMK3 PP 50/2012 · Harian &amp; Mingguan
                 </div>
 
-                <div className="mt-4 flex flex-wrap items-center justify-center gap-1.5">
-                  <span className="rounded-[20px] bg-[#E6E7E9] px-2.5 py-1 font-mono text-[10px] font-bold text-[#171A21]">
-                    0 Near-Miss
-                  </span>
-                  <span className="glass-pill-dark rounded-[20px] px-2.5 py-1 font-mono text-[10px]">
-                    PTW Aktif
-                  </span>
-                  <span className="glass-pill-dark rounded-[20px] px-2.5 py-1 font-mono text-[10px]">
-                    SMKK Ready
-                  </span>
+                <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-[#A8ADB6]">
+                  <span className="font-semibold text-[#E6E7E9]">0 Near-Miss</span>
+                  <span>PTW Aktif</span>
+                  <span>SMKK Ready</span>
                 </div>
               </div>
             </div>
 
-            <div className="px-2 pt-5 pb-2">
+            <div className="pt-5">
               <h3 className="text-lg font-semibold text-[#F4F5F6]">
                 {lang === "id" ? "Pelaporan & Kepatuhan Tertib" : "Structured HSE Compliance Reporting"}
               </h3>
@@ -232,35 +187,17 @@ export function CapabilitiesBentoGrid({ lang, onContact, onInspectCases }: Props
           </div>
 
           {/* BOTTOM CARD 3 (Col Span 2): Orbiting Tool & Safety Constellation */}
-          <div className="glass-obsidian hover-lift spot-glow flex flex-col rounded-[20px] p-4 lg:col-span-2">
-            <div className="bg-silk-sheen-panel relative flex h-48 items-center justify-center overflow-hidden rounded-[20px] border border-[#A8ADB6]/18">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute h-36 w-36 rounded-full border border-dashed border-[#A8ADB6]/30"
-              />
-              <div className="relative z-10 grid grid-cols-3 items-center gap-3">
-                <span className="glass-inner flex h-10 w-10 items-center justify-center rounded-xl text-[#A8ADB6]">
-                  <Terminal className="h-4 w-4" strokeWidth={1.75} />
-                </span>
-                <span className="glass-inner flex h-10 w-10 -translate-y-2 items-center justify-center rounded-xl text-[#E6E7E9]">
-                  <FileCheck2 className="h-4 w-4" strokeWidth={1.75} />
-                </span>
-                <span className="glass-inner flex h-10 w-10 items-center justify-center rounded-xl text-[#A8ADB6]">
-                  <Cpu className="h-4 w-4" strokeWidth={1.75} />
-                </span>
-                <span className="glass-inner flex h-10 w-10 items-center justify-center rounded-xl text-[#A8ADB6]">
-                  <Compass className="h-4 w-4" strokeWidth={1.75} />
-                </span>
-                <span className="flex h-12 w-12 items-center justify-center rounded-[8px] bg-gradient-to-br from-[#E6E7E9] to-[#A8ADB6] font-mono text-xs font-bold text-[#171A21] shadow-[0_0_24px_rgba(126,53,70,0.45)]">
-                  K3
-                </span>
-                <span className="glass-inner flex h-10 w-10 items-center justify-center rounded-xl text-[#A8ADB6]">
-                  <Radar className="h-4 w-4" strokeWidth={1.75} />
+          <div className="flex min-w-0 flex-col border-t border-[rgba(230,231,233,0.10)] pt-6 lg:col-span-2">
+            <div className="relative flex items-start justify-start">
+              <div className="relative z-10 flex items-baseline gap-4">
+                <span className="font-mono text-5xl font-semibold tracking-tight text-[#E6E7E9]">K3</span>
+                <span className="text-[13px] leading-relaxed text-[#858A92]">
+                  RKS · SOP · HIRADC
                 </span>
               </div>
             </div>
 
-            <div className="px-2 pt-4 pb-1">
+            <div className="pt-4">
               <h3 className="text-base font-semibold text-[#F4F5F6]">
                 {lang === "id" ? "Ekstraksi LLM & Python" : "LLM & Python Extraction"}
               </h3>
@@ -273,31 +210,25 @@ export function CapabilitiesBentoGrid({ lang, onContact, onInspectCases }: Props
           </div>
 
           {/* BOTTOM CARD 4 (Col Span 2): JSA & Toolbox Briefing System UI */}
-          <div className="glass-obsidian hover-lift spot-glow flex flex-col rounded-[20px] p-4 lg:col-span-2">
-            <div className="bg-silk-sheen-panel relative flex h-48 items-center justify-center overflow-hidden rounded-[20px] border border-[#A8ADB6]/18 p-4">
-              <div className="glass-inner relative z-10 w-full max-w-[235px] rounded-[8px] p-4">
-                <div className="flex items-center justify-between border-b border-[#A8ADB6]/16 pb-2">
-                  <span className="font-mono text-[10px] font-semibold text-[#A8ADB6]">
-                    JSA BRIEFING SHEET
-                  </span>
+          <div className="flex min-w-0 flex-col border-t border-[rgba(230,231,233,0.10)] pt-6 lg:col-span-2">
+            <div className="relative flex items-start justify-start">
+              <div className="relative z-10 w-full min-w-0">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-[13px] font-medium text-[#858A92]">JSA Briefing Sheet</span>
                   <ClipboardCheck className="h-3.5 w-3.5 text-[#E6E7E9]" strokeWidth={2} />
                 </div>
                 <div className="mt-2.5 flex items-baseline gap-2">
-                  <span className="text-2xl font-bold tracking-tight text-[#F4F5F6]">17 Pt</span>
-                  <span className="text-xs font-medium text-[#B9BEC6]">Shift Readiness</span>
+                  <span className="font-mono text-4xl font-semibold tabular-nums tracking-tight text-[#E6E7E9]">17 Pt</span>
+                  <span className="text-[13px] font-medium text-[#858A92]">Shift Readiness</span>
                 </div>
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  <span className="rounded-[20px] bg-[#E6E7E9] px-2.5 py-0.5 font-mono text-[9px] font-bold text-[#171A21]">
-                    APD Check
-                  </span>
-                  <span className="glass-pill-dark rounded-[20px] px-2.5 py-0.5 font-mono text-[9px]">
-                    PTW / LOTO
-                  </span>
+                <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-[#A8ADB6]">
+                  <span className="font-semibold text-[#E6E7E9]">APD Check</span>
+                  <span>PTW / LOTO</span>
                 </div>
               </div>
             </div>
 
-            <div className="px-2 pt-4 pb-1">
+            <div className="pt-4">
               <h3 className="text-base font-semibold text-[#F4F5F6]">
                 {lang === "id" ? "Briefing Pagi yang Jelas" : "Clear Morning JSA Briefs"}
               </h3>
@@ -310,22 +241,22 @@ export function CapabilitiesBentoGrid({ lang, onContact, onInspectCases }: Props
           </div>
 
           {/* BOTTOM CARD 5 (Col Span 2): Real 4K Dark IBPR Preview Frame */}
-          <div className="glass-obsidian hover-lift spot-glow flex flex-col rounded-[20px] p-4 lg:col-span-2">
-            <div className="bg-silk-sheen-panel relative flex h-48 items-center justify-center overflow-hidden rounded-[20px] border border-[#A8ADB6]/18 p-2.5">
-              <div className="relative h-full w-full overflow-hidden rounded-[8px] border border-[#A8ADB6]/25 bg-[#0B0D11] shadow-beautiful-lg">
+          <div className="flex min-w-0 flex-col border-t border-[rgba(230,231,233,0.10)] pt-6 lg:col-span-2">
+            <div className="relative">
+              <div className="relative w-full min-w-0">
                 <img
                   src="/images/tools-k3/02-ibpr-dark-4k.webp?v=carbon1"
                   alt="Matriks IBPR 5x5 — Tools K3 Dark 4K"
                   width={3840}
                   height={2400}
-                  className="h-full w-full object-cover object-top"
+                  className="aspect-[16/10] w-full object-cover object-top"
                   loading="lazy"
                   decoding="async"
                 />
               </div>
             </div>
 
-            <div className="px-2 pt-4 pb-1">
+            <div className="pt-4">
               <h3 className="text-base font-semibold text-[#F4F5F6]">
                 {lang === "id" ? "Matriks Risiko 5×5 & Audit" : "5×5 IBPR & Audit Suite"}
               </h3>

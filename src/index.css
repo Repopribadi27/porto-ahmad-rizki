@@ -813,3 +813,8 @@ button:active, a:active {
   background-color: #10131A;
   background-image: none;
 }
+
+/* Anti-slop: eyebrow mono tidak lagi berteriak di semua seksi */
+.font-mono.uppercase {
+  letter-spacing: 0.08em;
+}
