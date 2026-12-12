@@ -818,3 +818,76 @@ button:active, a:active {
 .font-mono.uppercase {
   letter-spacing: 0.08em;
 }
+
+/* === Glassmorphism terasa (12 Des 2026 malam) ===
+   Kaca buram sungguhan di atas bola perak/chrome, seperti referensi Rizki:
+   slab kaca translusen, tepi specular, highlight dalam, bayangan dalam.
+   Struktur editorial anti-slop di dalam kaca dipertahankan. */
+.bg-obsidian-silk {
+  background-color: #060709;
+  background-image:
+    radial-gradient(circle 340px at 88% 4%, rgba(230,231,233,0.34) 0%, rgba(168,173,182,0.16) 42%, transparent 70%),
+    radial-gradient(circle 260px at 4% 22%, rgba(201,205,212,0.22) 0%, rgba(133,138,146,0.10) 46%, transparent 72%),
+    radial-gradient(circle 420px at 78% 52%, rgba(230,231,233,0.20) 0%, rgba(133,138,146,0.09) 44%, transparent 72%),
+    radial-gradient(circle 300px at 12% 78%, rgba(201,205,212,0.18) 0%, transparent 70%),
+    radial-gradient(circle 380px at 92% 94%, rgba(230,231,233,0.24) 0%, rgba(168,173,182,0.10) 46%, transparent 72%),
+    linear-gradient(180deg, #0B0D11 0%, #060709 30%, #0B0D11 62%, #060709 100%);
+  background-attachment: fixed;
+}
+
+.glass-obsidian {
+  background: linear-gradient(155deg, rgba(230,231,233,0.10) 0%, rgba(23,26,33,0.38) 42%, rgba(6,7,9,0.55) 100%);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgba(230,231,233,0.16);
+  border-radius: 24px;
+  box-shadow:
+    0 32px 72px -24px rgba(0,0,0,0.85),
+    inset 0 1px 0 rgba(255,255,255,0.32),
+    inset 0 -1px 0 rgba(230,231,233,0.06),
+    inset 1px 0 0 rgba(230,231,233,0.08);
+}
+.glass-obsidian::before {
+  display: block;
+  background: linear-gradient(140deg, rgba(255,255,255,0.45) 0%, rgba(230,231,233,0.10) 38%, transparent 62%);
+}
+
+.glass-inner {
+  background: linear-gradient(160deg, rgba(230,231,233,0.07) 0%, rgba(11,13,17,0.34) 100%);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(230,231,233,0.12);
+  border-radius: 16px;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.18),
+    0 16px 36px -20px rgba(0,0,0,0.75);
+}
+
+@media (max-width: 767px) {
+  .glass-obsidian {
+    backdrop-filter: blur(18px) saturate(145%);
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
+    border-radius: 20px;
+  }
+}
+
+/* Slab kaca per seksi: isi editorial melayang di atas bola perak */
+#keahlian, #kredensial, #angka, #lapangan, #karya, #prototipe, #lapis, #lembar, #faq, #profil {
+  background: linear-gradient(155deg, rgba(230,231,233,0.08) 0%, rgba(23,26,33,0.34) 44%, rgba(6,7,9,0.50) 100%);
+  backdrop-filter: blur(22px) saturate(148%);
+  -webkit-backdrop-filter: blur(22px) saturate(148%);
+  border: 1px solid rgba(230,231,233,0.15);
+  border-radius: 24px;
+  box-shadow:
+    0 32px 72px -28px rgba(0,0,0,0.85),
+    inset 0 1px 0 rgba(255,255,255,0.28);
+  padding-left: clamp(16px, 3.5vw, 40px);
+  padding-right: clamp(16px, 3.5vw, 40px);
+}
+@media (max-width: 767px) {
+  #keahlian, #kredensial, #angka, #lapangan, #karya, #prototipe, #lapis, #lembar, #faq, #profil {
+    backdrop-filter: blur(16px) saturate(142%);
+    -webkit-backdrop-filter: blur(16px) saturate(142%);
+    border-radius: 20px;
+  }
+}
