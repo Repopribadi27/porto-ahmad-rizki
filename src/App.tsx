@@ -25,6 +25,7 @@ import { Navbar, type NavItem } from "@/components/Navbar";
 import { IntroSplash } from "@/components/IntroSplash";
 import { HeroBentoVisuals } from "@/components/bento/HeroBentoVisuals";
 import { CredentialsSection } from "@/components/bento/CredentialsSection";
+import { SignatureSkillSection } from "@/components/bento/SignatureSkillSection";
 import { CapabilitiesBentoGrid } from "@/components/bento/CapabilitiesBentoGrid";
 const ToolsK3Showcase = lazy(() =>
   import("@/components/bento/ToolsK3Showcase").then((m) => ({ default: m.ToolsK3Showcase }))
@@ -294,6 +295,7 @@ export default function App() {
 
   const railSections: RailSection[] = useMemo(
     () => [
+      { id: "keahlian", label: lang === "id" ? "Keahlian Menonjol" : "Signature Skill" },
       { id: "kredensial", label: lang === "id" ? "Kredensial" : "Credentials" },
       { id: "angka", label: lang === "id" ? "Rekam Angka" : "Numbers" },
       { id: "lapangan", label: lang === "id" ? "Lapangan" : "Field" },
@@ -712,6 +714,11 @@ export default function App() {
               ))}
             </Marquee>
           </div>
+
+          {/* SECTION 1B: KEAHLIAN MENONJOL — PEMBUATAN TOOLS K3 */}
+          <BlurFade inView offset={18}>
+            <SignatureSkillSection lang={lang} onExplore={scrollToSection} />
+          </BlurFade>
 
           {/* SECTION 2: KREDENSIAL RESMI + FLEKSIBILITAS LINTAS SEKTOR HRD */}
           <BlurFade inView offset={18}>
