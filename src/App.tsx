@@ -29,6 +29,9 @@ import { CapabilitiesBentoGrid } from "@/components/bento/CapabilitiesBentoGrid"
 const ToolsK3Showcase = lazy(() =>
   import("@/components/bento/ToolsK3Showcase").then((m) => ({ default: m.ToolsK3Showcase }))
 );
+const PrototipeSection = lazy(() =>
+  import("@/components/bento/PrototipeSection").then((m) => ({ default: m.PrototipeSection }))
+);
 import { EndorsementCarousel } from "@/components/bento/EndorsementCarousel";
 import { CaseStudiesSection } from "@/components/bento/CaseStudiesSection";
 import { MetricsBand } from "@/components/bento/MetricsBand";
@@ -283,6 +286,7 @@ export default function App() {
     { id: "kredensial", label: { id: "Kredensial", en: "Credentials" } },
     { id: "lapangan", label: { id: "Lapangan", en: "Field" } },
     { id: "tools-k3", label: { id: "Tools K3", en: "Tools K3" } },
+    { id: "prototipe", label: { id: "Prototipe", en: "Prototypes" } },
     { id: "karya", label: { id: "Studi Kasus", en: "Case Studies" } },
     { id: "profil", label: { id: "Rekam K3", en: "Track Record" } },
     { id: "sistem", label: { id: "Alur K3", en: "Process" } },
@@ -296,6 +300,7 @@ export default function App() {
       { id: "senter", label: lang === "id" ? "Senter Inspeksi" : "Inspection Torch" },
       { id: "lapis", label: lang === "id" ? "Lapis Kendali" : "Control Layers" },
       { id: "tools-k3", label: "Tools K3" },
+      { id: "prototipe", label: lang === "id" ? "Prototipe HSE" : "HSE Prototypes" },
       { id: "karya", label: lang === "id" ? "Studi Kasus" : "Case Studies" },
       { id: "profil", label: lang === "id" ? "Rekam K3" : "Track Record" },
       { id: "sistem", label: lang === "id" ? "Alur K3" : "Process" },
@@ -741,6 +746,13 @@ export default function App() {
           <Suspense fallback={<div aria-hidden="true" className="mt-14 min-h-[560px] sm:mt-24" />}>
             <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.55, ease: "easeOut" }}>
               <ToolsK3Showcase lang={lang} />
+            </motion.div>
+          </Suspense>
+
+          {/* SECTION 8B: ENAM PROTOTIPE TOOLS HSE */}
+          <Suspense fallback={<div aria-hidden="true" className="mt-14 min-h-[560px] sm:mt-24" />}>
+            <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.55, ease: "easeOut" }}>
+              <PrototipeSection lang={lang} />
             </motion.div>
           </Suspense>
 
