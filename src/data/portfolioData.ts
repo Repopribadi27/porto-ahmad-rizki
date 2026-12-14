@@ -887,29 +887,29 @@ export const TOOLS_K3_SPOTLIGHTS: ToolsK3ModuleMeta[] = [
     modCode: "MODUL 01 · KOMANDO KESIAPAN",
     tabLabel: { id: "Dashboard & Skor", en: "Readiness Hub" },
     title: {
-      id: "Ikhtisar Keselamatan K3 & Gauge Kesiapan 0–100 PTS",
-      en: "HSE Command Overview & Safety Readiness Gauge",
+      id: "Satu Layar untuk Melihat Kesiapan K3 Hari Ini",
+      en: "One Screen for Today's HSE Readiness",
     },
     summary: {
-      id: "Tampilan terbaru Universal HSE OS (4K UHD Mode Gelap & Terang) lengkap dengan Skor Kesiapan K3, Hold-to-Verify Patroli 14 Hari, Tim Lapangan 84 personel, dan pintasan Tanggap Darurat.",
-      en: "Updated Universal HSE OS overview (4K Dark & Light Modes) uniting real-time Safety Readiness scoring, 14-day Hold-to-Verify patrol matrix, 84-worker crew sync, and emergency quick-actions.",
+      id: "Dashboard yang merangkum skor kesiapan, temuan terbuka, APAR, dan izin aktif dalam satu layar — supaya prioritas hari ini terlihat tanpa membuka banyak berkas. Angka pada tangkapan layar adalah data contoh.",
+      en: "A dashboard summarising readiness score, open findings, extinguishers, and active permits on one screen, so today's priorities are visible without opening many files. Figures in the capture are sample data.",
     },
     bullets: {
       id: [
         "Filter multi-area kerja (Produksi, Gudang, B3, Maintenance, Proyek)",
-        "Grafik Aktivitas & Observasi, Tim Lapangan 84 personel & Hold-to-Verify Patroli",
+        "Grafik aktivitas & observasi, roster tim lapangan, dan matriks patroli 14 hari",
         "Tombol cepat catat temuan (N), Panduan Darurat (E), LTI & Handover WA",
       ],
       en: [
         "Multi-zone filtering across Production, Warehouse, B3, and Site areas",
-        "Activity stem telemetry, 84-crew shift roster & Hold-to-Verify Patrol",
+        "Activity charts, field crew roster, and a 14-day patrol matrix",
         "Keyboard-first shortcuts: Quick Hazard (N), Emergency (E) & WA Handover",
       ],
     },
     metrics: [
-      { label: "Resolusi", value: "3840×2400" },
+      { label: "Status", value: "Live" },
       { label: "Skor Maks", value: "100 PTS" },
-      { label: "Navigasi", value: "Universal OS" },
+      { label: "Domain", value: "k3tools.my.id" },
     ],
     imageDesktop: "/images/tools-k3/01-dashboard-light-4k.webp?v=carbon1",
     imageDesktopDark: "/images/tools-k3/01-dashboard-dark-4k.webp?v=carbon1",
@@ -925,8 +925,8 @@ export const TOOLS_K3_SPOTLIGHTS: ToolsK3ModuleMeta[] = [
       en: "Hazard Identification & Interactive 5×5 IBPR Matrix",
     },
     summary: {
-      id: "Tangkapan layar asli 4K modul Register IBPR/HIRADC sekaligus simulator klik-sel matriks Frekuensi × Keparahan untuk memfilter daftar bahaya mengacu Hierarki PP 50/2012.",
-      en: "True 4K capture of the live 5×5 IBPR Registry paired with interactive cell filtering across Frequency × Severity levels and PP 50/2012 control tiers.",
+      id: "Register IBPR dengan penilaian Fine-Kinney (P×F×S) dan ekspor Excel mengikuti format template IBPR, plus matriks 5×5 untuk melihat sebaran risiko.",
+      en: "An IBPR register with Fine-Kinney (P×F×S) scoring and Excel export following the IBPR template format, plus a 5×5 matrix for risk distribution.",
     },
     bullets: {
       id: [
@@ -959,8 +959,8 @@ export const TOOLS_K3_SPOTLIGHTS: ToolsK3ModuleMeta[] = [
       en: "17-Point Shift Inspection, QR Checkpoint & One-Hand Field Mode",
     },
     summary: {
-      id: "Pembaruan lapangan terkini: dirancang khusus untuk ponsel satu tangan di lapangan—lengkap dengan QR Checkpoint Area, foto NG ber-cap waktu/GPS, watchlist shift kemarin, dan auto-draft offline.",
-      en: "Latest field update tailored for one-handed mobile patrols: QR Area Checkpoints, GPS/timestamped NG evidence, shift carryover watchlists, and offline auto-drafting.",
+      id: "Checklist patroli dirancang untuk ponsel satu tangan di lapangan: QR checkpoint area, foto temuan ber-cap waktu, dan daftar pantau dari shift sebelumnya.",
+      en: "A patrol checklist designed for one-handed phone use in the field: area QR checkpoints, timestamped finding photos, and carryover watchlists from the previous shift.",
     },
     bullets: {
       id: [
@@ -991,8 +991,8 @@ export const TOOLS_K3_SPOTLIGHTS: ToolsK3ModuleMeta[] = [
       en: "Hazard Findings Kanban Board & Action Tracking",
     },
     summary: {
-      id: "Tampilan nyata Kanban Board Open → Proses → Close lengkap dengan penanda overdue, kategori risiko IBPR otomatis, serta tombol cepat Catat Temuan & Ekspor Excel.",
-      en: "Authentic capture of the Open → In-Progress → Closed Kanban tracker with overdue SLA flags, automatic IBPR risk tiers, and instant CSV/Excel workflows.",
+      id: "Temuan bergerak Open → Proses → Close dengan penanda lewat tenggat, kategori risiko, dan ekspor Excel — tindak lanjut tidak lagi tercecer di chat dan kertas.",
+      en: "Findings move Open → In Progress → Closed with overdue flags, risk categories, and Excel export — follow-ups no longer scatter across chats and paper.",
     },
     bullets: {
       id: [
@@ -1023,8 +1023,8 @@ export const TOOLS_K3_SPOTLIGHTS: ToolsK3ModuleMeta[] = [
       en: "Automated Accident Statistics Engine (PER.03/MEN/1998)",
     },
     summary: {
-      id: "Dokumentasi 4K modul Statistik Kecelakaan lengkap dengan kurva tren multi-tahun, serta kalkulator live FR, SR, ALTR, Incidence Rate, dan Safe-T Score.",
-      en: "Full 4K view of the multi-year FR/SR trend screen alongside an interactive live calculator computing official FR, SR, ALTR, and Safe-T Score math.",
+      id: "FR, SR, ALTR, Incidence Rate, dan Safe-T Score dihitung dari jam kerja dan kasus yang tercatat, mengikuti PER.03/MEN/1998.",
+      en: "FR, SR, ALTR, Incidence Rate, and Safe-T Score computed from recorded man-hours and cases, following PER.03/MEN/1998.",
     },
     bullets: {
       id: [
@@ -1055,8 +1055,8 @@ export const TOOLS_K3_SPOTLIGHTS: ToolsK3ModuleMeta[] = [
       en: "Fire Extinguisher Registry (PER.04/1980) & Work Permits",
     },
     summary: {
-      id: "Tangkapan layar 4K Register APAR real-time dengan pengingat kedaluwarsa isi ulang mengacu PER.04/MEN/1980, disertai simulasi Izin Kerja Berisiko Tinggi (PTW).",
-      en: "Crisp 4K view of live fire extinguisher expiry alerts built on PER.04/MEN/1980 rules, paired with interactive High-Risk Work Permit checklists.",
+      id: "Register APAR dengan pengingat kedaluwarsa mengacu PER.04/MEN/1980, berdampingan dengan izin kerja (PTW) untuk pekerjaan berisiko.",
+      en: "An extinguisher register with expiry reminders based on PER.04/MEN/1980, alongside work permits (PTW) for high-risk jobs.",
     },
     bullets: {
       id: [
@@ -1119,8 +1119,8 @@ export const TOOLS_K3_SPOTLIGHTS: ToolsK3ModuleMeta[] = [
       en: "Proactive vs Reactive Control Analytics & Annual Trends",
     },
     summary: {
-      id: "Menampilkan grafik tren insiden tahunan nyata, rasio kendali proaktif vs reaktif, persentase APAR sehat, serta filter area dan triwulan (TW 1–4).",
-      en: "Full 4K view tracking annual LTI trendlines, proactive prevention vs reactive burden ratio, APAR health rate, and quarterly area breakdowns.",
+      id: "Tren insiden, rasio kegiatan proaktif vs reaktif, dan kesiapan APAR per area dan triwulan — untuk melihat pola, bukan hanya kejadian terakhir.",
+      en: "Incident trends, proactive vs reactive activity ratio, and extinguisher readiness by area and quarter — to see patterns, not just the latest event.",
     },
     bullets: {
       id: [

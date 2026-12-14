@@ -768,18 +768,18 @@ export function ToolsK3Showcase({ lang }: Props) {
           >
             {lang === "id" ? (
               <>
-                Platform <strong className="font-semibold text-[#F4F5F6]">Tools K3</strong> — Tangkapan 4K Asli &amp; Simulator
+                <strong className="font-semibold text-[#F4F5F6]">Tools K3</strong> — aplikasi K3 yang saya bangun dan jalankan sendiri
               </>
             ) : (
               <>
-                <strong className="font-semibold text-[#F4F5F6]">Tools K3</strong> Suite — 4K Screens &amp; Live Simulator
+                <strong className="font-semibold text-[#F4F5F6]">Tools K3</strong> — the HSE app I built and run myself
               </>
             )}
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#B9BEC6]">
             {lang === "id"
-              ? "Inspeksi tangkapan layar resolusi 4K (3840×2400) Mode Gelap & Terang langsung dari pembaruan terbaru Tools K3 (termasuk Patroli 1-Tangan, QR Checkpoint & 27 Regulasi JDIH), atau uji di Simulator Live."
-              : "Inspect true 4K Dark & Light Mode captures of the latest Tools K3 release (including One-Hand QR Patrol & 27 JDIH Laws), or test Interactive Simulator mode."}
+              ? "Banyak pelamar HSE membawa CV. Saya juga membawa alatnya: 18 modul live di k3tools.my.id untuk pekerjaan K3 harian — IBPR, temuan, APAR, izin kerja, patroli, statistik — dirancang dari kebutuhan lapangan dan regulasi, lalu dibangun sampai bisa dipakai. Proyek mandiri dengan data contoh; belum dipakai perusahaan."
+              : "Many HSE applicants bring a CV. I also bring the tool: 18 live modules at k3tools.my.id for daily HSE work — IBPR, findings, extinguishers, work permits, patrols, statistics — designed from field needs and regulation, then built until usable. An independent project with sample data; not yet used by a company."}
           </p>
         </div>
 
@@ -787,7 +787,7 @@ export function ToolsK3Showcase({ lang }: Props) {
         <div className="flex flex-wrap items-center gap-2">
           <div className="inline-flex rounded-full border border-[#A8ADB6]/22 bg-[#0B0D11]/75 p-1" role="group" aria-label="View mode">
             {[
-              { key: "real-4k" as const, icon: Sparkles, label: lang === "id" ? "Galeri 4K" : "4K Gallery" },
+              { key: "real-4k" as const, icon: Sparkles, label: lang === "id" ? "Tangkapan Layar" : "Screenshots" },
               { key: "simulator" as const, icon: SlidersHorizontal, label: lang === "id" ? "Simulator" : "Simulator" },
             ].map((mode) => {
               const isAct = viewMode === mode.key;
@@ -827,6 +827,58 @@ export function ToolsK3Showcase({ lang }: Props) {
             </span>
           </button>
         </div>
+      </div>
+
+
+      {/* Nilai guna: masalah lapangan -> fitur -> manfaat */}
+      <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        {(lang === "id"
+          ? [
+              { judul: "IBPR tanpa kerja ulang", isi: "Penilaian Fine-Kinney P×F×S dihitung otomatis dan diekspor ke Excel mengikuti format template IBPR — rekap konsisten dan mudah ditinjau auditor." },
+              { judul: "Temuan tidak hilang", isi: "Setiap temuan punya penanggung jawab dan tenggat; yang lewat tenggat ditandai jelas, jadi tindak lanjut CAPA tidak tercecer di chat." },
+              { judul: "APAR terpantau", isi: "Register APAR menampilkan yang kedaluwarsa dan yang jatuh tempo ≤30 hari, supaya isi ulang direncanakan sebelum terlambat." },
+              { judul: "Patroli & izin terbukti", isi: "Patroli QR dan izin kerja PTW tercatat dengan waktu dan penanggung jawab — bukti kegiatan rapi saat diminta pengawas." },
+            ]
+          : [
+              { judul: "IBPR without rework", isi: "Fine-Kinney P×F×S scoring is computed automatically and exported to Excel in the IBPR template format — consistent records, easy for auditors to review." },
+              { judul: "Findings don't vanish", isi: "Every finding has an owner and a deadline; overdue items are flagged clearly, so CAPA follow-ups don't scatter across chats." },
+              { judul: "Extinguishers tracked", isi: "The extinguisher register surfaces expired units and those due within 30 days, so refills are planned before they lapse." },
+              { judul: "Patrols & permits proven", isi: "QR patrols and work permits are recorded with time and owner — clean evidence when supervisors ask." },
+            ]
+        ).map((b, i) => (
+          <motion.article
+            key={b.judul}
+            initial={{ opacity: 0, y: reducedMotion ? 0 : 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.45, delay: reducedMotion ? 0 : i * 0.07, ease: EASE_OUT }}
+            className="glass-inner rounded-[16px] p-4"
+          >
+            <p className="font-mono text-[11px] font-semibold text-[#A8ADB6]">0{i + 1}</p>
+            <h3 className="mt-1.5 text-[15px] font-semibold leading-snug text-[#F4F5F6]">{b.judul}</h3>
+            <p className="mt-1.5 text-[13px] leading-relaxed text-[#B9BEC6]">{b.isi}</p>
+          </motion.article>
+        ))}
+      </div>
+
+      {/* Angka jujur + CTA demo */}
+      <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <p className="text-sm text-[#B9BEC6]">
+          <strong className="font-semibold text-[#F4F5F6]">18</strong> {lang === "id" ? "modul live" : "live modules"}
+          <span aria-hidden className="mx-2 text-[#A8ADB6]/50">·</span>
+          <strong className="font-semibold text-[#F4F5F6]">27</strong> {lang === "id" ? "regulasi terindeks" : "indexed regulations"}
+          <span aria-hidden className="mx-2 text-[#A8ADB6]/50">·</span>
+          <strong className="font-semibold text-[#F4F5F6]">6</strong> {lang === "id" ? "prototipe demo di bawah" : "demo prototypes below"}
+        </p>
+        <a
+          href="https://k3tools.my.id"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="pressable inline-flex min-h-[40px] items-center gap-1.5 rounded-[12px] bg-[#E6E7E9] px-4 text-sm font-semibold text-[#171A21] transition hover:bg-white"
+        >
+          {lang === "id" ? "Buka k3tools.my.id" : "Open k3tools.my.id"}
+          <span aria-hidden>↗</span>
+        </a>
       </div>
 
       {/* Horizontal Snap-Scroll Module Rail */}

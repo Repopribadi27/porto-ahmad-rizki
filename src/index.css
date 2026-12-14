@@ -925,3 +925,17 @@ main figure img { border: none; box-shadow: none; background: transparent; }
   padding-top: clamp(20px, 4vw, 44px);
   padding-bottom: clamp(20px, 4vw, 44px);
 }
+
+/* Kartu sticky-stack Lapis Kendali WAJIB opak penuh (pelajaran AGENTS.md):
+   aturan glassmorphism .glass-obsidian di atas menimpa .stack-card-surface
+   karena urutan file, jadi permukaan tumpuk ditegaskan ulang di akhir dengan
+   spesifisitas lebih tinggi — gradasi graphite padat tanpa alfa tembus,
+   tanpa backdrop blur, kartu di bawah tidak menyusup terlihat. */
+.glass-obsidian.stack-card-surface {
+  background-color: #0E1015;
+  background-image:
+    radial-gradient(ellipse 78% 66% at 16% 12%, rgba(168, 173, 182, 0.17) 0%, rgba(69, 75, 85, 0.13) 46%, transparent 76%),
+    linear-gradient(145deg, #1E222B 0%, #10131A 56%, #060709 100%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}

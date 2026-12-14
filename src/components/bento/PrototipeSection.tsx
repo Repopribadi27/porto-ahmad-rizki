@@ -280,7 +280,7 @@ export function PrototipeSection({ lang }: { lang: "id" | "en" }) {
       <div className="flex flex-col justify-between gap-5 border-b border-[#A8ADB6]/16 pb-6 lg:flex-row lg:items-end">
         <div>
           <p className="text-xs font-medium text-[#A8ADB6]/80">
-            {lang === "id" ? "Enam prototipe · Enam tema · Satu keluarga Carbon Graphite" : "Six prototypes · Six themes · One Carbon Graphite family"}
+            {lang === "id" ? "Enam prototipe · Demo live · Bukan produk jadi" : "Six prototypes · Live demos · Not finished products"}
           </p>
           <h2
             id="prototipe-heading"
@@ -288,22 +288,22 @@ export function PrototipeSection({ lang }: { lang: "id" | "en" }) {
           >
             {lang === "id" ? (
               <>
-                Prototipe <strong className="font-semibold text-[#F4F5F6]">Tools HSE</strong> — Di Luar Tools K3
+                Enam masalah K3, <strong className="font-semibold text-[#F4F5F6]">enam prototipe</strong> untuk menjawabnya
               </>
             ) : (
               <>
-                HSE Tool <strong className="font-semibold text-[#F4F5F6]">Prototypes</strong> — Beyond Tools K3
+                Six HSE problems, <strong className="font-semibold text-[#F4F5F6]">six prototypes</strong> answering them
               </>
             )}
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#B9BEC6]">
             {lang === "id"
-              ? "Enam prototipe interaktif yang saya rancang dan bangun sebagai fullstack developer berlatar Ahli K3. Tiap prototipe dijelaskan lengkap: masalahnya, cara kerjanya, fiturnya, dan kemudahan yang diberikannya bagi HSE. Klik gambar untuk tangkapan 4K, atau coba demo live-nya."
-              : "Six interactive prototypes I designed and built as a fullstack developer with an HSE background. Each is explained in full: the problem, how it works, its features, and the ease it brings to HSE. Click an image for the 4K capture, or try the live demo."}
+              ? "Di luar 18 modul Tools K3, saya menguji enam gagasan lain sebagai prototipe demo: near-miss QR, LOTO digital, kalkulator rekayasa, penilaian mandiri SMK3, wizard investigasi, dan pendeteksi bahaya AI (eksperimental). Masing-masing dijelaskan masalah, cara kerja, dan batasannya — dan semuanya bisa dicoba langsung."
+              : "Beyond the 18 Tools K3 modules, I test six further ideas as demo prototypes: near-miss QR, digital LOTO, an engineering calculator, SMK3 self-assessment, an investigation wizard, and an AI hazard spotter (experimental). Each explains its problem, how it works, and its limits — and all can be tried live."}
           </p>
         </div>
         <p className="shrink-0 text-xs font-medium text-[#A8ADB6]/70">
-          React · Tailwind · 3840×2400
+          React · Tailwind · Demo live
         </p>
       </div>
 
@@ -336,14 +336,14 @@ export function PrototipeSection({ lang }: { lang: "id" | "en" }) {
                       <span className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0B0D11]/88 to-transparent" />
                       <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-[6px] bg-[#0B0D11]/80 px-2 py-1 text-[11px] font-medium text-[#E6E7E9] opacity-0 backdrop-blur-sm transition duration-300 group-hover:opacity-100">
                         <Expand className="h-3 w-3" aria-hidden />
-                        {lang === "id" ? "Perbesar 4K" : "Enlarge 4K"}
+                        {lang === "id" ? "Perbesar" : "Enlarge"}
                       </span>
                     </button>
                     <p className="mt-2.5 flex flex-wrap items-baseline gap-x-2 font-mono text-[11px] text-[#A8ADB6]">
                       <span style={{ color: p.sinyal }}>{p.no}</span>
                       <span>{p.tema[lang]}</span>
                       <span aria-hidden>·</span>
-                      <span>{lang === "id" ? "klik untuk 4K" : "click for 4K"}</span>
+                      <span>{lang === "id" ? "klik untuk perbesar" : "click to enlarge"}</span>
                     </p>
                   </div>
 
@@ -432,8 +432,8 @@ export function PrototipeSection({ lang }: { lang: "id" | "en" }) {
 
       <p className="mt-12 border-t border-[rgba(230,231,233,0.10)] pt-4 text-xs text-[#A8ADB6]">
         {lang === "id"
-          ? "Prototipe portofolio — demo interaktif, bukan pengganti penilaian Ahli K3"
-          : "Portfolio prototypes — interactive demos, not a substitute for HSE professional judgement"}
+          ? "Prototipe portofolio — demo interaktif dengan data contoh, belum dipakai perusahaan, dan bukan pengganti penilaian Ahli K3"
+          : "Portfolio prototypes — interactive demos with sample data, not yet used by a company, and not a substitute for HSE professional judgement"}
       </p>
 
       {aktif && (
