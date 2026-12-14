@@ -939,3 +939,243 @@ main figure img { border: none; box-shadow: none; background: transparent; }
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
+
+/* === Pass dinamis menyeluruh (14 Des 2026) ===
+   Porto terasa hidup: reveal berlapis, hairline menggambar, orb parallax,
+   sheen kaca mengikuti pointer, hover terangkat, gambar zoom halus.
+   Disiplin: 150–820ms ease-out expo, transform/opacity/filter saja,
+   reduced-motion mematikan semuanya di bawah. */
+:root {
+  --ease-dyn: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Scroll-reveal berlapis (diatur DynamicMotion) */
+main [data-dyn],
+footer [data-dyn] {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  filter: blur(6px);
+  transition:
+    opacity 720ms var(--ease-dyn) var(--dyn-delay, 0ms),
+    transform 720ms var(--ease-dyn) var(--dyn-delay, 0ms),
+    filter 720ms var(--ease-dyn) var(--dyn-delay, 0ms);
+  will-change: opacity, transform, filter;
+}
+main [data-dyn="h2"],
+footer [data-dyn="h2"] {
+  transform: translate3d(0, 18px, 0);
+  filter: blur(8px);
+}
+main [data-dyn="figure"] {
+  transform: translate3d(0, 30px, 0) scale(0.985);
+}
+main [data-dyn].dyn-in,
+footer [data-dyn].dyn-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+}
+@media (max-width: 767px) {
+  main [data-dyn],
+  footer [data-dyn] {
+    transform: translate3d(0, 18px, 0);
+    filter: blur(4px);
+    transition-duration: 560ms;
+  }
+  main [data-dyn="figure"] {
+    transform: translate3d(0, 20px, 0) scale(0.99);
+  }
+}
+
+/* Hairline atas seksi menggambar masuk */
+main section[id] {
+  position: relative;
+}
+main section[id]::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 28px;
+  right: 28px;
+  height: 1px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(230, 231, 233, 0.55) 18%,
+    rgba(230, 231, 233, 0.55) 82%,
+    transparent
+  );
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1100ms var(--ease-dyn) 120ms;
+  pointer-events: none;
+  z-index: 2;
+}
+main section[id].dyn-section-in::after {
+  transform: scaleX(1);
+}
+
+/* Orb perak parallax di belakang kaca (lapisan kedalaman) */
+.dyn-orb {
+  position: fixed;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    circle,
+    rgba(230, 231, 233, 0.20) 0%,
+    rgba(168, 173, 182, 0.10) 45%,
+    transparent 70%
+  );
+  filter: blur(46px);
+  will-change: transform;
+}
+@media (max-width: 767px) {
+  .dyn-orb {
+    filter: blur(34px);
+    opacity: 0.7;
+  }
+}
+
+/* Kartu kaca: hover terangkat + sheen mengikuti pointer */
+.glass-inner,
+.dyn-sheen {
+  position: relative;
+}
+.glass-inner::after,
+.dyn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.09),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 380ms ease;
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .glass-inner {
+    transition:
+      transform 320ms var(--ease-dyn),
+      box-shadow 320ms var(--ease-dyn),
+      border-color 260ms ease;
+  }
+  .glass-inner:hover {
+    transform: translateY(-4px);
+    border-color: rgba(230, 231, 233, 0.26);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.24),
+      0 28px 52px -22px rgba(0, 0, 0, 0.85);
+  }
+  .glass-inner:hover::after,
+  .dyn-sheen:hover::after {
+    opacity: 1;
+  }
+  .hover-lift:hover {
+    transform: translateY(-5px);
+    box-shadow:
+      0 30px 56px -22px rgba(0, 0, 0, 0.88),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+}
+
+/* Gambar zoom halus di dalam frame kaca */
+main figure {
+  overflow: clip;
+}
+main figure img,
+main button img {
+  transition: transform 900ms var(--ease-dyn);
+}
+@media (hover: hover) and (pointer: fine) {
+  main figure:hover img {
+    transform: scale(1.04);
+  }
+  main button:hover img {
+    transform: scale(1.03);
+  }
+}
+
+/* Tautan teks: underline menggambar */
+main a:not(.pressable):not([class*="rounded"]),
+footer a:not(.pressable):not([class*="rounded"]) {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition:
+    background-size 450ms var(--ease-dyn),
+    color 200ms ease;
+}
+main a:not(.pressable):not([class*="rounded"]):hover,
+footer a:not(.pressable):not([class*="rounded"]):hover {
+  background-size: 100% 1px;
+}
+
+/* Ikon panah/tombol bergeser halus saat hover */
+.btn-bordeaux-pearl svg,
+.btn-bordeaux-velvet svg,
+a[target="_blank"] svg {
+  transition: transform 280ms var(--ease-dyn);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-bordeaux-pearl:hover svg,
+  .btn-bordeaux-velvet:hover svg,
+  a[target="_blank"]:hover svg {
+    transform: translate(2px, -2px);
+  }
+}
+
+/* Chip skill hero masuk berurutan */
+@keyframes dyn-chip-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+.dyn-chip {
+  animation: dyn-chip-in 560ms var(--ease-dyn) both;
+  transition:
+    transform 240ms var(--ease-dyn),
+    border-color 240ms ease,
+    background-color 240ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dyn-chip:hover {
+    transform: translateY(-2px);
+    border-color: rgba(230, 231, 233, 0.45);
+    background-color: rgba(69, 75, 85, 0.55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-dyn] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+  main section[id]::after {
+    transform: scaleX(1);
+    transition: none;
+  }
+  .dyn-orb {
+    display: none;
+  }
+  .dyn-chip {
+    animation: none;
+  }
+  main figure img,
+  main button img {
+    transition: none;
+  }
+}

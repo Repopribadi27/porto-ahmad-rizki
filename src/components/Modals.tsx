@@ -46,7 +46,7 @@ export function CaseStudyModal({ study, lang, onClose }: CaseModalProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
+          transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
           onClick={(e) => {
             if (e.target === e.currentTarget) onClose();
           }}
@@ -56,10 +56,10 @@ export function CaseStudyModal({ study, lang, onClose }: CaseModalProps) {
         >
           <motion.div
             className="glass-obsidian relative w-full max-w-2xl overflow-hidden rounded-t-[28px] text-[#F4F5F6] sm:rounded-[20px]"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 16 }}
-            transition={{ duration: 0.24, ease: [0.32, 0.72, 0, 1] }}
+            initial={{ opacity: 0, y: 28, scale: 0.985, filter: "blur(6px)" }}
+            animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+            exit={{ opacity: 0, y: 14, scale: 0.99, filter: "blur(4px)" }}
+            transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="max-h-[88dvh] overflow-y-auto overscroll-contain p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:max-h-[90vh] sm:p-8">
               <div className="flex items-start justify-between gap-4 border-b border-[#A8ADB6]/16 pb-5">
@@ -245,7 +245,7 @@ export function ContactModal({ open, lang, onClose, onToast }: ContactModalProps
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
+          transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
           onClick={(e) => {
             if (e.target === e.currentTarget) onClose();
           }}
@@ -255,10 +255,10 @@ export function ContactModal({ open, lang, onClose, onToast }: ContactModalProps
         >
           <motion.div
             className="glass-obsidian relative max-h-[88dvh] w-full max-w-xl overflow-y-auto overscroll-contain rounded-t-[28px] p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-[#F4F5F6] sm:max-h-[92vh] sm:rounded-[20px] sm:p-8"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 16 }}
-            transition={{ duration: 0.24, ease: [0.32, 0.72, 0, 1] }}
+            initial={{ opacity: 0, y: 28, scale: 0.985, filter: "blur(6px)" }}
+            animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+            exit={{ opacity: 0, y: 14, scale: 0.99, filter: "blur(4px)" }}
+            transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="flex items-start justify-between gap-4 border-b border-[#A8ADB6]/16 pb-4">
               <div>
@@ -420,7 +420,7 @@ export function ResumeBriefModal({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
+          transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
           onClick={(e) => {
             if (e.target === e.currentTarget) onClose();
           }}
@@ -430,10 +430,10 @@ export function ResumeBriefModal({
         >
           <motion.div
             className="glass-obsidian print-white-sheet relative w-full max-w-2xl overflow-hidden rounded-t-[28px] text-[#F4F5F6] sm:rounded-[20px]"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 16 }}
-            transition={{ duration: 0.24, ease: [0.32, 0.72, 0, 1] }}
+            initial={{ opacity: 0, y: 28, scale: 0.985, filter: "blur(6px)" }}
+            animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+            exit={{ opacity: 0, y: 14, scale: 0.99, filter: "blur(4px)" }}
+            transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="max-h-[88dvh] overflow-y-auto overscroll-contain p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:max-h-[90vh] sm:p-8">
               <div className="flex items-start justify-between gap-4 border-b border-[#A8ADB6]/16 pb-5">
@@ -612,10 +612,10 @@ export function CommandPaletteModal({
         >
           <motion.div
             className="glass-obsidian w-full max-w-lg overflow-hidden rounded-[20px]"
-            initial={{ opacity: 0, scale: 0.97, y: -8 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.97, y: -6 }}
-            transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
+            initial={{ opacity: 0, scale: 0.97, y: -10, filter: "blur(5px)" }}
+            animate={{ opacity: 1, scale: 1, y: 0, filter: "blur(0px)" }}
+            exit={{ opacity: 0, scale: 0.98, y: -6, filter: "blur(4px)" }}
+            transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="flex items-center gap-3 border-b border-[#A8ADB6]/16 px-4 py-3.5">
               <Search className="h-4 w-4 text-[#A8ADB6]" strokeWidth={2} />
@@ -726,7 +726,7 @@ export function ImageLightbox4KModal({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
+          transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
           onClick={(e) => {
             if (e.target === e.currentTarget) onClose();
           }}

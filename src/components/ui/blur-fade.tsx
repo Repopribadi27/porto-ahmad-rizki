@@ -35,13 +35,13 @@ export function BlurFade({
   children,
   className,
   variant,
-  duration = 0.4,
+  duration = 0.72,
   delay = 0,
-  offset = 6,
+  offset = 22,
   direction = "down",
   inView = false,
   inViewMargin = "-50px",
-  blur = "6px",
+  blur = "8px",
   ...props
 }: BlurFadeProps) {
   const ref = useRef(null)
@@ -52,11 +52,13 @@ export function BlurFade({
       [direction === "left" || direction === "right" ? "x" : "y"]:
         direction === "right" || direction === "down" ? -offset : offset,
       opacity: 0,
+      scale: 0.992,
       filter: `blur(${blur})`,
     },
     visible: {
       [direction === "left" || direction === "right" ? "x" : "y"]: 0,
       opacity: 1,
+      scale: 1,
       filter: `blur(0px)`,
     },
   }
@@ -81,7 +83,7 @@ export function BlurFade({
         transition={{
           delay: 0.04 + delay,
           duration,
-          ease: "easeOut",
+          ease: [0.22, 1, 0.36, 1],
           ...(shouldTransitionFilter ? { filter: { duration } } : {}),
         }}
         className={className}

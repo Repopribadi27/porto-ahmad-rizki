@@ -103,7 +103,7 @@ export function Navbar({
   return (
     <header className="sticky top-0 z-40 px-3 pt-[max(0.65rem,env(safe-area-inset-top))] sm:px-6 sm:pt-3.5">
       <div
-        className={`relative mx-auto overflow-hidden rounded-[12px] border transition-all duration-300 ease-out backdrop-blur-xl ${
+        className={`relative mx-auto overflow-hidden rounded-[12px] border transition-all duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] backdrop-blur-xl ${
           scrolled
             ? "max-w-[1040px] border-[#A8ADB6]/25 bg-[#10131A]/82 px-3 py-1.5 shadow-beautiful-lg sm:px-5"
             : "max-w-[1140px] border-[#A8ADB6]/18 bg-[#171A21]/68 px-3 py-1.5 shadow-beautiful-md sm:px-5"

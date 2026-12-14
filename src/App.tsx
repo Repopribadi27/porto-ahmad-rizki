@@ -37,6 +37,7 @@ import { CaseStudiesSection } from "@/components/bento/CaseStudiesSection";
 import { MetricsBand } from "@/components/bento/MetricsBand";
 import { SectionRail, type RailSection } from "@/components/SectionRail";
 import { Parallax } from "@/components/Parallax";
+import { DynamicMotion } from "@/components/DynamicMotion";
 
 const QueryConsole = lazy(() =>
   import("@/components/bento/QueryConsole").then((m) => ({ default: m.QueryConsole }))
@@ -106,6 +107,9 @@ export default function App() {
   });
   const blobY1 = useTransform(heroProgress, [0, 1], [0, 64]);
   const blobY2 = useTransform(heroProgress, [0, 1], [0, -48]);
+  const orbY1 = useTransform(scrollYProgress, [0, 1], [0, -180]);
+  const orbY2 = useTransform(scrollYProgress, [0, 1], [0, 140]);
+  const orbY3 = useTransform(scrollYProgress, [0, 1], [0, -90]);
   const [showIntro, setShowIntro] = useState(
     () =>
       !(
@@ -370,6 +374,12 @@ export default function App() {
         {/* Subtle Film Grain Dithering Preventing Silk Gradient Banding */}
         <div aria-hidden="true" className="silk-noise-overlay pointer-events-none fixed inset-0 z-0" />
 
+        {/* Orb perak parallax berlapis di belakang slab kaca */}
+        <motion.div aria-hidden="true" style={{ y: orbY1 }} className="dyn-orb -top-32 right-[-120px] h-[420px] w-[420px]" />
+        <motion.div aria-hidden="true" style={{ y: orbY2 }} className="dyn-orb top-[38%] left-[-160px] h-[380px] w-[380px]" />
+        <motion.div aria-hidden="true" style={{ y: orbY3 }} className="dyn-orb right-[-100px] bottom-[-140px] h-[460px] w-[460px]" />
+        <DynamicMotion />
+
         {/* FLOATING GARNET GLASS CAPSULE NAVBAR */}
         <Navbar
           lang={lang}
@@ -467,8 +477,8 @@ export default function App() {
                   {(lang === "id"
                     ? ["IBPR / HIRADC", "SMK3 PP 50/2012", "Izin Kerja (PTW)", "React · TypeScript", "Supabase · Vercel", "Digitalisasi K3"]
                     : ["HIRADC Risk", "SMK3 PP 50/2012", "Permit to Work", "React · TypeScript", "Supabase · Vercel", "HSE Digitalisation"]
-                  ).map((skill) => (
-                    <li key={skill} className="rounded-[6px] border border-[#A8ADB6]/22 bg-[#333943]/40 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#D8DBDF]">
+                  ).map((skill, skillIdx) => (
+                    <li key={skill} style={{ animationDelay: `${420 + skillIdx * 70}ms` }} className="dyn-chip rounded-[6px] border border-[#A8ADB6]/22 bg-[#333943]/40 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#D8DBDF]">
                       {skill}
                     </li>
                   ))}
@@ -819,7 +829,7 @@ export default function App() {
                       <span>{item.q[lang]}</span>
                       <span
                         aria-hidden="true"
-                        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-mono text-xs transition-colors ${
+                        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-mono text-xs transition-[transform,background-color,color,border-color] duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] ${isOpen ? "rotate-45" : "rotate-0"} ${
                           isOpen
                             ? "bg-[#E6E7E9] text-[#171A21]"
                             : "border border-[#A8ADB6]/25 bg-[#333943]/40 text-[#E6E7E9]"
@@ -835,7 +845,7 @@ export default function App() {
                           initial={{ height: 0, opacity: 0 }}
                           animate={{ height: "auto", opacity: 1 }}
                           exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.22, ease: EASE_EXPO }}
+                          transition={{ duration: 0.36, ease: EASE_EXPO }}
                           className="overflow-hidden"
                         >
                           <p className="pb-5 text-sm leading-relaxed text-[#B9BEC6]">
@@ -1015,7 +1025,7 @@ export default function App() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 12 }}
-              transition={{ duration: 0.22, ease: EASE_EXPO }}
+              transition={{ duration: 0.36, ease: EASE_EXPO }}
               className="fixed inset-x-0 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 flex justify-center px-4 lg:hidden"
             >
               <div className="glass-obsidian flex items-center gap-1.5 rounded-[12px] p-1.5 shadow-beautiful-lg">
