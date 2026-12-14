@@ -234,7 +234,7 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
               {/* Velvet Bordeaux Silk Portrait Feather Blend */}
               <div className="overflow-hidden rounded-[12px] border border-[rgba(230,231,233,0.10)]">
                 <img
-                  src="/images/ahmad-hse-front-wide.webp?v=studio2"
+                  src="/images/ahmad-hse-front-wide.webp?v=studio3"
                   alt="Ahmad Rizki Syah Putra, S.T. — Ahli K3 Umum Kemenaker RI"
                   className="aspect-[4/3] w-full object-cover object-[50%_18%] lg:aspect-[4/5]"
                   loading="eager"

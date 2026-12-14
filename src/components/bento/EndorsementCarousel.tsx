@@ -61,7 +61,7 @@ export function EndorsementCarousel({ lang, wibTime }: Props) {
                 }}
               >
                 <img
-                  src="/images/ahmad-hse-side.webp?v=studio2"
+                  src="/images/ahmad-hse-side.webp?v=studio3"
                   alt="Ahmad Rizki Syah Putra, S.T. — Wearpack HSE"
                   className="h-full w-full object-cover object-[50%_12%]"
                   loading="lazy"
