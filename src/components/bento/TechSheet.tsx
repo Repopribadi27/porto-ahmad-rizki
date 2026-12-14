@@ -40,7 +40,7 @@ export function TechSheet({ lang }: TechSheetProps) {
           </h2>
         </div>
         <p className="font-mono text-[10.5px] leading-relaxed tracking-wide text-[#71717A] uppercase sm:shrink-0 sm:text-right">
-          {lang === "id" ? "Ringkasan siap cetak HRD" : "Print-ready HRD summary"}
+          {lang === "id" ? "Ringkasan kualifikasi" : "Qualification summary"}
         </p>
       </div>
 

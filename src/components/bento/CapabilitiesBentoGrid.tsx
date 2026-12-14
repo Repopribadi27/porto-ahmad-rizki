@@ -20,18 +20,18 @@ export function CapabilitiesBentoGrid({ lang, onContact, onInspectCases }: Props
             >
               {lang === "id" ? (
                 <>
-                  Disiplin <strong className="font-semibold text-[#F4F5F6]">Lapangan &amp; Sistem K3</strong> Terintegrasi
+                  Pengalaman <strong className="font-semibold text-[#F4F5F6]">Lapangan &amp; Sistem K3</strong>
                 </>
               ) : (
                 <>
-                  Integrated <strong className="font-semibold text-[#F4F5F6]">Field Safety &amp; Systems</strong> Discipline
+                  Field Experience &amp; <strong className="font-semibold text-[#F4F5F6]">Safety Systems</strong>
                 </>
               )}
             </h2>
             <p className="mt-2 max-w-xl text-sm text-[#B9BEC6]">
               {lang === "id"
-                ? "Menggabungkan pengawasan keselamatan fisik Teknik Sipil dengan perangkat otomasi HIRADC dan inspeksi alat berat."
-                : "Combining civil engineering site hazard control with structured HIRADC automation and pre-shift P2H logging."}
+                ? "Pengawasan K3 di lapangan, didukung tools digital untuk HIRADC dan inspeksi alat."
+                : "Field safety supervision, supported by digital tools for HIRADC and equipment inspection."}
             </p>
           </div>
 
@@ -40,7 +40,7 @@ export function CapabilitiesBentoGrid({ lang, onContact, onInspectCases }: Props
             onClick={onContact}
             className="pressable btn-bordeaux-pearl inline-flex min-h-[42px] shrink-0 items-center gap-1.5 self-start rounded-[20px] px-5 text-xs font-semibold sm:self-auto"
           >
-            <span>{lang === "id" ? "Diskusikan Peran HSE" : "Discuss HSE Role"}</span>
+            <span>{lang === "id" ? "Hubungi Saya" : "Contact Me"}</span>
             <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.1} />
           </button>
         </div>
@@ -68,13 +68,11 @@ export function CapabilitiesBentoGrid({ lang, onContact, onInspectCases }: Props
           <h2 className="max-w-xl text-2xl font-normal leading-snug tracking-[-0.03em] text-[#C4C9D1] sm:text-3xl">
             {lang === "id" ? (
               <>
-                Bukan sekadar teori kelas. Komitmen pengawasan{" "}
-                <strong className="font-semibold text-[#F4F5F6]">keselamatan terukur</strong> di titik kerja.
+                Pengalaman <strong className="font-semibold text-[#F4F5F6]">pengawasan K3</strong> di lapangan.
               </>
             ) : (
               <>
-                Not just classroom theory. Active commitment to{" "}
-                <strong className="font-semibold text-[#F4F5F6]">measurable site safety</strong> in execution.
+                Field <strong className="font-semibold text-[#F4F5F6]">safety supervision</strong> experience.
               </>
             )}
           </h2>
@@ -84,7 +82,7 @@ export function CapabilitiesBentoGrid({ lang, onContact, onInspectCases }: Props
             onClick={onInspectCases}
             className="pressable btn-bordeaux-pearl inline-flex min-h-[42px] shrink-0 items-center gap-1.5 self-start rounded-[20px] px-5 text-xs font-semibold sm:self-auto"
           >
-            <span>{lang === "id" ? "Telusuri Bukti Lapangan" : "Explore Field Cases"}</span>
+            <span>{lang === "id" ? "Lihat Studi Kasus" : "View Case Studies"}</span>
             <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.1} />
           </button>
         </div>
@@ -148,8 +146,8 @@ export function CapabilitiesBentoGrid({ lang, onContact, onInspectCases }: Props
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-[#B9BEC6]">
                 {lang === "id"
-                  ? "Menggabungkan analisis keteknikan Sipil dan standar AK3U Kemenaker RI guna mendeteksi risiko mekanik, pekerjaan berisiko tinggi, dan operasi alat sejak pra-kerja."
-                  : "Pairing civil engineering analysis with AK3U regulatory rigor to catch mechanical, height, lifting, and operational risks ahead of execution."}
+                  ? "Menggunakan latar belakang Teknik Sipil dan materi AK3U untuk mengidentifikasi risiko sebelum pekerjaan dimulai."
+                  : "Using my civil engineering background and AK3U training to identify risks before work begins."}
               </p>
             </div>
           </div>
@@ -176,12 +174,12 @@ export function CapabilitiesBentoGrid({ lang, onContact, onInspectCases }: Props
 
             <div className="pt-5">
               <h3 className="text-lg font-semibold text-[#F4F5F6]">
-                {lang === "id" ? "Pelaporan & Kepatuhan Tertib" : "Structured HSE Compliance Reporting"}
+                {lang === "id" ? "Pelaporan K3" : "Safety Reporting"}
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-[#B9BEC6]">
                 {lang === "id"
-                  ? "Menyusun catatan inspeksi harian, kepatuhan APD, pengendalian izin PTW, dan pelaporan kesiapan K3 harian–mingguan yang rapi untuk audit manajemen."
-                  : "Delivering daily permit inspections, PPE records, and consolidated weekly safety readiness reports ready for leadership audits."}
+                  ? "Menyusun catatan inspeksi, kepatuhan APD, izin kerja (PTW), dan laporan K3 harian–mingguan."
+                  : "Preparing inspection records, PPE compliance notes, work permits (PTW), and daily–weekly safety reports."}
               </p>
             </div>
           </div>
@@ -203,8 +201,8 @@ export function CapabilitiesBentoGrid({ lang, onContact, onInspectCases }: Props
               </h3>
               <p className="mt-1.5 text-xs leading-relaxed text-[#B9BEC6]">
                 {lang === "id"
-                  ? "Alur kerja AI terarah untuk memfilter klausul kontrak RKS/SOP menjadi item pengendalian HIRADC yang praktis."
-                  : "Custom Python and AI pipelines extracting mandatory K3 standards straight out of complex project specifications."}
+                  ? "Menggunakan Python dan AI untuk menyaring klausul RKS/SOP menjadi item HIRADC."
+                  : "Using Python and AI to extract K3 requirements from RKS/SOP documents into HIRADC items."}
               </p>
             </div>
           </div>
@@ -234,8 +232,8 @@ export function CapabilitiesBentoGrid({ lang, onContact, onInspectCases }: Props
               </h3>
               <p className="mt-1.5 text-xs leading-relaxed text-[#B9BEC6]">
                 {lang === "id"
-                  ? "Menyajikan poin risiko harian dalam format ringkas dan visual agar seluruh kru lapangan paham zona aman sebelum bekerja."
-                  : "Structuring critical daily hazards into clear visual briefing cards so crews act safely before work begins."}
+                  ? "Menyampaikan risiko pekerjaan hari itu secara ringkas sebelum kru mulai bekerja."
+                  : "Briefing the crew on the day's risks before work begins."}
               </p>
             </div>
           </div>

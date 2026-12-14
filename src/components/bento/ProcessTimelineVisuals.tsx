@@ -64,18 +64,18 @@ export function ProcessTimelineVisuals({
         >
           {lang === "id" ? (
             <>
-              Alur Risiko &amp; <strong className="font-semibold text-[#F4F5F6]">5 Hierarki Pengendalian K3</strong>
+              Cara Kerja &amp; <strong className="font-semibold text-[#F4F5F6]">Hierarki Pengendalian</strong>
             </>
           ) : (
             <>
-              Safety Workflow &amp; <strong className="font-semibold text-[#F4F5F6]">5-Tier Hierarchy of Controls</strong>
+              How I Work &amp; the <strong className="font-semibold text-[#F4F5F6]">Hierarchy of Controls</strong>
             </>
           )}
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-[#B9BEC6] sm:text-base">
           {lang === "id"
-            ? "Menerapkan berurutan 5 tingkat pengendalian (Eliminasi, Substitusi, Rekayasa Teknik, Administratif & APD) dari audit RKS hingga nol insiden."
-            : "Enforcing all 5 control tiers (Elimination, Substitution, Engineering, Administrative & PPE) from RKS audit to zero-incident reporting."}
+            ? "Tahapan kerja saya, dari identifikasi bahaya sampai tindak lanjut temuan, mengikuti hierarki pengendalian."
+            : "My work process, from hazard identification to follow-up of findings, following the hierarchy of controls."}
         </p>
       </div>
 
@@ -334,7 +334,7 @@ export function ProcessTimelineVisuals({
                         AUDIT COMPLIANCE LEDGER
                       </div>
                       <div className="mt-0.5 text-sm font-semibold text-[#F4F5F6]">
-                        {lang === "id" ? "Status Kesiapan Berkelanjutan" : "Sustained Site Readiness"}
+                        {lang === "id" ? "Status Kesiapan" : "Readiness Status"}
                       </div>
                     </div>
                     <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#E6E7E9] to-[#A8ADB6] text-[#171A21]">

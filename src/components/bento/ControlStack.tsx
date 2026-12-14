@@ -43,7 +43,7 @@ export function ControlStack({ lang }: ControlStackProps) {
           </h2>
           <p className="mt-3 max-w-2xl text-[13.5px] leading-relaxed text-[#A1A1AA]">
             {lang === "id"
-              ? "Gulir terus untuk melihat setiap lapis menutupi lapis sebelumnya — urutan dari kendali paling kuat ke paling lemah."
+              ? "Hierarki pengendalian risiko, dari yang paling efektif sampai lapis terakhir."
               : "Keep scrolling to watch each layer cover the one before — strongest control through to weakest."}
           </p>
         </div>

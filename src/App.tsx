@@ -428,25 +428,25 @@ export default function App() {
                 >
                   {lang === "id" ? (
                     <>
-                      <strong className="font-bold text-[#F4F5F6]">Keselamatan Kerja</strong> Terukur.{" "}
+                      <strong className="font-bold text-[#F4F5F6]">Ahli K3 Umum</strong>{" "}
                       <span
                         aria-hidden="true"
                         className="mx-1 inline-flex h-9 w-9 -translate-y-0.5 -rotate-3 items-center justify-center rounded-xl border border-[#F4F5F6]/45 bg-[#E6E7E9] text-[#454B55] shadow-beautiful-md align-middle sm:h-11 sm:w-11 sm:-translate-y-1 sm:rounded-[8px]"
                       >
                         <ShieldCheck className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={2.2} />
                       </span>{" "}
-                      Standar <strong className="font-bold text-[#F4F5F6]">HSE Universal</strong>
+                      &amp; <strong className="font-bold text-[#F4F5F6]">Fullstack Developer</strong>
                     </>
                   ) : (
                     <>
-                      <strong className="font-bold text-[#F4F5F6]">Measurable</strong> Workplace Safety.{" "}
+                      <strong className="font-bold text-[#F4F5F6]">General OHS Expert</strong>{" "}
                       <span
                         aria-hidden="true"
                         className="mx-1 inline-flex h-9 w-9 -translate-y-0.5 -rotate-3 items-center justify-center rounded-xl border border-[#F4F5F6]/45 bg-[#E6E7E9] text-[#454B55] shadow-beautiful-md align-middle sm:h-11 sm:w-11 sm:-translate-y-1 sm:rounded-[8px]"
                       >
                         <ShieldCheck className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={2.2} />
                       </span>{" "}
-                      Higher <strong className="font-bold text-[#F4F5F6]">HSE Standards</strong>
+                      &amp; <strong className="font-bold text-[#F4F5F6]">Fullstack Developer</strong>
                     </>
                   )}
                 </h1>
@@ -455,8 +455,8 @@ export default function App() {
                 <BlurFade delay={0.21} offset={10}>
                 <p className="mt-3 max-w-[56ch] text-sm leading-relaxed text-[#C4C9D1] [text-wrap:pretty] sm:mt-4 sm:text-base">
                   {lang === "id"
-                    ? "Ahmad Rizki Syah Putra, S.T. — Ahli K3 Umum & fullstack developer. S1 Teknik Sipil dengan kompetensi IBPR/HIRADC, Izin Kerja (PTW), dan audit SMK3 PP 50/2012, sekaligus pencipta platform Tools K3 (18 modul) dan 6 prototipe tools HSE interaktif untuk digitalisasi keselamatan kerja."
-                    : "Ahmad Rizki Syah Putra, B.Eng. — HSE specialist and fullstack developer uniting HIRADC risk engineering, high-risk PTW governance, SMK3 PP 50/2012 audits, the self-built 18-module Tools K3 platform, and six interactive HSE tool prototypes."}
+                    ? "Ahmad Rizki Syah Putra, S.T., lulusan S1 Teknik Sipil. Berpengalaman di IBPR/HIRADC, Izin Kerja (PTW), dan audit SMK3 PP 50/2012. Saya juga mengembangkan Tools K3 (18 modul) dan 6 prototipe tools HSE."
+                    : "Ahmad Rizki Syah Putra, B.Eng., a civil engineering graduate with experience in HIRADC, Permit to Work (PTW), and SMK3 PP 50/2012 audits. I also develop Tools K3 (18 modules) and six HSE tool prototypes."}
                 </p>
                 </BlurFade>
 
@@ -484,7 +484,7 @@ export default function App() {
                       onClick={() => setContactOpen(true)}
                       className="pressable btn-bordeaux-pearl inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-[20px] px-6 text-sm font-semibold sm:w-auto"
                     >
-                      <span>{lang === "id" ? "Jadwalkan Wawancara" : "Schedule Interview"}</span>
+                      <span>{lang === "id" ? "Hubungi Saya" : "Contact Me"}</span>
                       <ArrowUpRight className="h-4 w-4" strokeWidth={2.1} />
                     </button>
                   </Magnet>
@@ -499,7 +499,7 @@ export default function App() {
                       className="pressable glass-pill-dark btn-shine inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[20px] px-3 text-xs font-medium sm:min-h-[46px] sm:px-5 sm:text-sm"
                     >
                       <Layers className="h-4 w-4 shrink-0 text-[#A8ADB6]" strokeWidth={1.85} />
-                      <span className="truncate">{lang === "id" ? "Galeri 4K" : "4K Screens"}</span>
+                      <span className="truncate">{lang === "id" ? "Lihat Tools K3" : "View Tools K3"}</span>
                     </a>
 
                     <button
@@ -508,7 +508,7 @@ export default function App() {
                       className="pressable glass-pill-dark btn-shine inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[20px] px-3 text-xs font-medium sm:min-h-[46px] sm:px-5 sm:text-sm"
                     >
                       <FileText className="h-4 w-4 shrink-0 text-[#A8ADB6]" strokeWidth={1.85} />
-                      <span className="truncate">{lang === "id" ? "Ringkas CV" : "HRD Brief"}</span>
+                      <span className="truncate">{lang === "id" ? "Ringkasan CV" : "CV Summary"}</span>
                     </button>
                   </div>
                 </div>
@@ -528,18 +528,18 @@ export default function App() {
                   </div>
                   <div className="px-3">
                     <div className="font-mono text-lg font-bold tabular-nums text-[#E6E7E9] sm:text-xl">
-                      <NumberTicker value={27} /> Hukum
+                      <NumberTicker value={27} /> Regulasi
                     </div>
                     <div className="mt-0.5 text-[11px] text-[#B9BEC6]">
-                      {lang === "id" ? "Regulasi Kemnaker" : "Statutory Laws"}
+                      {lang === "id" ? "Referensi Kemnaker" : "Kemnaker References"}
                     </div>
                   </div>
                   <div className="pl-3">
                     <div className="font-mono text-lg font-bold tabular-nums text-[#E6E7E9] sm:text-xl">
-                      Zero Harm
+                      AK3U
                     </div>
                     <div className="mt-0.5 text-[11px] text-[#B9BEC6]">
-                      {lang === "id" ? "Siap Lintas Sektor" : "Cross-Industry Ready"}
+                      {lang === "id" ? "Sertifikasi Kemenaker RI" : "Kemenaker RI Certification"}
                     </div>
                   </div>
                 </div>
@@ -554,8 +554,8 @@ export default function App() {
                   showHandleDots
                   statusPill={
                     lang === "id"
-                      ? `AK3U Siap HSE · ${wibTime || "08:00"} WIB`
-                      : `AK3U Open HSE · ${wibTime || "08:00"} WIB`
+                      ? `Terbuka untuk peluang HSE · ${wibTime || "08:00"} WIB`
+                      : `Open to HSE roles · ${wibTime || "08:00"} WIB`
                   }
                   className="mx-auto max-w-[420px] lg:max-w-none"
                 >
@@ -600,8 +600,8 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => setResumeOpen(true)}
-                      title={lang === "id" ? "Buka Ringkasan CV" : "Open HRD Brief"}
-                      aria-label={lang === "id" ? "Buka Ringkasan CV" : "Open HRD Brief"}
+                      title={lang === "id" ? "Buka Ringkasan CV" : "Open CV Summary"}
+                      aria-label={lang === "id" ? "Buka Ringkasan CV" : "Open CV Summary"}
                       className="pressable glass-pill-dark flex h-9 w-9 items-center justify-center rounded-full"
                     >
                       <Plus className="h-4 w-4 text-[#E6E7E9]" strokeWidth={2} />
@@ -682,13 +682,13 @@ export default function App() {
           <div className="glass-obsidian mt-12 flex flex-wrap items-center gap-x-6 gap-y-2 px-5 py-4 font-mono text-[11px] tracking-wide text-[#A8ADB6] md:mt-16">
             <span className="flex items-center gap-2 text-[#E6E7E9]">
               <span aria-hidden className="pulse-dot inline-block h-2 w-2 rounded-full bg-emerald-400" />
-              {lang === "id" ? "Siap kerja HSE" : "Ready for HSE work"}
+              {lang === "id" ? "Terbuka untuk peluang HSE" : "Open to HSE roles"}
             </span>
             <span>AK3U Kemnaker RI</span>
             <span>Tuban &amp; Surabaya</span>
             <span>Tools K3 · 18 modul live</span>
             <span>6 prototipe demo</span>
-            <span className="ml-auto hidden sm:inline">Zero Harm</span>
+            <span className="ml-auto hidden sm:inline">S1 Teknik Sipil</span>
           </div>
 
           {/* SECTION 1B: KEAHLIAN MENONJOL — PEMBUATAN TOOLS K3 */}
@@ -795,11 +795,11 @@ export default function App() {
               <h2 className="text-2xl font-normal tracking-[-0.03em] text-[#C4C9D1] sm:text-3xl">
                 {lang === "id" ? (
                   <>
-                    Kualifikasi, <strong className="font-semibold text-[#F4F5F6]">Fleksibilitas &amp; Penempatan</strong>
+                    Kualifikasi &amp; <strong className="font-semibold text-[#F4F5F6]">Penempatan</strong>
                   </>
                 ) : (
                   <>
-                    Qualifications &amp; <strong className="font-semibold text-[#F4F5F6]">Role Readiness</strong>
+                    Qualifications &amp; <strong className="font-semibold text-[#F4F5F6]">Placement</strong>
                   </>
                 )}
               </h2>
@@ -858,20 +858,18 @@ export default function App() {
               <h2 className="text-3xl font-normal tracking-[-0.03em] text-[#C4C9D1] [text-wrap:balance] sm:text-4xl">
                 {lang === "id" ? (
                   <>
-                    Siap menjaga budaya K3 perusahaan Anda tetap{" "}
-                    <strong className="font-semibold text-[#F4F5F6]">unggul dan terukur</strong>
+                    Tertarik <strong className="font-semibold text-[#F4F5F6]">bekerja sama?</strong>
                   </>
                 ) : (
                   <>
-                    Ready to elevate workplace safety and{" "}
-                    <strong className="font-semibold text-[#F4F5F6]">measurable compliance</strong>
+                    Interested in <strong className="font-semibold text-[#F4F5F6]">working together?</strong>
                   </>
                 )}
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[#B9BEC6]">
                 {lang === "id"
-                  ? "Tersedia untuk peran HSE / K3 Officer, Safety Supervisor, SMK3 Compliance, dan Digital HSE Specialist di seluruh Indonesia."
-                  : "Available for HSE Officer, Safety Supervisor, SMK3 Compliance, and Digital HSE placements nationwide."}
+                  ? "Terbuka untuk peran HSE/K3 Officer, Safety Supervisor, SMK3 Compliance, dan Digital HSE. Bersedia ditempatkan di seluruh Indonesia."
+                  : "Open to HSE Officer, Safety Supervisor, SMK3 Compliance, and Digital HSE roles. Willing to be placed anywhere in Indonesia."}
               </p>
 
               <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -880,7 +878,7 @@ export default function App() {
                   onClick={() => setContactOpen(true)}
                   className="pressable btn-bordeaux-pearl inline-flex min-h-[46px] items-center gap-2 rounded-[20px] px-6 text-sm font-semibold"
                 >
-                  <span>{lang === "id" ? "Hubungi Ahmad Rizki" : "Book a Strategy Call"}</span>
+                  <span>{lang === "id" ? "Hubungi Saya" : "Contact Me"}</span>
                   <ArrowUpRight className="h-4 w-4" strokeWidth={2.1} />
                 </button>
                 <button
@@ -889,7 +887,7 @@ export default function App() {
                   className="pressable glass-pill-dark btn-shine inline-flex min-h-[46px] items-center gap-1.5 rounded-[20px] px-5 text-sm font-medium"
                 >
                   <FileText className="h-4 w-4 text-[#A8ADB6]" strokeWidth={1.85} />
-                  <span>{lang === "id" ? "Ringkas CV HRD" : "HRD Brief"}</span>
+                  <span>{lang === "id" ? "Ringkasan CV" : "CV Summary"}</span>
                 </button>
                 <a
                   href={WHATSAPP_URL}
@@ -969,7 +967,7 @@ export default function App() {
                 <ul className="mt-3 space-y-2 font-mono text-[11px]">
                   <li className="break-words sm:whitespace-nowrap text-[#E6E7E9]">{EMAIL_ADDRESS}</li>
                   <li>+62 895-2365-1632</li>
-                  <li>Tuban &amp; Surabaya · Ready All Indonesia</li>
+                  <li>Tuban &amp; Surabaya · Bersedia penempatan di Indonesia</li>
                 </ul>
               </div>
             </div>
@@ -1026,7 +1024,7 @@ export default function App() {
                   onClick={() => setContactOpen(true)}
                   className="pressable inline-flex min-h-[42px] items-center gap-1.5 rounded-[20px] bg-white px-4 text-[13px] font-semibold whitespace-nowrap text-[#09090B] shadow-sm hover:bg-[#E4E4E7]"
                 >
-                  <span>{lang === "id" ? "Wawancara" : "Interview"}</span>
+                  <span>{lang === "id" ? "Hubungi" : "Contact"}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.2} />
                 </button>
                 <button

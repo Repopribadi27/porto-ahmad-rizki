@@ -49,50 +49,50 @@ export interface FaqItem {
 export const HERO_QUERIES: HeroQueryAnswer[] = [
   {
     id: "ak3u-smk3",
-    pill: { id: "Kepatuhan SMK3 & AK3U", en: "SMK3 & AK3U Governance" },
+    pill: { id: "SMK3 & AK3U", en: "SMK3 & AK3U" },
     prompt: {
-      id: "Bagaimana penerapan standar AK3U Kemenaker RI di operasional harian?",
-      en: "How are AK3U Kemenaker RI standards applied in daily site operations?",
+      id: "Bagaimana materi AK3U diterapkan dalam pekerjaan sehari-hari?",
+      en: "How do you apply your AK3U training in day-to-day work?",
     },
     answer: {
-      id: "Mengintegrasikan ketentuan UU No. 1/1970 dan PP No. 50/2012 langsung ke inspeksi harian, penyusunan IBPR/HIRADC, kontrol Izin Kerja (PTW), dan pelaporan P2K3 lintas sektor industri.",
-      en: "Embedding Law No. 1/1970 and SMK3 PP 50/2012 directly into daily shift inspections, IBPR/HIRADC risk controls, Work Permits (PTW), and P2K3 management reporting.",
+      id: "Saya menggunakan UU No. 1/1970 dan PP No. 50/2012 sebagai acuan inspeksi harian, penyusunan IBPR/HIRADC, izin kerja (PTW), dan pelaporan P2K3.",
+      en: "I use Law No. 1/1970 and PP No. 50/2012 as references for daily inspections, IBPR/HIRADC, work permits (PTW), and P2K3 reporting.",
     },
   },
   {
     id: "permit-highrisk",
-    pill: { id: "Izin Kerja (PTW) & Lifting", en: "High-Risk PTW & Lifting" },
+    pill: { id: "Izin Kerja (PTW) & Lifting", en: "Work Permits & Lifting" },
     prompt: {
-      id: "Bagaimana pengendalian pekerjaan berisiko tinggi agar bebas insiden?",
-      en: "How are high-risk operations controlled for zero-incident execution?",
+      id: "Bagaimana Anda mengendalikan pekerjaan berisiko tinggi?",
+      en: "How do you control high-risk work?",
     },
     answer: {
-      id: "Menerapkan verifikasi pra-kerja antara metode pelaksanaan dan kondisi aktual, mengunci syarat wajib PTW (bekerja di ketinggian, ruang terbatas, penggalian, pekerjaan panas, pengangkatan), serta menetapkan zona eksklusi kru.",
-      en: "Conducting pre-task verification against live site conditions, enforcing strict Work Permits (hot work, confined space, height, excavation, lifting), and maintaining clear crew exclusion zones.",
+      id: "Saya memeriksa kesesuaian metode kerja dengan kondisi lapangan, memastikan syarat izin kerja (PTW) terpenuhi untuk pekerjaan di ketinggian, ruang terbatas, penggalian, pekerjaan panas, dan pengangkatan, serta menetapkan zona eksklusi.",
+      en: "I check the work method against actual site conditions, make sure work permit (PTW) requirements are met for work at height, confined space, excavation, hot work, and lifting, and set up exclusion zones.",
     },
   },
   {
     id: "tools-k3-suite",
     pill: { id: "Platform Tools K3 (18 Modul)", en: "Tools K3 Suite (18 Modules)" },
     prompt: {
-      id: "Apa dampak platform Tools K3 bagi efisiensi tim HSE / Safety Man?",
-      en: "How does the 18-module Tools K3 web platform empower HSE officers?",
+      id: "Apa manfaat Tools K3 untuk tim HSE?",
+      en: "How does Tools K3 help an HSE team?",
     },
     answer: {
-      id: "Menghilangkan pencatatan tercecer lewat satu workspace digital: Skor Kesiapan K3 real-time, Checklist Shift 17 Titik, Kanban CAPA, Matriks IBPR 5×5, Kalkulator FR/SR PER.03/MEN/1998, hingga ekspor laporan P2K3.",
-      en: "Eliminates scattered paperwork via one integrated hub: live Safety Readiness gauges, 17-point shift patrols, Kanban CAPA tracking, 5×5 IBPR matrices, PER.03/MEN/1998 stats, and P2K3 reporting.",
+      id: "Tools K3 mengumpulkan pencatatan K3 dalam satu aplikasi: skor kesiapan, checklist shift 17 titik, Kanban CAPA, matriks IBPR 5×5, kalkulator FR/SR PER.03/MEN/1998, dan ekspor laporan P2K3.",
+      en: "Tools K3 keeps safety records in one application: readiness score, 17-point shift checklist, CAPA Kanban, 5×5 IBPR matrix, PER.03/MEN/1998 FR/SR calculator, and P2K3 report export.",
     },
   },
   {
     id: "ai-safety-ops",
     pill: { id: "AI Audit RKS & P2H", en: "AI RKS Audit & P2H" },
     prompt: {
-      id: "Bagaimana Python & AI mempercepat identifikasi bahaya serta inspeksi alat?",
-      en: "How do Python and AI accelerate hazard extraction and fleet readiness?",
+      id: "Untuk apa Python & AI Anda gunakan di pekerjaan K3?",
+      en: "How do you use Python and AI in safety work?",
     },
     answer: {
-      id: "Alur kerja LLM Agent dan skrip Python mengekstrak klausul keselamatan K3 dari dokumen kontrak tebal menjadi ceklis JSA/Toolbox Meeting siap pakai, berdampingan dengan log kelayakan alat (P2H) dan kontrol APD.",
-      en: "LLM Agent pipelines and Python scripts extract mandatory K3 requirements from dense specifications into structured JSA briefing checklists alongside pre-use equipment readiness (P2H) logs.",
+      id: "Saya menggunakan LLM dan skrip Python untuk menyaring klausul K3 dari dokumen RKS/SOP menjadi bahan JSA dan toolbox meeting, serta membantu pencatatan P2H alat dan APD.",
+      en: "I use LLMs and Python scripts to extract safety requirements from RKS/SOP documents into JSA and toolbox meeting material, and to support equipment (P2H) and PPE records.",
     },
   },
 ];
@@ -102,21 +102,21 @@ export const CASE_STUDIES: CaseStudy[] = [
     id: "hazard-perimeter-k3",
     category: "field",
     year: "2025",
-    tag: { id: "Operasional · Pengendalian Area Kritis", en: "Field Ops · Critical Zone Control" },
+    tag: { id: "Lapangan · Area Berisiko", en: "Field · High-Risk Area" },
     title: {
-      id: "Inspeksi Pengendalian Pekerjaan Berisiko & Proteksi Perimeter",
-      en: "High-Risk Work Supervision & Perimeter Hazard Control",
+      id: "Pengawasan Pekerjaan Berisiko & Pengamanan Area",
+      en: "High-Risk Work Supervision & Area Safety",
     },
     subtitle: {
-      id: "Penegakan Izin Kerja (PTW), Barikade Aman & Kepatuhan APD Penuh",
-      en: "Work Permit Enforcement, Physical Barricading & Full PPE Compliance",
+      id: "Izin Kerja (PTW), Barikade & Kepatuhan APD",
+      en: "Work Permits, Barricades & PPE Compliance",
     },
     location: "Operasional Proyek Infrastruktur · 2025",
     image: "/images/hse-excavation.webp",
     imagePosition: "50% 38%",
     overview: {
-      id: "Mengawal keselamatan operasional harian pada area kerja galian terbuka dan struktur berisiko tinggi serta menyusun laporan kesiapan keselamatan harian–mingguan. Memastikan stabilitas zona kerja, area bebas penumpukan berbahaya, serta kelayakan akses keluar-masuk pekerja.",
-      en: "Supervised daily occupational safety across open-pit and high-risk work zones while delivering structured daily and weekly readiness reports—enforcing stable ground perimeters, surcharge-free edges, and verified access control.",
+      id: "Mengawasi keselamatan harian di area galian terbuka dan struktur berisiko tinggi, serta menyusun laporan K3 harian–mingguan. Pemeriksaan meliputi stabilitas area kerja, penumpukan material, dan akses keluar-masuk pekerja.",
+      en: "Supervised daily safety in open excavation and high-risk structure areas and prepared daily–weekly safety reports, checking work-area stability, material stacking, and worker access.",
     },
     hazards: {
       id: [
@@ -133,7 +133,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     controls: {
       id: [
         "Inspeksi visual menyeluruh kondisi zona kerja dan jalur aman sebelum shift dimulai",
-        "Pemasangan barikade peringatan, zona steril perimeter, dan pemeriksaan APD wajib",
+        "Pemasangan barikade dan rambu peringatan, serta pemeriksaan APD",
         "Verifikasi Izin Kerja Harian serta konsolidasi laporan K3 rutin bagi manajemen",
       ],
       en: [
@@ -143,8 +143,8 @@ export const CASE_STUDIES: CaseStudy[] = [
       ],
     },
     outcome: {
-      id: "Seluruh tahapan pekerjaan berisiko terselesaikan tertib dengan rekor nol insiden dan kepatuhan Izin Kerja penuh.",
-      en: "All critical phases completed with zero workplace incidents and full safety permit compliance.",
+      id: "Pekerjaan selesai sesuai prosedur, tanpa insiden tercatat, dan izin kerja terpenuhi.",
+      en: "Work was completed according to procedure, with no recorded incidents and work permits in place.",
     },
     metrics: [
       { label: { id: "Pendekatan", en: "Framework" }, value: "PTW & HIRADC" },
@@ -156,21 +156,21 @@ export const CASE_STUDIES: CaseStudy[] = [
     id: "rigging-exclusion",
     category: "field",
     year: "2025",
-    tag: { id: "Keselamatan Operasi · Alat Berat & Angkat", en: "Heavy Ops · Lifting & Rigging" },
+    tag: { id: "Alat Berat & Pengangkatan", en: "Heavy Equipment & Lifting" },
     title: {
-      id: "Protokol Keselamatan Angkat Beban Berat & Zona Eksklusi Kru",
-      en: "Heavy Lifting Protocol & Suspended-Load Crew Exclusion",
+      id: "Keselamatan Pengangkatan Beban & Zona Eksklusi",
+      en: "Heavy Lifting Safety & Exclusion Zone",
     },
     subtitle: {
-      id: "Audit Metode Pra-Angkat, Pencegahan Pinch-Point & Pengaturan Zona Steril",
-      en: "Pre-Lift Method Verification, Pinch-Point Mitigation & No-Go Zones",
+      id: "Pemeriksaan Metode Pengangkatan & Zona Eksklusi",
+      en: "Pre-Lift Checks & Exclusion Zone",
     },
     location: "Operasi Lifting & Material Berat · 2025",
     image: "/images/hse-rigging.webp",
     imagePosition: "50% 25%",
     overview: {
-      id: "Melakukan pencocokan silang antara dokumen metode kerja dan kondisi aktual lapangan sebelum operasi pengangkatan material struktur berat. Tujuannya mencegah manuver ulang beban menggantung yang membahayakan kru serta memastikan jalur angkat steril sepenuhnya.",
-      en: "Cross-verified engineering lifting plans directly against live site conditions before crane and rigging mobilization—eliminating mid-air load adjustments above workers and locking down crew exclusion zones.",
+      id: "Memeriksa kesesuaian metode kerja dengan kondisi lapangan sebelum pengangkatan material berat, untuk menghindari penyesuaian beban saat tergantung dan memastikan jalur angkat bebas dari pekerja.",
+      en: "Checked the lifting method against actual site conditions before lifting heavy materials, to avoid adjusting suspended loads and to keep the lifting path clear of workers.",
     },
     hazards: {
       id: [
@@ -197,8 +197,8 @@ export const CASE_STUDIES: CaseStudy[] = [
       ],
     },
     outcome: {
-      id: "Operasi pengangkatan berat berjalan aman, terkoordinasi, serta bebas dari kejadian hampir celaka (0 near-miss).",
-      en: "Heavy lifting sequence completed smoothly with zero near-misses or rigging incidents.",
+      id: "Pengangkatan berjalan sesuai rencana, tanpa near-miss tercatat.",
+      en: "Lifting was completed as planned, with no recorded near-misses.",
     },
     metrics: [
       { label: { id: "Kontrol Utama", en: "Core Gate" }, value: "Zona Eksklusi" },
@@ -210,21 +210,21 @@ export const CASE_STUDIES: CaseStudy[] = [
     id: "ai-rks-hiradc",
     category: "tech",
     year: "2023–2026",
-    tag: { id: "Safety Tech · AI & Python Automation", en: "Safety Tech · AI & Python" },
+    tag: { id: "AI & Python", en: "AI & Python" },
     title: {
-      id: "AI Auditor Klausul Keselamatan RKS & Generator HIRADC Otomatis",
-      en: "AI Safety Specification Auditor & Automated HIRADC Extractor",
+      id: "Penyaringan Klausul RKS dengan AI & Penyusunan HIRADC",
+      en: "AI-Assisted RKS Clause Screening & HIRADC Preparation",
     },
     subtitle: {
-      id: "Otomasi Ekstraksi Syarat K3 Kontrak Menjadi Ceklis JSA & Toolbox Meeting",
-      en: "Distilling Dense Spec Clauses Into Field-Ready JSA & Briefings",
+      id: "Dari Syarat K3 di Kontrak Menjadi Bahan JSA & Toolbox Meeting",
+      en: "From Contract Safety Requirements to JSA & Toolbox Material",
     },
-    location: "Inisiatif Digital HSE · Lintas Sektor",
+    location: "Proyek Pribadi · Digital HSE",
     image: "/images/hse-audit.webp",
     imagePosition: "50% 42%",
     overview: {
-      id: "Membangun alur kerja AI Agent (LLM) dan skrip Python untuk memindai dokumen RKS, SOP perusahaan, dan syarat kontrak tebal secara cepat—menghasilkan peta potensi bahaya HIRADC serta daftar periksa harian yang ringkas dan siap dibagikan saat Toolbox Meeting.",
-      en: "Engineered LLM & Python pipelines to parse dense project specifications, SOPs, and regulatory books—automatically extracting mandatory K3 clauses into actionable HIRADC matrices and morning briefing sheets.",
+      id: "Membuat alur kerja LLM dan skrip Python untuk membaca dokumen RKS, SOP, dan syarat kontrak, lalu menyusun daftar bahaya HIRADC dan bahan toolbox meeting.",
+      en: "Built LLM and Python workflows to read RKS, SOP, and contract documents and prepare HIRADC hazard lists and toolbox meeting material.",
     },
     hazards: {
       id: [
@@ -251,13 +251,13 @@ export const CASE_STUDIES: CaseStudy[] = [
       ],
     },
     outcome: {
-      id: "Persiapan materi Toolbox Meeting dan kepatuhan regulasi K3 di berbagai sektor menjadi jauh lebih cepat dan konsisten.",
-      en: "Accelerated safety audit readiness and standardized cross-shift hazard briefings.",
+      id: "Persiapan materi toolbox meeting menjadi lebih cepat dan konsisten.",
+      en: "Toolbox meeting preparation became faster and more consistent.",
     },
     metrics: [
       { label: { id: "Teknologi", en: "Stack" }, value: "LLM & Python" },
       { label: { id: "Keluaran", en: "Output" }, value: "HIRADC & JSA" },
-      { label: { id: "Cakupan", en: "Scope" }, value: "Multi-Sektor" },
+      { label: { id: "Cakupan", en: "Scope" }, value: "RKS & SOP" },
     ],
   },
   {
@@ -266,19 +266,19 @@ export const CASE_STUDIES: CaseStudy[] = [
     year: "2024–2026",
     tag: { id: "Platform Web · Tools K3 (18 Modul)", en: "Web Platform · Tools K3 (18 Modules)" },
     title: {
-      id: "Arsitektur Platform Web Tools K3 Terintegrasi untuk Tim HSE",
-      en: "Tools K3 — Integrated 18-Module Web Workspace for HSE Teams",
+      id: "Platform Web Tools K3 untuk Tim HSE",
+      en: "Tools K3 — 18-Module Web Application for HSE Teams",
     },
     subtitle: {
       id: "Digitalisasi Skor Kesiapan, Shift 17 Titik, IBPR 5×5 & Statistik PER.03/MEN/1998",
       en: "Digital Readiness Gauge, 17-Pt Patrols, 5×5 IBPR & Statutory Analytics",
     },
-    location: "Aplikasi Web Lintas Industri (Offline & Cloud)",
+    location: "Aplikasi Web (Offline & Cloud)",
     image: "/images/tools-k3/01-dashboard-dark-4k.webp?v=carbon1",
     imagePosition: "50% 0%",
     overview: {
-      id: "Merancang dan mengembangkan sistem web terpadu bertajuk Tools K3 (18 modul aktif) bagi HSE Officer dan Safety Man di sektor konstruksi, manufaktur, energi, maupun pergudangan—memadukan telemetry real-time, inspeksi shift, PTW, APAR, hingga kalkulasi statistik kecelakaan Kemenaker.",
-      en: "Designed and engineered the 18-module Tools K3 web platform empowering Safety Officers across construction, manufacturing, energy, and warehousing with live readiness scoring, daily shift checks, PTW tracking, and regulatory statistics.",
+      id: "Mengembangkan Tools K3, aplikasi web dengan 18 modul untuk HSE Officer: inspeksi shift, izin kerja (PTW), register APAR, dan statistik kecelakaan sesuai ketentuan Kemenaker.",
+      en: "Developed Tools K3, a web application with 18 modules for HSE officers: shift inspections, work permits (PTW), extinguisher register, and accident statistics following Kemenaker rules.",
     },
     hazards: {
       id: [
@@ -305,8 +305,8 @@ export const CASE_STUDIES: CaseStudy[] = [
       ],
     },
     outcome: {
-      id: "Mendigitalkan seluruh siklus kepatuhan HSE harian hingga pelaporan manajemen tahunan sesuai 27 dasar hukum Kemenaker RI.",
-      en: "Digitized end-to-end daily safety operations and management reporting aligned with 27 Indonesian K3 laws.",
+      id: "Membantu pencatatan K3 harian sampai laporan tahunan, mengacu pada 27 regulasi Kemenaker RI.",
+      en: "Supports daily safety records through annual reporting, referencing 27 Kemenaker RI regulations.",
     },
     metrics: [
       { label: { id: "Kapasitas", en: "Scale" }, value: "18 Modul K3" },
@@ -339,10 +339,10 @@ export const SHOWCASE_SCENARIOS: ShowcaseScenario[] = [
         "Active Permit-to-Work (PTW) authorized prior to crew deployment",
       ],
     },
-    calloutTop: { id: "KENDALI AREA BERISIKO TINGGI", en: "HIGH-RISK ZONE SAFETY CONTROL" },
+    calloutTop: { id: "AREA BERISIKO TINGGI", en: "HIGH-RISK AREA" },
     calloutMidA: { id: "INSPEKSI FISIK 17 TITIK", en: "17-PT ZONE INSPECTION" },
-    calloutMidB: { id: "IZIN KERJA AMAN AKTIF", en: "WORK PERMIT CLEARED" },
-    statusLabel: { id: "Skor risiko turun 81% · Zona kerja aman beroperasi", en: "Risk score down 81% · Safe for operations" },
+    calloutMidB: { id: "IZIN KERJA AKTIF", en: "WORK PERMIT ACTIVE" },
+    statusLabel: { id: "Skor risiko turun 81% setelah pengendalian", en: "Risk score down 81% after controls" },
     exportFile: "HIRADC_Patroli_Shift_K3.pdf",
     image: "/images/hse-excavation.webp",
     imagePosition: "50% 38%",
@@ -354,7 +354,7 @@ export const SHOWCASE_SCENARIOS: ShowcaseScenario[] = [
     riskBefore: 20,
     riskAfter: 4,
     inputPreview: {
-      id: "audit pra-operasi alat angkat & P2H harian: sling/shackle layak, radius ayunan steril, rem & alarm aktif...",
+      id: "audit pra-operasi alat angkat & P2H harian: sling/shackle layak, radius ayunan bebas pekerja, rem & alarm aktif...",
       en: "pre-lift equipment P2H audit: rigging shackles certified, boom swing excluded, brakes & alarms pass...",
     },
     checks: {
@@ -371,7 +371,7 @@ export const SHOWCASE_SCENARIOS: ShowcaseScenario[] = [
     },
     calloutTop: { id: "KESELAMATAN RIGGING & ALAT BERAT", en: "CRANE, RIGGING & P2H GATE" },
     calloutMidA: { id: "LOG P2H & CEK RIGGING", en: "P2H & RIGGING CHECK" },
-    calloutMidB: { id: "ZONA EKSKLUSI 100% STERIL", en: "EXCLUSION ZONE LOCKED" },
+    calloutMidB: { id: "ZONA EKSKLUSI DITETAPKAN", en: "EXCLUSION ZONE SET" },
     statusLabel: { id: "Protokol JSA & P2H aktif · 0 near-miss", en: "JSA & P2H active · 0 near-misses" },
     exportFile: "JSA_Lifting_P2H_Checklist.pdf",
     image: "/images/hse-rigging.webp",
@@ -399,7 +399,7 @@ export const SHOWCASE_SCENARIOS: ShowcaseScenario[] = [
         "Concise morning Toolbox packs and PER.03/MEN/1998 stats ready to export",
       ],
     },
-    calloutTop: { id: "OTOMASI AUDIT SMK3 & TOOLS K3", en: "SMK3 AI AUDIT & TOOLS K3 SUITE" },
+    calloutTop: { id: "DOKUMEN RKS & TOOLS K3", en: "RKS DOCUMENTS & TOOLS K3" },
     calloutMidA: { id: "SPESIFIKASI RKS & SOP", en: "RAW SAFETY SPECS" },
     calloutMidB: { id: "MATRIKS HIRADC & TBM SIAP", en: "HIRADC & TBM READY" },
     statusLabel: { id: "Audit klausul SMK3 & sinkron Tools K3 selesai", en: "SMK3 clause audit & sync complete" },
@@ -416,48 +416,48 @@ export const FAQ_ITEMS: FaqItem[] = [
       en: "Do you hold an official General OHS Expert (AK3U) Kemenaker RI certification?",
     },
     a: {
-      id: "Ya. Saya merupakan lulusan sertifikasi Ahli K3 Umum (AK3U) Kementerian Ketenagakerjaan RI yang diselenggarakan oleh PJK3 resmi Mutiara Mutu Sertifikasi (mutiaramutusertifikasi.com), membekali saya landasan hukum UU No. 1/1970, SMK3 PP No. 50/2012, pengawasan K3 konstruksi, mekanik, lingkungan kerja, listrik, dan penanggulangan kebakaran.",
-      en: "Yes. I completed the General OHS Expert (AK3U) Kemenaker RI certification program at accredited PJK3 Mutiara Mutu Sertifikasi (mutiaramutusertifikasi.com), grounding my supervision in Law No. 1/1970, SMK3 PP 50/2012, P2K3 governance, fire/electrical safety, and industrial hygiene.",
+      id: "Ya. Saya menyelesaikan pembinaan dan sertifikasi Ahli K3 Umum (AK3U) Kemenaker RI melalui PJK3 Mutiara Mutu Sertifikasi. Materinya mencakup UU No. 1/1970, SMK3 PP No. 50/2012, serta K3 konstruksi, mekanik, lingkungan kerja, listrik, dan kebakaran. Sertifikat resmi Kemenaker sedang dalam proses penerbitan.",
+      en: "Yes. I completed the Kemenaker RI General OHS Expert (AK3U) training and certification through PJK3 Mutiara Mutu Sertifikasi, covering Law No. 1/1970, SMK3 PP 50/2012, and construction, mechanical, work-environment, electrical, and fire safety. The official Kemenaker certificate is being issued.",
     },
   },
   {
     q: {
-      id: "Apa saja kemampuan utama platform web Tools K3 yang Anda bangun?",
-      en: "What does your self-built Tools K3 web platform solve for HSE teams?",
+      id: "Apa saja isi Tools K3 yang Anda bangun?",
+      en: "What does your Tools K3 application include?",
     },
     a: {
-      id: "Tools K3 adalah sistem web terpadu berisi 18 modul yang saya rancang untuk mendukung pekerjaan HSE Officer & Safety Man lintas sektor: Skor Kesiapan K3 & Simulasi Pemulihan poin, Checklist Shift 17 Titik, Kanban Temuan CAPA, Matriks IBPR 5×5 interaktif, Kalkulator Statistik Kecelakaan (PER.03/MEN/1998), Izin Kerja (PTW), Register APAR (PER.04/MEN/1980), hingga 27 regulasi Kemnaker dalam mode terang maupun offline-first.",
-      en: "Tools K3 is a 18-module Light/Dark web suite built to support HSE officers across industries: Readiness Score simulator, 17-pt Shift Checklist, Kanban CAPA tracker, interactive 5×5 IBPR matrices, PER.03/MEN/1998 FR/SR/ALTR calculators, High-Risk PTW slips, APAR expiry tracking, and 27 Indonesian K3 laws.",
+      id: "Tools K3 adalah aplikasi web berisi 18 modul untuk membantu pekerjaan HSE Officer, antara lain skor kesiapan K3, checklist shift 17 titik, Kanban temuan CAPA, matriks IBPR 5×5, kalkulator statistik kecelakaan (PER.03/MEN/1998), izin kerja (PTW), register APAR (PER.04/MEN/1980), dan referensi 27 regulasi Kemenaker. Bisa digunakan offline.",
+      en: "Tools K3 is a web application with 18 modules to support HSE officers, including a safety readiness score, 17-point shift checklist, CAPA findings Kanban, 5×5 IBPR matrix, accident statistics calculator (PER.03/MEN/1998), work permits (PTW), extinguisher register (PER.04/MEN/1980), and references to 27 Kemenaker regulations. It can be used offline.",
     },
   },
   {
     q: {
-      id: "Apakah pengalaman Anda cocok untuk sektor manufaktur, energi, maupun proyek konstruksi?",
-      en: "Is your HSE background adaptable across construction, manufacturing, and energy sectors?",
+      id: "Di sektor apa saja Anda bersedia bekerja?",
+      en: "Which sectors are you willing to work in?",
     },
     a: {
-      id: "Sangat cocok. Fondasi regulasi universal dari AK3U Kemenaker RI, ketajaman analisis fisik dari gelar S1 Teknik Sipil, pengalaman pengawasan K3 berisiko tinggi (PTW, alat berat, pekerjaan berisiko), serta sistem Tools K3 multi-sektor memudahkan saya beradaptasi cepat di pabrik manufaktur, konstruksi, pertambangan/energi, maupun pergudangan & logistik.",
-      en: "Yes. With universal regulatory mastery from AK3U Kemenaker RI, analytical engineering training from Civil Engineering, hands-on high-risk supervision experience, and multi-sector Tools K3 architecture, I onboard quickly into construction, manufacturing, energy, and logistics environments.",
+      id: "Saya bersedia bekerja di manufaktur, konstruksi, pertambangan/energi, maupun pergudangan dan logistik. Bekal saya adalah sertifikasi AK3U, latar belakang S1 Teknik Sipil, dan pengalaman pengawasan pekerjaan berisiko tinggi.",
+      en: "I am willing to work in manufacturing, construction, mining/energy, and warehousing/logistics. My background is AK3U certification, a civil engineering degree, and experience supervising high-risk work.",
     },
   },
   {
     q: {
-      id: "Mengapa kemampuan AI & Python menjadi keunggulan tambahan bagi perusahaan yang merekrut HSE Officer?",
-      en: "How do Python and AI skills add value when hiring an HSE Officer?",
+      id: "Apa manfaat kemampuan Python & AI Anda bagi perusahaan?",
+      en: "How do your Python and AI skills benefit an employer?",
     },
     a: {
-      id: "Banyak tim K3 tenggelam oleh pekerjaan administrasi manual dan spreadsheet terpisah. Dengan kemampuan membangun sistem digital seperti Tools K3 serta otomasi LLM + Python untuk menyaring klausul RKS/SOP menjadi JSA praktis, waktu tim keselamatan dapat diarahkan kembali ke patroli pencegahan aktif dan pembinaan pekerja di lapangan.",
-      en: "Safety teams often lose valuable patrol hours to fragmented spreadsheets and manual document drafting. Combining hands-on inspection discipline with custom tooling like Tools K3 and Python/LLM clause extraction automates compliance prep and keeps safety presence high on the shop floor or site.",
+      id: "Pekerjaan administrasi K3 sering memakan waktu. Saya bisa membantu dengan tools digital seperti Tools K3 dan otomasi Python/LLM untuk menyaring klausul RKS/SOP menjadi bahan JSA, sehingga tim punya lebih banyak waktu untuk patroli dan pembinaan di lapangan.",
+      en: "Safety administration often takes a lot of time. I can help with digital tools such as Tools K3 and Python/LLM automation to extract RKS/SOP clauses into JSA material, giving the team more time for patrols and coaching in the field.",
     },
   },
   {
     q: {
-      id: "Bagaimana kesiapan lokasi penempatan kerja dan wawancara saat ini?",
-      en: "What is your current availability for placement and mobilization?",
+      id: "Di mana domisili Anda dan apakah bersedia ditempatkan di luar kota?",
+      en: "Where are you based, and are you willing to relocate?",
     },
     a: {
-      id: "Berdomisili di Tuban & Surabaya (Jawa Timur) dan sepenuhnya siap ditempatkan di berbagai wilayah operasional Indonesia (Jawa, Kalimantan, Sulawesi, Sumatra, dan sekitarnya) sesuai jadwal mobilisasi perusahaan, baik untuk peran Full-Time HSE / K3 Officer, Safety Supervisor, maupun Digital HSE Systems.",
-      en: "Based in Tuban & Surabaya, East Java, and fully available for site or plant mobilization anywhere across Indonesia for HSE Officer, Safety Supervisor, or HSE Systems roles.",
+      id: "Saya berdomisili di Tuban dan Surabaya, Jawa Timur, dan bersedia ditempatkan di wilayah lain di Indonesia sesuai kebutuhan perusahaan.",
+      en: "I am based in Tuban and Surabaya, East Java, and I am willing to be placed elsewhere in Indonesia as needed.",
     },
   },
 ];
@@ -573,25 +573,25 @@ export const SITE_METRICS: SiteMetric[] = [
     id: "tools-modules",
     value: 18,
     label: { id: "Modul Tools K3", en: "Tools K3 Modules" },
-    detail: { id: "Platform HSE operasional", en: "Operational HSE platform" },
+    detail: { id: "Aplikasi web Tools K3", en: "Tools K3 web application" },
   },
   {
     id: "regulations",
     value: 27,
     label: { id: "Regulasi RI Terindeks", en: "Indonesian Laws Indexed" },
-    detail: { id: "Perpustakaan JDIH K3", en: "K3 legal reference library" },
+    detail: { id: "Referensi JDIH Kemnaker", en: "Kemenaker JDIH references" },
   },
   {
     id: "shift-points",
     value: 17,
     label: { id: "Titik Inspeksi Harian", en: "Daily Inspection Points" },
-    detail: { id: "Patroli 1-tangan + QR", en: "One-hand patrol + QR" },
+    detail: { id: "Checklist patroli shift", en: "Shift patrol checklist" },
   },
   {
     id: "patrol-streak",
     value: 14,
     label: { id: "Hari Streak Patroli", en: "Day Patrol Streak" },
-    detail: { id: "Hold-to-verify harian", en: "Daily hold-to-verify" },
+    detail: { id: "Patroli tercatat harian", en: "Daily recorded patrol" },
   },
   {
     id: "ppe-compliance",
@@ -604,7 +604,7 @@ export const SITE_METRICS: SiteMetric[] = [
     id: "near-miss",
     value: 0,
     label: { id: "Near-Miss Tercatat", en: "Logged Near-Miss" },
-    detail: { id: "Zona eksklusi kru steril", en: "Sterile crew exclusion zone" },
+    detail: { id: "Selama pengawasan lapangan", en: "During field supervision" },
   },
 ];
 
@@ -616,15 +616,15 @@ export interface MatrixCapability {
 
 export const COMPLIANCE_MATRIX: MatrixCapability[] = [
   { id: "ak3u", label: "AK3U Kemenaker", sub: { id: "Mutiara Mutu Sertifikasi", en: "Certified OHSE Expert" } },
-  { id: "tools-k3", label: "Tools K3 (18 Modul)", sub: { id: "Aplikasi HSE Mandiri", en: "18-Module HSE Suite" } },
-  { id: "smk3", label: "SMK3 PP 50/2012", sub: { id: "Audit & Tata Kelola P2K3", en: "SMK3 & P2K3 Governance" } },
-  { id: "ibpr", label: "IBPR / HIRADC 5×5", sub: { id: "Penilaian Risiko Aktif", en: "Interactive 5×5 Risk" } },
+  { id: "tools-k3", label: "Tools K3 (18 Modul)", sub: { id: "Aplikasi web 18 modul", en: "18-module web app" } },
+  { id: "smk3", label: "SMK3 PP 50/2012", sub: { id: "SMK3 & P2K3", en: "SMK3 & P2K3" } },
+  { id: "ibpr", label: "IBPR / HIRADC 5×5", sub: { id: "Matriks risiko 5×5", en: "5×5 risk matrix" } },
   { id: "ptw", label: "Izin Kerja (PTW)", sub: { id: "Panas, Tinggi & Terbatas", en: "High-Risk Work Permits" } },
-  { id: "stats98", label: "PER.03/MEN/1998", sub: { id: "Kalkulator FR / SR / ALTR", en: "Accident Rate Engine" } },
-  { id: "shift17", label: "Shift Check 17 Titik", sub: { id: "Patroli 14-Hari Streak", en: "Daily Shift Inspection" } },
+  { id: "stats98", label: "PER.03/MEN/1998", sub: { id: "Kalkulator FR / SR / ALTR", en: "FR / SR / ALTR calculator" } },
+  { id: "shift17", label: "Shift Check 17 Titik", sub: { id: "Patroli shift harian", en: "Daily shift patrol" } },
   { id: "apar", label: "APAR & APD", sub: { id: "PER.04/1980 & UU 1/1970", en: "Fire & PPE Control" } },
-  { id: "p2h-loto", label: "P2H & Rigging", sub: { id: "Laik Alat & Zona Steril", en: "Fleet & Lifting Safety" } },
-  { id: "python-llm", label: "Python & AI Agent", sub: { id: "Audit RKS & Otomasi", en: "AI Spec & RKS Parser" } },
+  { id: "p2h-loto", label: "P2H & Rigging", sub: { id: "Pemeriksaan alat & zona eksklusi", en: "Equipment checks & exclusion zone" } },
+  { id: "python-llm", label: "Python & AI Agent", sub: { id: "Penyaringan dokumen RKS", en: "RKS document screening" } },
 ];
 
 export interface SectorFitItem {
@@ -686,41 +686,41 @@ export const VERIFICATION_HIGHLIGHTS: VerificationHighlight[] = [
     id: "ver-ak3u",
     scope: { id: "Sertifikasi AK3U · Kemenaker RI", en: "AK3U Certification · Kemenaker RI" },
     statement: {
-      id: "Lulusan pelatihan dan pembinaan resmi Ahli K3 Umum (AK3U) Kemenaker RI melalui PJK3 Mutiara Mutu Sertifikasi — menguasai audit SMK3 PP 50/2012, tata kelola P2K3, serta regulasi K3 ketenagakerjaan lintas sektor.",
-      en: "Completed accredited General OHS Expert (AK3U) Kemenaker RI certification via PJK3 Mutiara Mutu Sertifikasi — mastering SMK3 PP 50/2012 audits, P2K3 compliance, and workplace safety legislation.",
+      id: "Menyelesaikan pembinaan Ahli K3 Umum (AK3U) Kemenaker RI melalui PJK3 Mutiara Mutu Sertifikasi, termasuk materi SMK3 PP 50/2012 dan P2K3.",
+      en: "Completed the Kemenaker RI General OHS Expert (AK3U) training through PJK3 Mutiara Mutu Sertifikasi, including SMK3 PP 50/2012 and P2K3.",
     },
     source: "Mutiara Mutu Sertifikasi (PJK3)",
-    role: { id: "Ahli K3 Umum (AK3U) Kemenaker RI", en: "Certified General OHS Expert (AK3U)" },
+    role: { id: "Ahli K3 Umum (AK3U)", en: "General OHS Expert (AK3U)" },
   },
   {
     id: "ver-toolsk3",
-    scope: { id: "Inovasi Digital · Tools K3 (18 Modul)", en: "Digital Suite · Tools K3 (18 Modules)" },
+    scope: { id: "Tools K3 (18 Modul)", en: "Tools K3 (18 Modules)" },
     statement: {
-      id: "Membangun aplikasi web operasional Tools K3 berisi 18 modul terintegrasi untuk membantu HSE Officer mengelola Skor Kesiapan K3, Patroli 17 Titik, Matriks IBPR 5×5, Kalkulator PER.03/MEN/1998, hingga Laporan P2K3.",
-      en: "Engineered the 18-module Tools K3 web platform enabling HSE professionals to track real-time Safety Readiness scores, 17-pt shift checks, 5×5 IBPR risks, PER.03/MEN/1998 metrics, and P2K3 reports.",
+      id: "Mengembangkan Tools K3, aplikasi web 18 modul untuk membantu HSE Officer mengelola skor kesiapan, patroli 17 titik, matriks IBPR 5×5, statistik PER.03/MEN/1998, dan laporan P2K3.",
+      en: "Developed Tools K3, an 18-module web application that helps HSE officers manage readiness scores, 17-point patrols, 5×5 IBPR matrices, PER.03/MEN/1998 statistics, and P2K3 reports.",
     },
-    source: "Platform Operasional Tools K3",
-    role: { id: "Full-Stack HSE Tooling · Offline & Cloud", en: "HSE Systems Architect · Offline + Cloud" },
+    source: "Tools K3",
+    role: { id: "Pengembang Tools K3", en: "Tools K3 Developer" },
   },
   {
     id: "ver-field-ops",
     scope: { id: "Pengawasan K3 Lapangan", en: "Field HSE Supervision" },
     statement: {
-      id: "Berpengalaman langsung mengawal keselamatan pekerjaan lapangan berisiko tinggi, memverifikasi stabilitas area kerja dan kesesuaian metode angkat alat berat, menegakkan Izin Kerja (PTW) & kepatuhan APD penuh tanpa insiden.",
-      en: "Hands-on site safety oversight guarding high-risk zones, verifying lifting and work-method compliance, and enforcing Work Permits & PPE discipline with zero workplace incidents.",
+      id: "Berpengalaman mengawasi pekerjaan lapangan berisiko tinggi, memeriksa stabilitas area kerja dan metode pengangkatan, serta memastikan izin kerja (PTW) dan APD dipatuhi.",
+      en: "Experience supervising high-risk field work, checking work-area stability and lifting methods, and ensuring work permits (PTW) and PPE are followed.",
     },
-    source: "Rekam Pengawasan Lapangan (2025)",
-    role: { id: "Site Safety & Permit Enforcement · 0 Insiden", en: "Site Safety & PTW Control · 0 Incidents" },
+    source: "Pengawasan Lapangan (2025)",
+    role: { id: "Pengawasan K3 Lapangan", en: "Field Safety Supervision" },
   },
   {
     id: "ver-ai-automation",
-    scope: { id: "Safety Tech · AI & Python", en: "Safety Tech · AI & Python" },
+    scope: { id: "AI & Python", en: "AI & Python" },
     statement: {
-      id: "Merancang alur kerja LLM Agent dan skrip Python untuk menyaring pasal keselamatan kritis dari dokumen RKS/SOP tebal menjadi matriks HIRADC dan materi Toolbox Meeting ringkas yang siap diterapkan sebelum bekerja.",
-      en: "Built LLM Agent and Python pipelines parsing mandatory K3 precautions out of thick RKS/SOP books into concise HIRADC matrices and ready-to-brief morning Toolbox sheets.",
+      id: "Membuat alur kerja LLM dan skrip Python untuk menyaring klausul K3 dari dokumen RKS/SOP menjadi bahan HIRADC dan toolbox meeting.",
+      en: "Built LLM and Python workflows to extract safety clauses from RKS/SOP documents into HIRADC and toolbox meeting material.",
     },
-    source: "Otomasi Audit & Kepatuhan K3 (2023–2026)",
-    role: { id: "AI Spec Auditor & Toolbox Generator", en: "AI Spec Auditor & Toolbox Generator" },
+    source: "Otomasi Dokumen K3 (2023–2026)",
+    role: { id: "Otomasi Dokumen K3", en: "Safety Document Automation" },
   },
 ];
 
@@ -769,8 +769,8 @@ export const PROCESS_STAGES: ProcessStage[] = [
       en: "Hazard Screening & Regulatory Mapping",
     },
     description: {
-      id: "Menyisir syarat kontrak, SOP, serta kondisi aktual lingkungan kerja guna memetakan sumber bahaya fisik, kimia, mekanik, dan ergonomi sesuai standar Kemenaker RI.",
-      en: "Screening project specifications, SOPs, and physical workspaces to map physical, mechanical, chemical, and operational hazards aligned with national OHS standards.",
+      id: "Membaca syarat kontrak dan SOP, lalu memeriksa kondisi area kerja untuk mengidentifikasi bahaya fisik, kimia, mekanik, dan ergonomi.",
+      en: "Reading contract requirements and SOPs, then checking the work area to identify physical, chemical, mechanical, and ergonomic hazards.",
     },
     bullets: {
       id: [
@@ -795,13 +795,13 @@ export const PROCESS_STAGES: ProcessStage[] = [
       en: "HIRADC Hierarchy & Permit Controls",
     },
     description: {
-      id: "Menerjemahkan skor bahaya ke dalam 5 Hierarki Pengendalian PP 50/2012, penetapan Izin Kerja (PTW) berisiko tinggi, zona eksklusi kru, dan briefing JSA harian.",
-      en: "Applying the 5 Hierarchy of Controls (PP 50/2012) to define Work Permits (PTW), machinery/lifting exclusion zones, and clear morning JSA safety briefs.",
+      id: "Menentukan pengendalian berdasarkan hierarki pengendalian, izin kerja (PTW) untuk pekerjaan berisiko tinggi, zona eksklusi, dan briefing JSA.",
+      en: "Setting controls based on the hierarchy of controls, work permits (PTW) for high-risk work, exclusion zones, and JSA briefings.",
     },
     bullets: {
       id: [
         "Penerapan 5 Hierarki: Eliminasi, Substitusi, Rekayasa Teknik, Administratif & APD",
-        "Sterilisasi radius angkat berat & pengendalian LOTO",
+        "Pengamanan radius pengangkatan & LOTO",
         "Penerbitan slip Izin Kerja Berisiko Tinggi (PTW)",
         "Briefing Toolbox Meeting fokus risiko shift harian",
       ],
@@ -817,12 +817,12 @@ export const PROCESS_STAGES: ProcessStage[] = [
     step: "03",
     key: "develop",
     title: {
-      id: "Sistem Digital Tools K3 & Python P2H",
-      en: "Tools K3 Suite & Python Automation",
+      id: "Pencatatan dengan Tools K3",
+      en: "Record-Keeping with Tools K3",
     },
     description: {
-      id: "Menghilangkan pencatatan tercecer dengan mengoperasikan platform Tools K3 (18 modul) dan skrip Python untuk patroli 17 titik, Kanban CAPA, P2H alat, dan statistik insiden.",
-      en: "Eliminating scattered spreadsheets via the 18-module Tools K3 suite and Python utilities for 17-pt shift checks, Kanban CAPAs, equipment P2H, and accident rate math.",
+      id: "Mencatat patroli 17 titik, temuan CAPA, P2H alat, dan statistik insiden dalam Tools K3 agar tidak tercecer.",
+      en: "Recording 17-point patrols, CAPA findings, equipment P2H, and incident statistics in Tools K3 so records stay in one place.",
     },
     bullets: {
       id: [
@@ -843,25 +843,25 @@ export const PROCESS_STAGES: ProcessStage[] = [
     step: "04",
     key: "deliver",
     title: {
-      id: "Patroli Konsisten & Budaya Nol Insiden",
-      en: "Consistent Patrols & Zero-Incident Reporting",
+      id: "Patroli Rutin & Tindak Lanjut Temuan",
+      en: "Routine Patrols & Finding Follow-Up",
     },
     description: {
-      id: "Memastikan temuan bahaya ditutup tepat waktu (CAPA), melakukan audit kepatuhan berkala, serta menyajikan laporan kinerja K3/P2K3 yang siap evaluasi pimpinan.",
-      en: "Driving timely CAPA closure, periodic internal SMK3 compliance reviews, and clean management-ready safety performance reports.",
+      id: "Memantau tindak lanjut temuan sampai selesai, melakukan pemeriksaan kepatuhan berkala, dan menyusun laporan K3/P2K3.",
+      en: "Following up findings until they are closed, carrying out periodic compliance checks, and preparing K3/P2K3 reports.",
     },
     bullets: {
       id: [
-        "Pelacakan tindak lanjut temuan CAPA hingga Close 100%",
+        "Pemantauan tindak lanjut temuan CAPA sampai selesai",
         "Audit internal kepatuhan 27 regulasi Kemnaker RI",
         "Konsolidasi laporan K3 bulanan/tahunan P2K3 (PDF & Excel)",
-        "Penegakan budaya kerja selamat dan nol kecelakaan kerja",
+        "Pengingat keselamatan rutin untuk kru",
       ],
       en: [
-        "Tracking corrective actions seamlessly to 100% closure",
+        "Tracking corrective actions until closure",
         "Internal audit readiness across 27 statutory regulations",
         "Print-ready monthly/annual P2K3 reports (PDF & Excel)",
-        "Sustaining proactive zero-incident safety performance",
+        "Regular safety reminders for the crew",
       ],
     },
   },
@@ -1376,7 +1376,7 @@ export const CONTROL_LAYERS: ControlLayer[] = [
     index: "04",
     name: { id: "Administratif", en: "Administrative" },
     summary: {
-      id: "Perilaku kerja diarahkan lewat aturan, izin, dan pengawasan terukur.",
+      id: "Perilaku kerja diatur lewat aturan, izin kerja, dan pengawasan.",
       en: "Work behaviour is directed through rules, permits, and measured supervision.",
     },
     points: {

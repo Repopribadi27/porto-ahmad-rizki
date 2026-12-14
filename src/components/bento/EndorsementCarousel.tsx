@@ -96,7 +96,7 @@ export function EndorsementCarousel({ lang, wibTime }: Props) {
             <div className="inline-flex items-center gap-2 rounded-[20px] border border-[#A8ADB6]/25 bg-[#0B0D11]/75 px-3.5 py-1.5 backdrop-blur-md">
               <ShieldCheck className="h-3.5 w-3.5 text-[#A8ADB6]" strokeWidth={2} />
               <span className="text-xs font-semibold text-[#F4F5F6]">
-                Ahmad Rizki Syah Putra, S.T. · HSE &amp; Safety Engineering
+                Ahmad Rizki Syah Putra, S.T. · Ahli K3 Umum
               </span>
             </div>
 
@@ -106,25 +106,25 @@ export function EndorsementCarousel({ lang, wibTime }: Props) {
             >
               {lang === "id" ? (
                 <>
-                  Rekam <strong className="font-semibold text-[#F4F5F6]">Verifikasi &amp; Standar</strong> Kerja Lapangan
+                  Profil <strong className="font-semibold text-[#F4F5F6]">Singkat</strong>
                 </>
               ) : (
                 <>
-                  Verified <strong className="font-semibold text-[#F4F5F6]">Track Record &amp; HSE</strong> Principles
+                  Profile <strong className="font-semibold text-[#F4F5F6]">Summary</strong>
                 </>
               )}
             </h2>
             <p className="mx-auto mt-2.5 max-w-xl text-sm leading-relaxed text-[#B9BEC6] lg:mx-0 sm:text-base">
               {lang === "id"
-                ? "Ringkasan kualifikasi AK3U Kemenaker RI, pengawasan K3 berisiko tinggi, pengembangan Tools K3 (18 modul), serta otomatisasi Python/AI."
-                : "Accredited AK3U Kemenaker RI standards, high-risk field supervision, 18-module Tools K3 engineering, and AI/Python safety automation."}
+                ? "Sertifikasi AK3U Kemenaker RI, pengalaman pengawasan K3, pengembangan Tools K3 (18 modul), dan otomasi Python/AI."
+                : "AK3U Kemenaker RI certification, field safety supervision experience, Tools K3 development (18 modules), and Python/AI automation."}
             </p>
 
             <div className="mt-5 grid grid-cols-3 gap-2.5 sm:max-w-md lg:max-w-lg">
               {[
-                { val: "0 LTI", lbl: lang === "id" ? "Target Nol Insiden" : "Zero Harm Goal" },
-                { val: "18 Modul", lbl: lang === "id" ? "Tools K3 Suite" : "Tools K3 Suite" },
-                { val: "27 Hukum", lbl: lang === "id" ? "Regulasi JDIH RI" : "K3 Statutory Laws" },
+                { val: "AK3U", lbl: lang === "id" ? "Sertifikasi Kemenaker RI" : "Kemenaker RI Certification" },
+                { val: "18 Modul", lbl: "Tools K3" },
+                { val: "27 Regulasi", lbl: lang === "id" ? "Referensi JDIH" : "JDIH References" },
               ].map((stat) => (
                 <div
                   key={stat.val}

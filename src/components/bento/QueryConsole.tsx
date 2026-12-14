@@ -72,13 +72,11 @@ export function QueryConsole({ lang, onContact }: QueryConsoleProps) {
           >
             {lang === "id" ? (
               <>
-                Empat hal yang paling sering{" "}
-                <strong className="font-semibold text-white">ditanyakan HRD &amp; HSE</strong>
+                Pertanyaan yang Sering <strong className="font-semibold text-white">Diajukan</strong>
               </>
             ) : (
               <>
-                The four things{" "}
-                <strong className="font-semibold text-white">HR &amp; HSE always ask</strong>
+                Frequently Asked <strong className="font-semibold text-white">Questions</strong>
               </>
             )}
           </h2>
@@ -207,7 +205,7 @@ export function QueryConsole({ lang, onContact }: QueryConsoleProps) {
               onClick={onContact}
               className="pressable glass-pill-dark mt-3 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[20px] px-5 text-sm font-semibold sm:w-auto"
             >
-              {lang === "id" ? "Tanyakan kebutuhan K3 Anda" : "Ask about your K3 needs"}
+              {lang === "id" ? "Hubungi Saya" : "Contact Me"}
               <ArrowUpRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
             </button>
           ) : null}

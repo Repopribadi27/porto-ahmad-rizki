@@ -33,18 +33,18 @@ export function CaseStudiesSection({ lang, finePointer, onOpenStudy }: CaseStudi
                 <h2 className="text-2xl font-normal tracking-[-0.03em] text-[#A1A1AA] sm:text-3xl">
                   {lang === "id" ? (
                     <>
-                      Studi Kasus <strong className="font-semibold text-white">Keselamatan &amp; Inovasi</strong> HSE
+                      Studi Kasus <strong className="font-semibold text-white">K3</strong>
                     </>
                   ) : (
                     <>
-                      Selected <strong className="font-semibold text-white">Safety Case Studies</strong>
+                      <strong className="font-semibold text-white">Safety Case Studies</strong>
                     </>
                   )}
                 </h2>
                 <p className="mt-2 max-w-xl text-sm text-[#A1A1AA]">
                   {lang === "id"
-                    ? "Klik kartu untuk memeriksa analisis bahaya, hierarki pengendalian PP 50/2012, dan output keselamatan tiap inisiatif."
-                    : "Click any card to review hazard registers, Hierarchy of Controls, and measurable compliance outcomes."}
+                    ? "Klik kartu untuk melihat bahaya, pengendalian, dan hasilnya."
+                    : "Click a card to see the hazards, controls, and results."}
                 </p>
               </div>
 
@@ -161,7 +161,7 @@ export function CaseStudiesSection({ lang, finePointer, onOpenStudy }: CaseStudi
                       className="pressable glass-pill-dark mt-4 flex min-h-[44px] w-full items-center justify-between rounded-xl px-4 text-xs font-semibold"
                     >
                       <span>
-                        {lang === "id" ? "Buka Detail Pengendalian" : "Open Controls Dossier"}
+                        {lang === "id" ? "Lihat Detail" : "View Details"}
                       </span>
                       <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#09090B]">
                         <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />

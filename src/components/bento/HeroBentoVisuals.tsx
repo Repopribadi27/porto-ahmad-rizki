@@ -72,8 +72,8 @@ export function HeroBentoVisuals({ lang, onSelectScenario }: Props) {
             </h3>
             <p className="mt-1.5 text-xs leading-relaxed text-[#B9BEC6]">
               {lang === "id"
-                ? "Pengendalian pekerjaan berisiko tinggi berbasis HIRADC, otorisasi PTW, inspeksi APD wajib, dan kepatuhan UU No. 1/1970."
-                : "High-risk task governance via HIRADC matrices, Work Permits, PPE compliance, and statutory inspection checks."}
+                ? "Pengawasan pekerjaan berisiko tinggi: HIRADC, izin kerja (PTW), dan pemeriksaan APD."
+                : "Supervision of high-risk work: HIRADC, work permits (PTW), and PPE checks."}
             </p>
           </div>
           <span className="btn-bordeaux-pearl mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-transform group-hover:scale-105">
@@ -131,8 +131,8 @@ export function HeroBentoVisuals({ lang, onSelectScenario }: Props) {
             </h3>
             <p className="mt-1.5 text-xs leading-relaxed text-[#B9BEC6]">
               {lang === "id"
-                ? "Verifikasi metode kerja pra-operasi, log P2H alat berat & lifting gear, serta sterilisasi lintasan kru bebas beban menggantung."
-                : "Pre-lift engineering verification, daily heavy equipment P2H checks, and strict crew exclusion around suspended loads."}
+                ? "Pemeriksaan metode kerja dan P2H alat sebelum operasi, serta pengamanan area di bawah beban."
+                : "Pre-operation method and equipment (P2H) checks, and keeping the area under suspended loads clear."}
             </p>
           </div>
           <span className="btn-bordeaux-pearl mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-transform group-hover:scale-105">
@@ -178,8 +178,8 @@ export function HeroBentoVisuals({ lang, onSelectScenario }: Props) {
             </h3>
             <p className="mt-1.5 text-xs leading-relaxed text-[#B9BEC6]">
               {lang === "id"
-                ? "Sistem web HSE buatan sendiri berisi 18 modul operasional plus otomatisasi Python & LLM untuk menyusun JSA/HIRADC cepat."
-                : "Self-built 18-module HSE platform paired with Python & LLM pipelines translating specs into structured JSA checklists."}
+                ? "Aplikasi web buatan sendiri dengan 18 modul, ditambah otomasi Python & LLM untuk membantu penyusunan JSA/HIRADC."
+                : "A self-built web app with 18 modules, plus Python & LLM automation to help prepare JSA/HIRADC documents."}
             </p>
           </div>
           <span className="btn-bordeaux-pearl mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-transform group-hover:scale-105">

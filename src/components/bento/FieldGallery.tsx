@@ -65,8 +65,8 @@ export function FieldGallery({ lang }: FieldGalleryProps) {
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#A1A1AA] [text-wrap:pretty]">
             {lang === "id"
-              ? "Bukan ilustrasi: inspeksi checklist, patroli area plant, dan identifikasi bahaya langsung oleh personel K3 bersertifikat. Ketuk salah satu kartu untuk memeriksa detailnya."
-              : "Not stock imagery: checklist inspection, plant-area patrol, and direct hazard identification by certified OSH personnel. Tap any card to inspect the detail."}
+              ? "Dokumentasi inspeksi checklist, patroli area plant, dan identifikasi bahaya di lapangan. Klik foto untuk melihat detailnya."
+              : "Documentation of checklist inspections, plant-area patrols, and hazard identification in the field. Click a photo for details."}
           </p>
         </div>
 

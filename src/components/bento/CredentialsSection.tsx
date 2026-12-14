@@ -150,18 +150,18 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
         >
           {lang === "id" ? (
             <>
-              Sertifikasi <strong className="font-semibold text-[#F4F5F6]">AK3U Kemenaker RI,</strong> Teknik Sipil &amp; Ekosistem Digital K3
+              Sertifikasi <strong className="font-semibold text-[#F4F5F6]">AK3U Kemenaker RI</strong> &amp; Latar Belakang Teknik Sipil
             </>
           ) : (
             <>
-              Accredited <strong className="font-semibold text-[#F4F5F6]">AK3U Kemenaker RI,</strong> Civil Engineering &amp; HSE Tooling
+              <strong className="font-semibold text-[#F4F5F6]">AK3U Kemenaker RI</strong> Certification &amp; Civil Engineering Background
             </>
           )}
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-[#B9BEC6] [text-wrap:pretty] sm:text-base">
           {lang === "id"
-            ? "Memadukan landasan hukum keselamatan kerja resmi, logika analisis bahaya fisik di lapangan, dan platform Tools K3 buatan sendiri."
-            : "Uniting certified Indonesian OHS statutory governance, civil engineering hazard rigor, and bespoke operational safety software."}
+            ? "Sertifikasi K3 resmi, latar belakang Teknik Sipil, dan platform Tools K3 yang saya kembangkan sendiri."
+            : "Official OHS certification, a civil engineering background, and the Tools K3 platform I developed."}
         </p>
       </Parallax>
 
@@ -178,14 +178,14 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
 
               <h3 className="mt-4 text-xl font-semibold tracking-[-0.02em] text-[#F4F5F6] sm:text-2xl lg:text-[1.75rem]">
                 {lang === "id"
-                  ? "Kompetensi Ahli K3 Umum Resmi Lintas Industri"
-                  : "Certified General OHS Expert Governance"}
+                  ? "Ahli K3 Umum (AK3U)"
+                  : "General OHS Expert (AK3U)"}
               </h3>
 
               <p className="mt-2.5 max-w-[60ch] text-sm leading-relaxed text-[#D8DBDF]">
                 {lang === "id"
-                  ? "Lulusan pembinaan dan sertifikasi resmi Ahli K3 Umum Kementerian Ketenagakerjaan RI bersama PJK3 Mutiara Mutu Sertifikasi. Mengawal penerapan UU No. 1/1970, audit SMK3 PP No. 50/2012, kelembagaan P2K3, hingga pengawasan K3 mekanik, listrik, kebakaran, dan konstruksi."
-                  : "Graduate of the Ministry of Manpower (Kemenaker RI) AK3U certification at accredited PJK3 Mutiara Mutu Sertifikasi—enforcing Law No. 1/1970, SMK3 PP 50/2012 audits, P2K3 governance, and multi-sector workplace controls."}
+                  ? "Menyelesaikan pembinaan dan sertifikasi Ahli K3 Umum Kemenaker RI melalui PJK3 Mutiara Mutu Sertifikasi. Materinya mencakup UU No. 1/1970, SMK3 PP No. 50/2012, P2K3, serta K3 mekanik, listrik, kebakaran, dan konstruksi."
+                  : "Completed the Kemenaker RI General OHS Expert (AK3U) training and certification through PJK3 Mutiara Mutu Sertifikasi, covering Law No. 1/1970, SMK3 PP 50/2012, P2K3, and mechanical, electrical, fire, and construction safety."}
               </p>
 
               <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
@@ -222,7 +222,7 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
                 onClick={onOpenResume}
                 className="pressable btn-bordeaux-pearl inline-flex min-h-[42px] items-center gap-1.5 rounded-[12px] px-5 text-xs font-semibold"
               >
-                <span>{lang === "id" ? "Ringkasan CV 1 Halaman" : "1-Page HRD Brief"}</span>
+                <span>{lang === "id" ? "Ringkasan CV" : "CV Summary"}</span>
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
               </button>
             </div>
@@ -257,7 +257,7 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
                     </div>
                   </div>
                 </div>
-                <span className="shrink-0 font-mono text-[10px] font-semibold text-[#A8ADB6]">VERIFIED</span>
+                <span className="shrink-0 font-mono text-[10px] font-semibold text-[#A8ADB6]">AK3U</span>
               </figcaption>
             </figure>
           </div>
@@ -275,12 +275,12 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
               </div>
 
               <h3 className="mt-5 text-lg font-semibold tracking-tight text-[#F4F5F6]">
-                {lang === "id" ? "S1 Teknik Sipil & Kontrol Fisik Lapangan" : "B.Eng. Civil Engineering Rigor"}
+                {lang === "id" ? "S1 Teknik Sipil" : "B.Eng. Civil Engineering"}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-[#B9BEC6]">
                 {lang === "id"
-                  ? "Latar belakang rekayasa Teknik Sipil mempertajam inspeksi di titik sumber bahaya—validasi metode pengangkatan berat, stabilitas area kerja, izin PTW, serta zona eksklusi kru."
-                  : "Civil engineering discipline elevates physical hazard inspection across heavy lifting plans, structural zone safety, PTW clearance, and zero-incident site execution."}
+                  ? "Latar belakang Teknik Sipil membantu saya menilai kondisi lapangan, termasuk metode pengangkatan, stabilitas area kerja, izin kerja (PTW), dan zona eksklusi."
+                  : "My civil engineering background helps me assess site conditions, including lifting methods, work-area stability, work permits (PTW), and exclusion zones."}
               </p>
             </div>
 
@@ -306,12 +306,12 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
               </div>
 
               <h3 className="mt-5 text-lg font-semibold tracking-tight text-[#F4F5F6]">
-                {lang === "id" ? "Arsitek Platform Web Tools K3" : "Creator of Tools K3 Platform"}
+                {lang === "id" ? "Pengembang Tools K3" : "Tools K3 Developer"}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-[#B9BEC6]">
                 {lang === "id"
-                  ? "Merancang aplikasi operasional Tools K3 (18 modul) bersama skrip Python/AI untuk memangkas kerja administratif Safety Man—dari IBPR 5×5, patroli 17 titik, PTW hingga laporan P2K3."
-                  : "Built the 18-module Tools K3 workspace and Python/AI pipelines automating daily shift patrols, IBPR matrices, Work Permits, PER.03/MEN/1998 metrics, and P2K3 exports."}
+                  ? "Mengembangkan Tools K3 (18 modul) dan skrip Python/AI untuk membantu pekerjaan administratif HSE, dari IBPR 5×5 dan patroli 17 titik sampai PTW dan laporan P2K3."
+                  : "I develop Tools K3 (18 modules) and Python/AI scripts to support HSE administrative work, from 5×5 IBPR and 17-point patrols to work permits and P2K3 reports."}
               </p>
             </div>
 
@@ -322,7 +322,7 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
                 onClick={onExploreTools}
                 className="font-semibold text-[#E6E7E9] hover:text-white"
               >
-                {lang === "id" ? "Lihat Galeri 4K →" : "Inspect 4K Gallery →"}
+                {lang === "id" ? "Lihat Tools K3 →" : "View Tools K3 →"}
               </button>
             </div>
           </article>
@@ -333,12 +333,12 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <h3 className="text-lg font-semibold tracking-tight text-[#F4F5F6] sm:text-xl">
-                {lang === "id" ? "Sertifikat & Bukti Pembinaan Resmi" : "Certificates & Official Training Proof"}
+                {lang === "id" ? "Sertifikat" : "Certificates"}
               </h3>
               <p className="mt-0.5 text-xs text-[#B9BEC6]">
                 {lang === "id"
-                  ? "Dokumen asli hasil pembinaan di PT Mutiara Mutu Sertifikasi — klik untuk memperbesar."
-                  : "Original documents from PT Mutiara Mutu Sertifikasi training — click to enlarge."}
+                  ? "Dokumen hasil pembinaan di PT Mutiara Mutu Sertifikasi. Klik untuk memperbesar."
+                  : "Training documents from PT Mutiara Mutu Sertifikasi. Click to enlarge."}
               </p>
             </div>
             <span className="rounded-[12px] text-[#A8ADB6] font-mono text-[10px] font-semibold tracking-wider text-[#E6E7E9]">
@@ -454,13 +454,13 @@ export function CredentialsSection({ lang, onExploreTools, onOpenResume }: Props
           <div>
             <h3 className="text-lg font-semibold tracking-tight text-[#F4F5F6] sm:text-xl">
               {lang === "id"
-                ? "Kesiapan Penempatan Lintas Sektor Industri"
-                : "Cross-Industry Deployment Readiness"}
+                ? "Bidang Penempatan"
+                : "Placement Areas"}
             </h3>
             <p className="mt-0.5 text-xs text-[#B9BEC6]">
               {lang === "id"
-                ? "Adaptif untuk peran HSE Officer, Safety Supervisor, SMK3 Compliance, dan Digital HSE."
-                : "Ready for HSE Officer, Safety Supervisor, SMK3 Compliance, and Digital HSE placements."}
+                ? "Peran yang diminati: HSE Officer, Safety Supervisor, SMK3 Compliance, dan Digital HSE."
+                : "Roles of interest: HSE Officer, Safety Supervisor, SMK3 Compliance, and Digital HSE."}
             </p>
           </div>
           <div className="hidden items-center gap-2 text-xs font-medium text-[#D8DBDF] lg:flex">

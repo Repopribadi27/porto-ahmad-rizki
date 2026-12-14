@@ -22,7 +22,7 @@ export function MetricsBand({ lang }: MetricsBandProps) {
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div className="min-w-0">
           <p className="text-[13px] font-medium text-[#858A92]">
-            {lang === "id" ? "Rekam Jejak Angka" : "Track Record in Numbers"}
+            {lang === "id" ? "Ringkasan" : "Summary"}
           </p>
           <h2
             id="angka-heading"
