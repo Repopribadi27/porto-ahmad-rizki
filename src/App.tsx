@@ -336,7 +336,7 @@ export default function App() {
       { id: "h7", label: lang === "id" ? "Senter Inspeksi Bahaya" : "Hazard Inspection Torch", target: "senter" },
       { id: "h8", label: lang === "id" ? "Hirarki Lapis Kendali Risiko" : "Risk Control Hierarchy Stack", target: "lapis" },
       { id: "h9", label: lang === "id" ? "Lembar Teknis K3 Monokrom" : "Monochrome K3 Technical Sheet", target: "lembar" },
-      { id: "h10", label: lang === "id" ? "Ringkas CV 1 Halaman Siap Cetak" : "Printable 1-Page HRD Brief", action: () => setResumeOpen(true) },
+      { id: "h10", label: lang === "id" ? "Ringkas CV 1 Halaman Siap Cetak" : "Printable 1-Page CV Summary", action: () => setResumeOpen(true) },
       { id: "h8", label: lang === "id" ? "Rekam Jejak Angka K3" : "Track Record in Numbers", target: "angka" },
       { id: "h9", label: lang === "id" ? "Tanya-Jawab Rekruter & K3" : "Recruiter & K3 Q&A", target: "tanya" },
     ];

@@ -29,7 +29,7 @@ export function IntroSplash() {
           Ahmad Rizki Syah Putra
         </div>
         <div className="mt-1.5 font-mono text-[11px] tracking-[0.3em] text-[#A1A1AA] uppercase">
-          HSE · K3 · Zero Harm
+          Ahli K3 Umum · Fullstack Developer
         </div>
       </motion.div>
       <div className="mt-7 h-px w-44 overflow-hidden rounded-full bg-white/12">

@@ -183,7 +183,7 @@ export function Navbar({
               className="pressable glass-pill-dark inline-flex h-9 items-center gap-1.5 rounded-[20px] px-3 text-xs font-medium whitespace-nowrap"
             >
               <FileText className="h-3.5 w-3.5 shrink-0 text-[#A8ADB6]" strokeWidth={1.85} />
-              <span className="hidden min-[1150px]:inline">{lang === "id" ? "Ringkas CV" : "HRD Brief"}</span>
+              <span className="hidden min-[1150px]:inline">{lang === "id" ? "Ringkas CV" : "CV Summary"}</span>
               <span className="min-[1150px]:hidden">CV</span>
             </button>
 
@@ -303,7 +303,7 @@ export function Navbar({
                   className="pressable glass-pill-dark flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl px-3 text-xs font-medium"
                 >
                   <FileText className="h-3.5 w-3.5 text-[#A8ADB6]" strokeWidth={1.85} />
-                  <span>{lang === "id" ? "Ringkas CV" : "HRD Brief"}</span>
+                  <span>{lang === "id" ? "Ringkas CV" : "CV Summary"}</span>
                 </button>
                 <button
                   type="button"

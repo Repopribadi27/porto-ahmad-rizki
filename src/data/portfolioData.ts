@@ -203,7 +203,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     metrics: [
       { label: { id: "Kontrol Utama", en: "Core Gate" }, value: "Zona Eksklusi" },
       { label: { id: "Verifikasi", en: "Check" }, value: "Pre-Lift Audit" },
-      { label: { id: "Rekor K3", en: "Safety" }, value: "0 Near-Miss" },
+      { label: { id: "Hasil", en: "Safety" }, value: "0 Near-Miss" },
     ],
   },
   {
