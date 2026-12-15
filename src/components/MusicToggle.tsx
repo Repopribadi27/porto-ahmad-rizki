@@ -269,7 +269,7 @@ export function MusicToggle({ lang }: { lang: Lang }) {
         aria-label={label}
         title={label}
         data-music-phase={phase}
-        className={`pressable glass-pill-dark inline-flex h-9 items-center gap-2 rounded-[20px] px-2.5 text-xs font-medium whitespace-nowrap transition-opacity sm:px-3 ${
+        className={`pressable glass-pill-dark inline-flex h-9 shrink-0 items-center gap-1.5 rounded-[20px] px-2.5 text-xs font-medium whitespace-nowrap transition-opacity sm:px-3 ${
           phase === "error" ? "cursor-not-allowed opacity-40" : ""
         } ${isOn ? "text-[#F4F5F6]" : "text-[#B9BEC6] hover:text-[#E6E7E9]"}`}
       >
@@ -284,7 +284,7 @@ export function MusicToggle({ lang }: { lang: Lang }) {
           <span />
           <span />
         </span>
-        <span className="hidden min-[1150px]:inline">
+        <span className="hidden min-[1280px]:inline">
           {lang === "id" ? "Musik" : "Music"}
         </span>
         <span

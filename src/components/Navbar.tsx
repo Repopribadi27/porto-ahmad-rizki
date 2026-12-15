@@ -106,11 +106,11 @@ export function Navbar({
       <div
         className={`relative mx-auto overflow-hidden rounded-[12px] border transition-all duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] backdrop-blur-xl ${
           scrolled
-            ? "max-w-[1040px] border-[#A8ADB6]/25 bg-[#10131A]/82 px-3 py-1.5 shadow-beautiful-lg sm:px-5"
-            : "max-w-[1140px] border-[#A8ADB6]/18 bg-[#171A21]/68 px-3 py-1.5 shadow-beautiful-md sm:px-5"
+            ? "max-w-[1220px] border-[#A8ADB6]/25 bg-[#10131A]/82 px-3 py-1.5 shadow-beautiful-lg sm:px-5"
+            : "max-w-[1280px] border-[#A8ADB6]/18 bg-[#171A21]/68 px-3 py-1.5 shadow-beautiful-md sm:px-5"
         }`}
       >
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center justify-between gap-2.5 sm:gap-3">
           {/* Brand */}
           <a
             href="#top"
@@ -137,7 +137,7 @@ export function Navbar({
           </a>
 
           {/* Desktop Navigation */}
-          <nav aria-label="Main navigation" className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 lg:flex">
+          <nav aria-label="Main navigation" className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 px-1 lg:flex">
             {navLinks.map((item) => {
               const isActive = activeId === item.id;
               return (
@@ -149,7 +149,7 @@ export function Navbar({
                     handleLinkClick(item.id);
                   }}
                   aria-current={isActive ? "true" : undefined}
-                  className={`relative inline-flex h-9 items-center justify-center rounded-[20px] px-[clamp(5px,0.9vw,11px)] text-xs font-medium whitespace-nowrap transition-colors ${
+                  className={`relative inline-flex h-9 items-center justify-center rounded-[20px] px-[clamp(4px,0.6vw,8px)] text-xs font-medium whitespace-nowrap transition-colors ${
                     isActive ? "text-[#F4F5F6]" : "text-[#B9BEC6] hover:text-[#E6E7E9]"
                   }`}
                 >
@@ -186,8 +186,8 @@ export function Navbar({
               className="pressable glass-pill-dark inline-flex h-9 items-center gap-1.5 rounded-[20px] px-3 text-xs font-medium whitespace-nowrap"
             >
               <FileText className="h-3.5 w-3.5 shrink-0 text-[#A8ADB6]" strokeWidth={1.85} />
-              <span className="hidden min-[1150px]:inline">{lang === "id" ? "Ringkas CV" : "CV Summary"}</span>
-              <span className="min-[1150px]:hidden">CV</span>
+              <span className="hidden min-[1536px]:inline">{lang === "id" ? "Ringkas CV" : "CV Summary"}</span>
+              <span className="min-[1536px]:hidden">CV</span>
             </button>
 
             <div
@@ -215,7 +215,7 @@ export function Navbar({
             <button
               type="button"
               onClick={onOpenContact}
-              className="pressable btn-bordeaux-pearl hidden min-h-[38px] items-center gap-1 rounded-[20px] px-4 text-xs font-semibold whitespace-nowrap sm:inline-flex"
+              className="pressable btn-bordeaux-pearl hidden min-h-[38px] items-center gap-1 rounded-[20px] px-3.5 text-xs font-semibold whitespace-nowrap sm:inline-flex"
             >
               <span>{lang === "id" ? "Hubungi HSE" : "Contact"}</span>
               <ArrowUpRight className="h-3.5 w-3.5 shrink-0" strokeWidth={2.1} />
@@ -255,7 +255,7 @@ export function Navbar({
             exit={{ opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: 0.2, ease: EASE_DRAWER }}
             id="mobile-nav"
-            className={`glass-obsidian mx-auto mt-2.5 overflow-hidden rounded-[20px] p-3.5 transition-all duration-300 lg:hidden ${scrolled ? "max-w-[1040px]" : "max-w-[1140px]"}`}
+            className={`glass-obsidian mx-auto mt-2.5 overflow-hidden rounded-[20px] p-3.5 transition-all duration-300 lg:hidden ${scrolled ? "max-w-[1220px]" : "max-w-[1280px]"}`}
           >
             <div className="mb-2.5 flex items-center justify-between rounded-[8px] border border-[#A8ADB6]/20 bg-[#0B0D11]/75 px-3.5 py-2.5 text-xs text-[#E6E7E9]">
               <span className="flex items-center gap-1.5 font-medium">
