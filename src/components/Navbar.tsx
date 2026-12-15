@@ -9,6 +9,7 @@ import {
   X,
 } from "lucide-react";
 import type { Lang } from "@/data/portfolioData";
+import { MusicToggle } from "@/components/MusicToggle";
 
 export interface NavItem {
   id: string;
@@ -167,6 +168,8 @@ export function Navbar({
 
           {/* Right Controls */}
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <MusicToggle lang={lang} />
+
             <button
               type="button"
               onClick={onOpenCommand}

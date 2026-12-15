@@ -1179,3 +1179,42 @@ a[target="_blank"] svg {
     transition: none;
   }
 }
+
+/* Equalizer toggle musik navbar: diam saat off, menari saat lagu jalan */
+.music-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+.music-eq > span {
+  width: 2.5px;
+  border-radius: 999px;
+  background: currentColor;
+  height: 4px;
+  transition: height 200ms ease-out;
+}
+.music-eq > span:nth-child(2) { height: 7px; }
+.music-eq > span:nth-child(3) { height: 5px; }
+.music-eq > span:nth-child(4) { height: 8px; }
+.music-eq--playing > span {
+  animation: music-eq-bounce 900ms ease-in-out infinite;
+}
+.music-eq--playing > span:nth-child(2) { animation-delay: 180ms; animation-duration: 760ms; }
+.music-eq--playing > span:nth-child(3) { animation-delay: 360ms; animation-duration: 1040ms; }
+.music-eq--playing > span:nth-child(4) { animation-delay: 90ms; animation-duration: 820ms; }
+.music-eq--loading > span {
+  animation: music-eq-bounce 600ms ease-in-out infinite;
+  opacity: 0.65;
+}
+@keyframes music-eq-bounce {
+  0%, 100% { height: 4px; }
+  50% { height: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .music-eq--playing > span,
+  .music-eq--loading > span {
+    animation: none;
+    height: 9px;
+  }
+}
