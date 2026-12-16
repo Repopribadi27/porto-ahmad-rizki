@@ -1218,3 +1218,82 @@ a[target="_blank"] svg {
     height: 9px;
   }
 }
+
+/* === Geometri anti-slop (16 Des 2026, kritik Rizki: bentukan AI slop) ===
+   Bukan ganti warna: bentuk diubah. Slab raksasa radius seragam dibongkar
+   jadi ritme editorial — hero terbuka tanpa kotak, seksi bergantian antara
+   panel kaca potong asimetris (sudut tajam/lembut berselang) dan pita
+   terbuka ber-hairline, kartu di dalam kartu diratakan jadi baris, tombol
+   persegi potong satu sudut, foto bingkai tajam full frame. Kaca Carbon
+   tetap di semua permukaan interaktif. */
+.geo-hero { border-top: 1px solid rgba(230,231,233,0.22); }
+.geo-photo {
+  background: linear-gradient(155deg, rgba(230,231,233,0.10) 0%, rgba(23,26,33,0.38) 48%, rgba(6,7,9,0.55) 100%);
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  border: 1px solid rgba(230,231,233,0.16);
+  border-radius: 4px 28px 4px 28px;
+  padding: 10px 10px 14px;
+  box-shadow: 0 32px 72px -28px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.28);
+}
+.geo-photo > div { border-radius: 2px 20px 2px 20px; }
+.geo-photo img { border: none; box-shadow: none; background: transparent; }
+
+/* Panel kaca: potong asimetris, bukan radius seragam 24px di semua sudut */
+.glass-obsidian { border-radius: 4px 28px 4px 28px; }
+.glass-inner { border-radius: 3px 16px 3px 16px; }
+main figure { border-radius: 4px 22px 4px 22px; }
+
+/* Ritme seksi: sebagian pita terbuka ber-hairline, bukan slab semua */
+#angka, #lapis, #faq {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: none;
+  border-top: 1px solid rgba(230,231,233,0.20);
+  border-radius: 0;
+  box-shadow: none;
+  padding-left: clamp(4px, 1.5vw, 16px);
+  padding-right: clamp(4px, 1.5vw, 16px);
+}
+#keahlian, #kredensial, #lapangan, #karya, #prototipe, #lembar, #profil, #senter, #sistem {
+  border-radius: 4px 28px 4px 28px;
+}
+
+/* Kartu di dalam kartu diratakan: permukaan dalam jadi baris hairline */
+.glass-obsidian .glass-inner,
+#keahlian .glass-inner, #kredensial .glass-inner, #lapangan .glass-inner,
+#karya .glass-inner, #prototipe .glass-inner, #profil .glass-inner {
+  background: linear-gradient(160deg, rgba(230,231,233,0.045) 0%, rgba(11,13,17,0.20) 100%);
+  border-color: rgba(230,231,233,0.10);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Tombol persegi potong satu sudut, bukan pill di mana-mana
+   (navbar/dock/musik tetap pill — itu bahasa kontrolnya) */
+main [class*="rounded-[20px]"],
+footer [class*="rounded-[20px]"] { border-radius: 4px 16px 4px 16px !important; }
+main [class*="rounded-2xl"], main [class*="rounded-3xl"] { border-radius: 4px 20px 4px 20px; }
+main [class*="rounded-xl"] { border-radius: 3px 14px 3px 14px; }
+
+/* Judul seksi: skala editorial lebih tegas, tanpa eyebrow */
+main section h2 { letter-spacing: -0.03em; }
+
+/* Badge pill & eyebrow mono di isi halaman diratakan jadi label editorial */
+main [class*="rounded-full"][class*="border"] {
+  border-radius: 3px 12px 3px 12px;
+  background: transparent;
+}
+main .font-mono.uppercase {
+  font-family: inherit;
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+
+/* Saran DeepSeek yang dipakai: orb diredam (tidak dibuang — kaca butuh
+   cahaya di belakangnya), hover tidak lagi mengambang, focus persegi */
+.dyn-orb { opacity: 0.55; }
+main .hover-lift:hover { transform: none; border-color: rgba(230,231,233,0.34); }
+main :focus-visible { outline: 2px solid rgba(230,231,233,0.85); outline-offset: 2px; border-radius: 0; }

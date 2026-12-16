@@ -6,19 +6,13 @@ import {
   ArrowUpRight,
   Award,
   Check,
-  ChevronUp,
   Copy,
   FileText,
   Layers,
-  Play,
-  Plus,
-  Search,
-  ShieldCheck,
 } from "lucide-react";
 
 import { BlurFade } from "@/components/ui/blur-fade";
 import { NumberTicker } from "@/components/ui/number-ticker";
-import { GlassSurface } from "@/components/ui/GlassSurface";
 import Magnet from "@/components/reactbits/Magnet/Magnet";
 import { Navbar, type NavItem } from "@/components/Navbar";
 import { IntroSplash } from "@/components/IntroSplash";
@@ -82,7 +76,6 @@ const WHATSAPP_URL =
 
 export default function App() {
   const [lang, setLang] = useState<Lang>("id");
-  const [heroFilter, setHeroFilter] = useState("");
   const [heroMode, setHeroMode] = useState<"hse" | "tools">("hse");
   const [scenarioIdx, setScenarioIdx] = useState(0);
   const [checkedGates, setCheckedGates] = useState<Record<string, boolean>>({});
@@ -353,10 +346,8 @@ export default function App() {
       { id: "t6", label: lang === "id" ? "Perpustakaan 27 Regulasi RI" : "27 Indonesian K3 Laws Indexed", target: "tools-k3" },
       { id: "t7", label: lang === "id" ? "Ekspor Laporan P2K3 Excel & PDF" : "P2K3 Management PDF/Excel Export", target: "tools-k3" },
     ];
-    const base = heroMode === "hse" ? hseList : toolsList;
-    if (!heroFilter.trim()) return base;
-    return base.filter((i) => i.label.toLowerCase().includes(heroFilter.toLowerCase()));
-  }, [heroMode, heroFilter, lang]);
+    return heroMode === "hse" ? hseList : toolsList;
+  }, [heroMode, lang]);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -409,7 +400,7 @@ export default function App() {
           className="relative z-10 mx-auto w-full max-w-[1160px] overflow-x-clip px-4 pt-4 focus:outline-none sm:px-6 sm:pt-8 lg:px-8 lg:pt-12"
         >
           {/* SECTION 1: EDITORIAL HERO + SIGNATURE GARNET LIQUID GLASS WIDGET */}
-          <section ref={heroRef} aria-labelledby="hero-heading" className="glass-obsidian relative px-5 py-8 sm:px-8 lg:px-10" onPointerMove={handleHeroPointer}>
+          <section ref={heroRef} aria-labelledby="hero-heading" className="geo-hero relative px-1 py-8 sm:px-2 lg:px-2 lg:py-12" onPointerMove={handleHeroPointer}>
             <motion.div aria-hidden="true" style={{ y: blobY1 }} className="pointer-events-none absolute top-[-90px] left-[-120px] h-[340px] w-[340px]">
               <div className="aurora-blob inset-0 h-full w-full bg-white/[0.055]" />
             </motion.div>
@@ -421,7 +412,7 @@ export default function App() {
               {/* Left Editorial Copy (7 Cols) */}
               <div className="min-w-0 lg:col-span-7">
                 <BlurFade delay={0.05} offset={10}>
-                <div className="inline-flex items-center gap-2 rounded-[20px] border border-[#A8ADB6]/28 bg-[#333943]/40 px-3 py-1 text-[11px] font-medium text-[#E6E7E9] backdrop-blur-md sm:px-3.5 sm:py-1.5 sm:text-xs">
+                <div className="flex items-center gap-2.5 border-b border-[#A8ADB6]/25 pb-3 text-[11px] font-medium tracking-wide text-[#C4C9D1] sm:text-xs">
                   <Award className="h-3.5 w-3.5 shrink-0 text-[#A8ADB6]" strokeWidth={2} />
                   <span>
                     {lang === "id"
@@ -438,24 +429,12 @@ export default function App() {
                 >
                   {lang === "id" ? (
                     <>
-                      <strong className="font-bold text-[#F4F5F6]">Ahli K3 Umum</strong>{" "}
-                      <span
-                        aria-hidden="true"
-                        className="mx-1 inline-flex h-9 w-9 -translate-y-0.5 -rotate-3 items-center justify-center rounded-xl border border-[#F4F5F6]/45 bg-[#E6E7E9] text-[#454B55] shadow-beautiful-md align-middle sm:h-11 sm:w-11 sm:-translate-y-1 sm:rounded-[8px]"
-                      >
-                        <ShieldCheck className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={2.2} />
-                      </span>{" "}
+                      <strong className="font-bold text-[#F4F5F6]">Ahli K3 Umum</strong>{" "}{" "}
                       &amp; <strong className="font-bold text-[#F4F5F6]">Fullstack Developer</strong>
                     </>
                   ) : (
                     <>
-                      <strong className="font-bold text-[#F4F5F6]">General OHS Expert</strong>{" "}
-                      <span
-                        aria-hidden="true"
-                        className="mx-1 inline-flex h-9 w-9 -translate-y-0.5 -rotate-3 items-center justify-center rounded-xl border border-[#F4F5F6]/45 bg-[#E6E7E9] text-[#454B55] shadow-beautiful-md align-middle sm:h-11 sm:w-11 sm:-translate-y-1 sm:rounded-[8px]"
-                      >
-                        <ShieldCheck className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={2.2} />
-                      </span>{" "}
+                      <strong className="font-bold text-[#F4F5F6]">General OHS Expert</strong>{" "}{" "}
                       &amp; <strong className="font-bold text-[#F4F5F6]">Fullstack Developer</strong>
                     </>
                   )}
@@ -473,12 +452,12 @@ export default function App() {
 
                 <BlurFade delay={0.25} offset={10}>
                 {/* Strip Skill Menonjol — HSE x Fullstack */}
-                <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={lang === "id" ? "Keahlian menonjol" : "Standout skills"}>
+                <ul className="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1.5 border-y border-[#A8ADB6]/20 py-3" aria-label={lang === "id" ? "Keahlian menonjol" : "Standout skills"}>
                   {(lang === "id"
                     ? ["IBPR / HIRADC", "SMK3 PP 50/2012", "Izin Kerja (PTW)", "React · TypeScript", "Supabase · Vercel", "Digitalisasi K3"]
                     : ["HIRADC Risk", "SMK3 PP 50/2012", "Permit to Work", "React · TypeScript", "Supabase · Vercel", "HSE Digitalisation"]
                   ).map((skill, skillIdx) => (
-                    <li key={skill} style={{ animationDelay: `${420 + skillIdx * 70}ms` }} className="dyn-chip rounded-[6px] border border-[#A8ADB6]/22 bg-[#333943]/40 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#D8DBDF]">
+                    <li key={skill} style={{ animationDelay: `${420 + skillIdx * 70}ms` }} className="dyn-chip text-[13px] font-medium text-[#D8DBDF] after:ml-3 after:text-[#5B616B] after:content-['/'] last:after:content-none">
                       {skill}
                     </li>
                   ))}
@@ -556,127 +535,47 @@ export default function App() {
                 </BlurFade>
               </div>
 
-              {/* Right Column (5 Cols): Signature Garnet Liquid Glass Widget */}
+              {/* Right Column (5 Cols): foto penuh + indeks kompetensi hairline */}
               <div className="min-w-0 lg:col-span-5">
                 <Parallax speed={0.035} max={12} mobileMax={5}>
                 <BlurFade delay={0.24} offset={14}>
-                <GlassSurface
-                  showHandleDots
-                  statusPill={
-                    lang === "id"
-                      ? `Terbuka untuk peluang HSE · ${wibTime || "08:00"} WIB`
-                      : `Open to HSE roles · ${wibTime || "08:00"} WIB`
-                  }
-                  className="mx-auto max-w-[420px] lg:max-w-none"
-                >
-                  {/* Profile Header Strip seamlessly anchored at top */}
-                  <div className="mb-3 flex items-center gap-3 px-2 pt-0.5">
-                    <div className="h-12 w-12 shrink-0 overflow-hidden rounded-[8px] border border-[#A8ADB6]/35 bg-[#12151C] shadow-sm">
-                      <img
-                        src="/images/ahmad-hse-front.webp?v=studio3"
-                        alt="Ahmad Rizki Syah Putra, S.T."
-                        width={682}
-                        height={1024}
-                        className="h-full w-full scale-125 object-cover object-[50%_18%]"
-                        loading="eager"
-                      />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="truncate text-sm font-semibold text-[#F4F5F6]">
-                        Ahmad Rizki Syah Putra, S.T.
-                      </div>
-                      <div className="truncate text-xs text-[#A8ADB6]">
-                        S1 Teknik Sipil · Tuban &amp; Surabaya
-                      </div>
-                    </div>
+                <figure className="geo-photo m-0">
+                  <div className="overflow-hidden">
+                    <img src="/images/ahmad-hse-front.webp?v=studio3" alt="Ahmad Rizki Syah Putra, S.T." width={682} height={1024} loading="eager" className="aspect-[4/5] w-full object-cover object-[50%_10%]" />
                   </div>
-
-                  {/* Garnet Pearl Pill Toggle + Plus Circle Action */}
-                  <div className="mb-3.5 flex items-center justify-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setHeroMode((m) => (m === "hse" ? "tools" : "hse"))}
-                      className="pressable btn-bordeaux-pearl inline-flex h-9 items-center gap-1.5 rounded-[20px] px-4 text-xs font-semibold"
-                    >
-                      <span>{heroMode === "hse" ? "Kompetensi K3" : "Modul Tools K3"}</span>
-                      <ChevronUp
-                        className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                          heroMode === "tools" ? "rotate-180" : ""
-                        }`}
-                        strokeWidth={2.2}
-                      />
+                  <figcaption className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 pt-3 text-xs text-[#A8ADB6]">
+                    <span className="text-sm font-semibold text-[#F4F5F6]">Ahmad Rizki Syah Putra, S.T.</span>
+                    <span>S1 Teknik Sipil · Tuban &amp; Surabaya</span>
+                    <span>{lang === "id" ? `Terbuka untuk peluang HSE · ${wibTime || "08:00"} WIB` : `Open to HSE roles · ${wibTime || "08:00"} WIB`}</span>
+                  </figcaption>
+                </figure>
+                <div className="mt-5 flex items-baseline gap-5 border-b border-[#A8ADB6]/25">
+                  {(["hse","tools"] as const).map((m) => (
+                    <button key={m} type="button" onClick={() => setHeroMode(m)} aria-pressed={heroMode===m}
+                      className={`pressable -mb-px border-b-2 pb-2 text-sm font-semibold transition-colors ${heroMode===m ? "border-[#E6E7E9] text-[#F4F5F6]" : "border-transparent text-[#8E939C] hover:text-[#D8DBDF]"}`}>
+                      {m==="hse" ? (lang==="id"?"Kompetensi K3":"OHS Competencies") : (lang==="id"?"Modul Tools K3":"Tools K3 Modules")}
                     </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setResumeOpen(true)}
-                      title={lang === "id" ? "Buka Ringkasan CV" : "Open CV Summary"}
-                      aria-label={lang === "id" ? "Buka Ringkasan CV" : "Open CV Summary"}
-                      className="pressable glass-pill-dark flex h-9 w-9 items-center justify-center rounded-full"
-                    >
-                      <Plus className="h-4 w-4 text-[#E6E7E9]" strokeWidth={2} />
-                    </button>
-                  </div>
-
-                  {/* Concentric Inner Dark Recessed Glass Panel */}
-                  <GlassSurface variant="inner" className="p-3.5 sm:p-4">
-                    {/* Recessed Dark Search Field */}
-                    <div className="flex items-center gap-2 rounded-[20px] border border-[#A8ADB6]/20 bg-[#0B0D11]/75 px-3.5 py-2 shadow-inner">
-                      <input
-                        type="text"
-                        value={heroFilter}
-                        onChange={(e) => setHeroFilter(e.target.value)}
-                        placeholder={lang === "id" ? "Cari kompetensi K3..." : "Search capabilities..."}
-                        aria-label="Filter capabilities"
-                        className="w-full bg-transparent text-base text-[#F4F5F6] placeholder-[#8E939C] focus:outline-none sm:text-xs"
-                      />
-                      <Search className="h-3.5 w-3.5 shrink-0 text-[#A8ADB6]" strokeWidth={1.85} />
-                    </div>
-
-                    {/* Interactive Checklist Rows with Garnet Play Circles & Soft Alpha Bottom Fade */}
-                    <div className="mask-fade-bottom mt-3 max-h-[248px] space-y-1.5 overflow-hidden">
-                      {glassWidgetItems.map((item) => {
-                        const rowClass =
-                          "pressable group flex min-h-[34px] w-full items-center justify-between gap-2 rounded-xl px-2 py-1 text-left transition-colors hover:bg-[#333943]/35";
-                        const target = "target" in item ? item.target : null;
-                        const rowInner = (
-                          <>
-                            <span className="truncate text-xs font-normal text-[#D8DBDF] group-hover:text-[#F4F5F6]">
-                              {item.label}
-                            </span>
-                            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#E6E7E9] text-[#171A21] transition-all group-hover:scale-105 group-hover:bg-[#454B55] group-hover:text-white">
-                              <Play className="ml-0.5 h-2.5 w-2.5 fill-current" />
-                            </span>
-                          </>
-                        );
-                        return target ? (
-                          <a
-                            key={item.id}
-                            href={`#${target}`}
-                            onClick={(e) => {
-                              e.preventDefault();
-                              scrollToSection(target);
-                            }}
-                            className={rowClass}
-                          >
-                            {rowInner}
-                          </a>
-                        ) : (
-                          <button
-                            key={item.id}
-                            type="button"
-                            onClick={() => {
-                              if ("action" in item && item.action) item.action();
-                            }}
-                            className={rowClass}
-                          >
-                            {rowInner}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </GlassSurface>
-                </GlassSurface>
+                  ))}
+                  <button type="button" onClick={() => setResumeOpen(true)} className="pressable ml-auto pb-2 text-xs font-medium text-[#A8ADB6] underline decoration-[#A8ADB6]/40 underline-offset-4 hover:text-[#F4F5F6]">
+                    {lang === "id" ? "Ringkasan CV" : "CV Summary"}
+                  </button>
+                </div>
+                <ul className="divide-y divide-[#A8ADB6]/15">
+                  {glassWidgetItems.slice(0,6).map((item, i) => {
+                    const target = "target" in item ? item.target : null;
+                    const inner = (<>
+                      <span className="w-7 shrink-0 text-xs tabular-nums text-[#8E939C]">{String(i+1).padStart(2,"0")}</span>
+                      <span className="min-w-0 flex-1 truncate text-sm text-[#D8DBDF] group-hover:text-[#F4F5F6]">{item.label}</span>
+                      <ArrowUpRight className="h-4 w-4 shrink-0 text-[#8E939C] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={2} />
+                    </>);
+                    const cls = "pressable group flex min-h-[44px] w-full items-center gap-2 py-2 text-left";
+                    return (<li key={item.id}>{target ? (
+                      <a href={`#${target}`} onClick={(e)=>{e.preventDefault();scrollToSection(target);}} className={cls}>{inner}</a>
+                    ) : (
+                      <button type="button" onClick={()=>{ if ("action" in item && item.action) item.action(); }} className={cls}>{inner}</button>
+                    )}</li>);
+                  })}
+                </ul>
                 </BlurFade>
                 </Parallax>
               </div>
